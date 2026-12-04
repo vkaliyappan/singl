@@ -27,10 +27,10 @@ function Tile({ label, at }: { label: string; at: unknown }) {
   const rel = relTime(v);
   return (
     <div
-      className="min-w-0 rounded-md border bg-background/50 px-2.5 py-1.5"
+      className="min-w-0 rounded-md border bg-background/50 px-2 py-2"
       title={v !== undefined ? absTime(v) : undefined}
     >
-      <div className="text-[10.5px] text-muted-foreground">{label}</div>
+      <div className="text-xs text-muted-foreground">{label}</div>
       <div className={rel ? "text-sm font-semibold" : "text-sm text-muted-foreground italic"}>{rel || "never"}</div>
     </div>
   );

@@ -146,7 +146,7 @@ function DefaultCell({ value, kind, truncate }: { value: unknown; kind: GridKind
       title={truncate ? text : undefined}
       className={cn(
         kind === "number" && "tabular-nums",
-        mono && "font-mono text-[10.5px]",
+        mono && "font-mono text-xs",
         truncate && "block max-w-full truncate"
       )}
     >
@@ -243,25 +243,25 @@ function layoutAdapter(id: string, initial: string): UrlStateAdapter {
 // smaller. Each entry appends to the preset (the map merges per key).
 const CLASS_NAMES = {
   root: cn(shadcnClassNames.root, "text-xs shadow-none"),
-  toolbar: cn(shadcnClassNames.toolbar, "gap-1.5 p-1.5"),
-  searchField: cn(shadcnClassNames.searchField, "h-7 px-2"),
+  toolbar: cn(shadcnClassNames.toolbar, "gap-2 p-2"),
+  searchField: cn(shadcnClassNames.searchField, "h-8 px-2"),
   search: cn(shadcnClassNames.search, "text-xs"),
-  filtersButton: cn(shadcnClassNames.filtersButton, "h-7 px-2 text-xs"),
-  columnMenuButton: cn(shadcnClassNames.columnMenuButton, "h-7 px-2 text-xs"),
-  exportCsvButton: cn(shadcnClassNames.exportCsvButton, "h-7 px-2 text-xs"),
+  filtersButton: cn(shadcnClassNames.filtersButton, "h-8 px-2 text-xs"),
+  columnMenuButton: cn(shadcnClassNames.columnMenuButton, "h-8 px-2 text-xs"),
+  exportCsvButton: cn(shadcnClassNames.exportCsvButton, "h-8 px-2 text-xs"),
   table: cn(shadcnClassNames.table, "text-xs"),
   // One line per header: caption, sort glyph and filter funnel side by side.
   headerCell: cn(shadcnClassNames.headerCell, "whitespace-nowrap"),
-  footer: cn(shadcnClassNames.footer, "p-1.5 text-xs"),
+  footer: cn(shadcnClassNames.footer, "p-2 text-xs"),
   pageNumber: cn(shadcnClassNames.pageNumber, "h-6 min-w-6 text-xs"),
-  rowsPerPage: cn(shadcnClassNames.rowsPerPage, "h-7 text-xs"),
+  rowsPerPage: cn(shadcnClassNames.rowsPerPage, "h-8 text-xs"),
   empty: cn(shadcnClassNames.empty, "py-6 text-xs"),
   filterHeaderMenu: cn(shadcnClassNames.filterHeaderMenu, "text-xs"),
-  filterChecklistSearch: cn(shadcnClassNames.filterChecklistSearch, "h-7 text-xs"),
-  filterCheckbox: cn(shadcnClassNames.filterCheckbox, "px-2 py-0.5 text-[11px]"),
+  filterChecklistSearch: cn(shadcnClassNames.filterChecklistSearch, "h-8 text-xs"),
+  filterCheckbox: cn(shadcnClassNames.filterCheckbox, "px-2 py-0 text-xs"),
   columnMenuPanel: cn(shadcnClassNames.columnMenuPanel, "text-xs"),
   columnMenuLabel: cn(shadcnClassNames.columnMenuLabel, "text-xs"),
-  columnMenuSearch: cn(shadcnClassNames.columnMenuSearch, "h-7 text-xs"),
+  columnMenuSearch: cn(shadcnClassNames.columnMenuSearch, "h-8 text-xs"),
 };
 
 const noopSubscribe = () => () => {};

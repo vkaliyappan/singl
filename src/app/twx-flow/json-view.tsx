@@ -113,24 +113,24 @@ function Row({
   return (
     <div>
       <div
-        className="group/json flex items-start gap-1 rounded px-1 hover:bg-accent/60"
+        className="group/json flex items-start gap-2 rounded px-2 hover:bg-accent/60"
         style={{ paddingLeft: depth * 14 + 4 }}
       >
         {isBranch ? (
           <button
             type="button"
             onClick={() => openState.toggle(path, !open)}
-            className="mt-[3px] text-muted-foreground"
+            className="mt-0 text-muted-foreground"
             aria-label={open ? "Collapse" : "Expand"}
           >
             {open ? (
-              <IconChevronDown className="size-3" />
+              <IconChevronDown className="size-4" />
             ) : (
-              <IconChevronRight className="size-3" />
+              <IconChevronRight className="size-4" />
             )}
           </button>
         ) : (
-          <span className="w-3 shrink-0" />
+          <span className="w-4 shrink-0" />
         )}
 
         <span
@@ -170,9 +170,9 @@ function Row({
           title="Copy value"
           className="shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover/json:opacity-100 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
         >
-          <IconCopy className="size-3" />
+          <IconCopy className="size-4" />
         </button>
-        {copied && <span className="shrink-0 text-[9px] text-muted-foreground">copied</span>}
+        {copied && <span className="shrink-0 text-xs text-muted-foreground">copied</span>}
       </div>
 
       {isBranch && open && (
@@ -192,20 +192,20 @@ function Row({
           ))}
           {hidden > 0 && (
             <div
-              className="flex items-center gap-2 px-1 text-[10px] text-muted-foreground"
+              className="flex items-center gap-2 px-2 text-xs text-muted-foreground"
               style={{ paddingLeft: (depth + 1) * 14 + 4 }}
             >
               <button
                 type="button"
                 onClick={() => setShown((n) => n + ITEM_PAGE)}
-                className="rounded border px-1.5 py-0.5 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                className="rounded border px-2 py-0 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
                 Show {Math.min(ITEM_PAGE, hidden)} more
               </button>
               <button
                 type="button"
                 onClick={() => setShown((value as unknown[]).length)}
-                className="rounded border px-1.5 py-0.5 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                className="rounded border px-2 py-0 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
                 Show all {(value as unknown[]).length}
               </button>
@@ -264,25 +264,25 @@ export function JsonView({
   return (
     <div
       className={cn(
-        "rounded-md border bg-muted/30 p-1.5 font-mono text-[10px] leading-relaxed",
+        "rounded-md border bg-muted/30 p-2 font-mono text-xs leading-6",
         className
       )}
     >
-      <div className="sticky top-0 z-10 -mx-1.5 -mt-1.5 mb-1 flex items-center gap-1 border-b bg-background/95 px-1.5 py-1">
+      <div className="sticky top-0 z-10 -mx-2 -mt-2 mb-2 flex items-center gap-2 border-b bg-background/95 px-2 py-2">
         <button
           type="button"
           onClick={() => setAll("all")}
-          className="flex items-center gap-1 rounded border px-1.5 py-0.5 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+          className="flex items-center gap-2 rounded border px-2 py-0 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
         >
-          <IconFoldDown className="size-3" />
+          <IconFoldDown className="size-4" />
           Expand all
         </button>
         <button
           type="button"
           onClick={() => setAll("none")}
-          className="flex items-center gap-1 rounded border px-1.5 py-0.5 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+          className="flex items-center gap-2 rounded border px-2 py-0 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
         >
-          <IconFoldUp className="size-3" />
+          <IconFoldUp className="size-4" />
           Collapse all
         </button>
         {root && (

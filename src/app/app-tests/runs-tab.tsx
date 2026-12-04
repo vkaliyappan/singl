@@ -98,7 +98,7 @@ export function RunsTab({
   return (
     <div className="grid h-full min-h-0 grid-cols-[16rem_1fr]">
       <div className="flex min-h-0 flex-col border-r">
-        <div className="flex items-center gap-2 border-b px-2.5 py-1.5 text-xs">
+        <div className="flex items-center gap-2 border-b px-2 py-2 text-xs">
           <Checkbox
             checked={allChecked}
             onCheckedChange={(on) => setChecked(on ? new Set(history.map((h) => h.id)) : new Set())}
@@ -115,14 +115,14 @@ export function RunsTab({
             <IconTrash /> Delete
           </Button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
+        <div className="min-h-0 flex-1 overflow-y-auto p-2">
           {history.map((h) => (
             <div
               key={h.id}
-              className={cn("group mb-0.5 flex items-start gap-2 rounded-md px-2 py-1.5 hover:bg-muted", h.id === activeId && "bg-muted")}
+              className={cn("group mb-0 flex items-start gap-2 rounded-md px-2 py-2 hover:bg-muted", h.id === activeId && "bg-muted")}
             >
               <Checkbox
-                className="mt-0.5"
+                className="mt-0"
                 checked={checked.has(h.id)}
                 onCheckedChange={(on) => toggle(h.id, !!on)}
                 aria-label="Select run"
@@ -130,11 +130,11 @@ export function RunsTab({
             <button type="button" onClick={() => setPicked(h.id)} className="min-w-0 flex-1 rounded-sm text-left text-xs focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none">
               <span className="flex items-center justify-between gap-2">
                 <span className="whitespace-nowrap font-medium">{formatTime(h.startedAt)}</span>
-                <span className={cn("text-[11px] tabular-nums", h.status === "passed" ? "text-success" : "text-destructive")}>
+                <span className={cn("text-xs tabular-nums", h.status === "passed" ? "text-success" : "text-destructive")}>
                   {h.status}
                 </span>
               </span>
-              <span className="block truncate text-[11px] text-muted-foreground">
+              <span className="block truncate text-xs text-muted-foreground">
                 {h.summary} · {duration(h.durationMs)}
               </span>
             </button>
@@ -143,20 +143,20 @@ export function RunsTab({
                 title="Delete this run"
                 disabled={deleting}
                 onClick={() => remove([h.id])}
-                className="invisible mt-0.5 rounded-sm text-muted-foreground group-hover:visible hover:text-destructive focus-visible:visible focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                className="invisible mt-0 rounded-sm text-muted-foreground group-hover:visible hover:text-destructive focus-visible:visible focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
-                <IconTrash className="size-3.5" />
+                <IconTrash className="size-4" />
               </button>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="min-h-0 overflow-y-auto p-3">
+      <div className="min-h-0 overflow-y-auto p-4">
         {loading && !r && <Spinner />}
         {r && (
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-3 text-xs">
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center gap-4 text-xs">
               <span className="text-success">{r.passed} passed</span>
               <span className="text-destructive">{r.failed} failed</span>
               <span className="text-muted-foreground">of {r.total}</span>
@@ -165,13 +165,13 @@ export function RunsTab({
                 <IconFileText /> Generate document
               </Button>
             </div>
-            {r.error && <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">{r.error}</p>}
+            {r.error && <p className="rounded-lg bg-destructive/10 px-4 py-2 text-xs text-destructive">{r.error}</p>}
             {(r.cases ?? []).map((c) => (
-              <div key={c.caseId} className="flex flex-col gap-1.5 rounded-lg border p-2.5">
+              <div key={c.caseId} className="flex flex-col gap-2 rounded-lg border p-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="min-w-0 flex-1 truncate text-xs font-medium">{c.title}</span>
                   <CaseStatusChip status={c.status} />
-                  <span className="text-[11px] text-muted-foreground">{duration(c.durationMs)}</span>
+                  <span className="text-xs text-muted-foreground">{duration(c.durationMs)}</span>
                   {c.chatId && (
                     <button type="button" className="rounded-sm text-xs text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none" onClick={() => onOpenTranscript(c.chatId)}>
                       Open transcript
@@ -180,7 +180,7 @@ export function RunsTab({
                 </div>
                 {c.reason && <p className="text-xs text-muted-foreground">{c.reason}</p>}
                 {(c.stepResults ?? []).length > 0 && (
-                  <ul className="flex flex-col gap-1 border-t pt-1.5">
+                  <ul className="flex flex-col gap-2 border-t pt-2">
                     {c.stepResults.map((s) => (
                       <li key={s.step} className="flex items-start gap-2 text-xs">
                         <span className="w-12 shrink-0 text-muted-foreground">Step {s.step}</span>

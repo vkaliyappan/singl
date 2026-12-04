@@ -39,7 +39,7 @@ export function CaseDetail({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center gap-2 border-b px-3 py-2">
+      <div className="flex items-center gap-2 border-b px-4 py-2">
         <span className="min-w-0 flex-1 truncate text-xs font-medium">{c.title || "Untitled case"}</span>
         <Button size="xs" onClick={onRun} disabled={!canRun || unsaved} title={unsaved ? "Save the case first" : undefined}>
           <IconPlayerPlay /> Run this case
@@ -48,7 +48,7 @@ export function CaseDetail({
           <IconX />
         </Button>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
         <section className="flex flex-col gap-2">
           <Field label="Title">
             <Input value={c.title} onChange={(e) => onPatch({ title: e.target.value })} />
@@ -95,9 +95,9 @@ export function CaseDetail({
           {c.steps.map((s, k) => {
             const res = c.stepResults.find((r) => r.step === k + 1)
             return (
-              <div key={k} className="flex flex-col gap-1.5 rounded-lg border p-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-medium text-muted-foreground">Step {k + 1}</span>
+              <div key={k} className="flex flex-col gap-2 rounded-lg border p-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-medium text-muted-foreground">Step {k + 1}</span>
                   <StepResultChip result={res} />
                   <div className="ml-auto flex">
                     <Button variant="ghost" size="icon-xs" title="Move up" disabled={k === 0} onClick={() => move(k, k - 1)}>
@@ -113,14 +113,14 @@ export function CaseDetail({
                 </div>
                 <MdCell className="rounded-md border" placeholder="Action" value={s.action} onChange={(v) => edit(k, { action: v })} />
                 <MdCell className="rounded-md border" placeholder="Expected result" value={s.expected} onChange={(v) => edit(k, { expected: v })} />
-                {res?.note && <p className="text-[11px] text-muted-foreground">{res.note}</p>}
+                {res?.note && <p className="text-xs text-muted-foreground">{res.note}</p>}
               </div>
             )
           })}
           {c.steps.length === 0 && <p className="text-xs text-muted-foreground">No steps yet.</p>}
         </section>
 
-        <section className="flex flex-col gap-1.5">
+        <section className="flex flex-col gap-2">
           <h3 className="text-xs font-medium">Last result</h3>
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <CaseStatusChip status={c.status} />
@@ -133,7 +133,7 @@ export function CaseDetail({
               </button>
             )}
           </div>
-          {c.reason && <p className="rounded-lg bg-muted/50 px-2.5 py-2 text-xs">{c.reason}</p>}
+          {c.reason && <p className="rounded-lg bg-muted/50 px-2 py-2 text-xs">{c.reason}</p>}
         </section>
       </div>
     </div>

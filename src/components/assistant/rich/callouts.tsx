@@ -71,27 +71,27 @@ const STYLES: Record<
 > = {
   note: {
     icon: IconInfoCircle,
-    box: "border-info bg-info/10",
+    box: "border-info/25 bg-info/[0.07]",
     text: "text-info",
   },
   tip: {
     icon: IconBulb,
-    box: "border-success bg-success/10",
+    box: "border-success/25 bg-success/[0.07]",
     text: "text-success",
   },
   important: {
     icon: IconMessageReport,
-    box: "border-violet-500 bg-violet-500/10",
+    box: "border-violet-500/25 bg-violet-500/[0.07]",
     text: "text-violet-600 dark:text-violet-400",
   },
   warning: {
     icon: IconAlertTriangle,
-    box: "border-warning bg-warning/10",
+    box: "border-warning/30 bg-warning/[0.08]",
     text: "text-warning",
   },
   caution: {
     icon: IconAlertOctagon,
-    box: "border-destructive bg-destructive/10",
+    box: "border-destructive/25 bg-destructive/[0.07]",
     text: "text-destructive",
   },
 };
@@ -116,13 +116,13 @@ export function Callout({
   const label = title || key.charAt(0).toUpperCase() + key.slice(1);
   return (
     <aside
-      className={cn("my-2 rounded-md border-l-4 px-3 py-2 text-[13px]", s.box)}
+      className={cn("my-2 rounded-lg border px-4 py-2 text-sm", s.box)}
     >
-      <div className={cn("mb-1 flex items-center gap-1.5 font-semibold", s.text)}>
+      <div className={cn("mb-2 flex items-center gap-2 font-semibold", s.text)}>
         <Icon className="size-4 shrink-0" />
         <span>{label}</span>
       </div>
-      <div className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+      <div className="pl-6 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
         {children}
       </div>
     </aside>

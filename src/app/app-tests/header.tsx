@@ -56,31 +56,31 @@ export function SuiteHeader({
   const pct = run && run.total > 0 ? (shown / run.total) * 100 : 0
 
   return (
-    <div className="flex flex-col gap-2 border-b px-3 py-2.5">
+    <div className="flex flex-col gap-2 border-b px-4 py-2">
       <div className="flex flex-wrap items-center gap-2">
         <input
           value={suite.name}
           placeholder="Suite name"
           aria-label="Suite name"
           onChange={(e) => onName(e.target.value)}
-          className="h-7 min-w-40 max-w-80 flex-1 rounded-md border border-transparent bg-transparent px-1.5 font-heading text-sm font-semibold outline-none hover:border-input focus:border-ring"
+          className="h-8 min-w-40 max-w-80 flex-1 rounded-md border border-transparent bg-transparent px-2 font-heading text-sm font-semibold outline-none hover:border-input focus:border-ring"
         />
         {suite.envId ? (
           <button
             type="button"
             onClick={onOpenSettings}
             title="Change environment"
-            className="inline-flex h-6 items-center gap-1 rounded-full bg-muted px-2.5 text-[11px] font-medium hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+            className="inline-flex h-6 items-center gap-2 rounded-full bg-muted px-2 text-xs font-medium hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
           >
-            <IconServer className="size-3" /> {suite.envId}
+            <IconServer className="size-4" /> {suite.envId}
           </button>
         ) : (
           <button
             type="button"
             onClick={onOpenSettings}
-            className="inline-flex h-6 items-center gap-1 rounded-full bg-warning/15 px-2.5 text-[11px] font-medium text-warning hover:bg-warning/25 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+            className="inline-flex h-6 items-center gap-2 rounded-full bg-warning/15 px-2 text-xs font-medium text-warning hover:bg-warning/25 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
           >
-            <IconAlertTriangle className="size-3" /> Select an environment
+            <IconAlertTriangle className="size-4" /> Select an environment
           </button>
         )}
         {suite.envId && suite.id && <SessionChip envId={suite.envId} session={session} />}
@@ -91,7 +91,7 @@ export function SuiteHeader({
         )}
 
         {suite.id && (
-          <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          <div className="ml-auto flex flex-wrap items-center gap-2">
             <NativeSelect
               size="sm"
               className="w-32"
@@ -124,9 +124,9 @@ export function SuiteHeader({
         )}
       </div>
       {running && (
-        <div className="flex items-center gap-3 text-xs">
-          <IconLoader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
-          <div className="h-1.5 min-w-24 flex-1 overflow-hidden rounded-full bg-muted">
+        <div className="flex items-center gap-4 text-xs">
+          <IconLoader2 className="size-4 shrink-0 animate-spin text-muted-foreground" />
+          <div className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${runningHere ? pct : 0}%` }} />
           </div>
           <span className="whitespace-nowrap tabular-nums">

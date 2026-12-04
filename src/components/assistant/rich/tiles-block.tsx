@@ -106,7 +106,7 @@ function Spark({ data }: { data: number[] }) {
     .map((v, i) => `${(i / (data.length - 1)) * 100},${22 - ((v - min) / span) * 20}`)
     .join(" ");
   return (
-    <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="mt-1.5 h-6 w-full text-primary">
+    <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="mt-2 h-6 w-full text-primary">
       <polyline points={pts} fill="none" stroke="currentColor" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
     </svg>
   );
@@ -123,30 +123,30 @@ function Tile({ it }: { it: Item }) {
         ? "text-success"
         : "text-destructive";
   return (
-    <div className={cn("min-w-0 rounded-md border bg-background/50 p-2.5", TONES[it.tone])}>
-      <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
-        {Ico && <Ico className="size-3 shrink-0" />}
+    <div className={cn("min-w-0 rounded-md border bg-background/50 p-2", TONES[it.tone])}>
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+        {Ico && <Ico className="size-4 shrink-0" />}
         <span className="truncate">{it.label}</span>
       </div>
-      <div className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5">
-        <span className="text-lg font-semibold tabular-nums">
+      <div className="mt-0 flex flex-wrap items-baseline gap-x-2">
+        <span className="text-base font-semibold tabular-nums">
           {it.value}
-          {it.unit && <span className="ml-0.5 text-xs font-normal text-muted-foreground">{it.unit}</span>}
+          {it.unit && <span className="ml-0 text-xs font-normal text-muted-foreground">{it.unit}</span>}
         </span>
         {it.delta !== undefined && (
-          <span className={cn("inline-flex items-center text-[11px] font-medium tabular-nums", deltaColor)}>
-            <TrendIcon className="size-3" />
+          <span className={cn("inline-flex items-center text-xs font-medium tabular-nums", deltaColor)}>
+            <TrendIcon className="size-4" />
             {it.delta}
           </span>
         )}
       </div>
       {it.progress !== undefined && (
-        <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted">
+        <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted">
           <div className="h-full rounded-full bg-primary" style={{ width: `${it.progress}%` }} />
         </div>
       )}
       {it.spark && <Spark data={it.spark} />}
-      {it.hint && <div className="mt-1 text-[10px] text-muted-foreground">{it.hint}</div>}
+      {it.hint && <div className="mt-2 text-xs text-muted-foreground">{it.hint}</div>}
     </div>
   );
 }
@@ -171,7 +171,7 @@ export function TilesBlock({ source }: { source: string }) {
 
   const { items, columns } = parsed.value;
   return (
-    <div className="my-2 rounded-md border bg-card p-2.5 text-xs">
+    <div className="my-2 rounded-md border bg-card p-2 text-xs">
       <SourceToggle source={source}>
         <div
           className="grid gap-2"

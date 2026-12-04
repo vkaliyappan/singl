@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
 // Plain-text steps (Azure CSV) use single newlines as line breaks; keep them.
 const withBreaks = (md: string) => md.replace(/([^\n])\n(?!\n)/g, "$1  \n")
 
-const BOX = "composer-editor w-full min-w-0 rounded-md border px-1.5 py-1 text-xs leading-relaxed break-words"
+const BOX = "composer-editor w-full min-w-0 rounded-md border px-2 py-2 text-xs leading-6 break-words"
 
 function Editor({
   value,

@@ -58,7 +58,7 @@ import { clipText, PIN_LIMIT } from "@/lib/assistant/pin-utils";
 
 const editorLoading = () => (
   <div className="flex flex-col items-center justify-center h-full gap-2 text-muted-foreground text-xs">
-    <Spinner className="size-5 text-primary" />
+    <Spinner className="size-6 text-primary" />
     <span>Loading Monaco editor…</span>
   </div>
 );
@@ -143,7 +143,7 @@ function StatusBadge({ status, size = "sm" }: { status: NodeStatus; size?: "sm" 
     return (
       <span
         className={cn(
-          "inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium border uppercase tracking-wider",
+          "inline-flex items-center px-2 py-0 rounded text-xs font-medium border uppercase tracking-wider",
           item.bg
         )}
       >
@@ -154,7 +154,7 @@ function StatusBadge({ status, size = "sm" }: { status: NodeStatus; size?: "sm" 
 
   return (
     <span
-      className={cn("text-[10px] shrink-0 w-3 text-center", item.className)}
+      className={cn("text-xs shrink-0 w-4 text-center", item.className)}
       title={item.full}
     >
       {item.label}
@@ -609,10 +609,10 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
   return (
     <div className="flex flex-col h-full overflow-hidden bg-background">
       {/* ── Top Command Bar & Global Controls ─────────────────────────────────── */}
-      <header className="flex items-center justify-between gap-3 px-3 py-2 border-b bg-card shrink-0 flex-wrap">
+      <header className="flex items-center justify-between gap-4 px-4 py-2 border-b bg-card shrink-0 flex-wrap">
         {/* Left: Environment & Run Action */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <IconGitCompare className="size-4 text-primary shrink-0" />
             <span className="font-semibold text-xs tracking-tight hidden sm:inline">Compare:</span>
           </div>
@@ -643,37 +643,37 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
 
           <Button
             size="sm"
-            className="h-8 text-xs font-semibold px-3 shadow-xs"
+            className="h-8 text-xs font-semibold px-4 shadow-xs"
             onClick={() => loadTree(selectedEnv)}
             disabled={!selectedEnv || treeLoading}
           >
             {treeLoading ? (
-              <IconLoader2 className="size-3.5 animate-spin mr-1.5" />
+              <IconLoader2 className="size-4 animate-spin mr-2" />
             ) : (
-              <IconRefresh className="size-3.5 mr-1.5" />
+              <IconRefresh className="size-4 mr-2" />
             )}
             Compare
           </Button>
 
           {/* Direction Switcher (Repo ↔ TWX) */}
-          <div className="flex items-center rounded-md border bg-muted/30 p-0.5 text-xs">
+          <div className="flex items-center rounded-md border bg-muted/30 p-0 text-xs">
             <button
               onClick={() => setBaseIsRepo((prev) => !prev)}
-              className="flex items-center gap-1 px-2 py-1 rounded hover:bg-background transition-all text-xs font-medium cursor-pointer"
+              className="flex items-center gap-2 px-2 py-2 rounded hover:bg-background transition-all text-xs font-medium cursor-pointer"
               title={`Click to swap base (Left: ${baseIsRepo ? "Repo" : "TWX"}, Right: ${baseIsRepo ? "TWX" : "Repo"})`}
             >
               <span
                 className={cn(
-                  "px-1 rounded text-[11px]",
+                  "px-2 rounded text-xs",
                   baseIsRepo ? "bg-primary/10 text-primary font-semibold" : "text-muted-foreground"
                 )}
               >
                 Repo
               </span>
-              <IconArrowsExchange className="size-3 text-muted-foreground" />
+              <IconArrowsExchange className="size-4 text-muted-foreground" />
               <span
                 className={cn(
-                  "px-1 rounded text-[11px]",
+                  "px-2 rounded text-xs",
                   !baseIsRepo ? "bg-primary/10 text-primary font-semibold" : "text-muted-foreground"
                 )}
               >
@@ -685,11 +685,11 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
 
         {/* Center: Diff Summary & Interactive Filter Pills */}
         {treeData && (
-          <div className="flex items-center gap-1.5 bg-muted/40 p-1 rounded-lg border text-xs">
+          <div className="flex items-center gap-2 bg-muted/40 p-2 rounded-lg border text-xs">
             <button
               onClick={() => setStatusFilter("all")}
               className={cn(
-                "px-2 py-0.5 rounded text-[11px] font-medium transition-colors cursor-pointer",
+                "px-2 py-0 rounded text-xs font-medium transition-colors cursor-pointer",
                 statusFilter === "all"
                   ? "bg-background text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
@@ -701,7 +701,7 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
             <button
               onClick={() => setStatusFilter("changed")}
               className={cn(
-                "px-2 py-0.5 rounded text-[11px] font-medium transition-colors cursor-pointer",
+                "px-2 py-0 rounded text-xs font-medium transition-colors cursor-pointer",
                 statusFilter === "changed"
                   ? "bg-background text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
@@ -714,13 +714,13 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
               <button
                 onClick={() => setStatusFilter("modified")}
                 className={cn(
-                  "flex items-center gap-1 px-2 py-0.5 rounded text-[11px] transition-colors cursor-pointer",
+                  "flex items-center gap-2 px-2 py-0 rounded text-xs transition-colors cursor-pointer",
                   statusFilter === "modified"
                     ? "bg-warning/20 text-warning font-semibold"
                     : "text-warning hover:bg-warning/10"
                 )}
               >
-                <IconEdit className="size-3" />
+                <IconEdit className="size-4" />
                 <span>{treeData.summary.modified} modified</span>
               </button>
             )}
@@ -729,13 +729,13 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
               <button
                 onClick={() => setStatusFilter("added")}
                 className={cn(
-                  "flex items-center gap-1 px-2 py-0.5 rounded text-[11px] transition-colors cursor-pointer",
+                  "flex items-center gap-2 px-2 py-0 rounded text-xs transition-colors cursor-pointer",
                   statusFilter === "added"
                     ? "bg-success/20 text-success font-semibold"
                     : "text-success hover:bg-success/10"
                 )}
               >
-                <IconPlus className="size-3" />
+                <IconPlus className="size-4" />
                 <span>{treeData.summary.added} added</span>
               </button>
             )}
@@ -744,13 +744,13 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
               <button
                 onClick={() => setStatusFilter("removed")}
                 className={cn(
-                  "flex items-center gap-1 px-2 py-0.5 rounded text-[11px] transition-colors cursor-pointer",
+                  "flex items-center gap-2 px-2 py-0 rounded text-xs transition-colors cursor-pointer",
                   statusFilter === "removed"
                     ? "bg-destructive/20 text-destructive font-semibold"
                     : "text-destructive hover:bg-destructive/10"
                 )}
               >
-                <IconMinus className="size-3" />
+                <IconMinus className="size-4" />
                 <span>{treeData.summary.removed} removed</span>
               </button>
             )}
@@ -763,18 +763,18 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
             <Button
               variant={hideIdentical ? "secondary" : "ghost"}
               size="sm"
-              className="h-8 text-xs px-2.5 gap-1.5 cursor-pointer"
+              className="h-8 text-xs px-2 gap-2 cursor-pointer"
               onClick={() => setHideIdentical((v) => !v)}
               title={hideIdentical ? "Show identical files" : "Hide identical files"}
             >
-              {hideIdentical ? <IconEyeOff className="size-3.5" /> : <IconEye className="size-3.5" />}
+              {hideIdentical ? <IconEyeOff className="size-4" /> : <IconEye className="size-4" />}
               <span className="hidden sm:inline">{hideIdentical ? "Hidden Identical" : "Hide Identical"}</span>
             </Button>
           )}
 
           <Link
             href="/settings"
-            className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="p-2 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             title="Configure Compare Paths & Credentials"
           >
             <IconSettings className="size-4" />
@@ -791,22 +791,22 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
         >
           {/* Quick Filter Input in Explorer Header */}
           {!searchActive && treeData && (
-            <div className="p-2 border-b bg-background/50 flex flex-col gap-1.5 shrink-0">
+            <div className="p-2 border-b bg-background/50 flex flex-col gap-2 shrink-0">
               <div className="relative flex items-center">
-                <IconFilter className="absolute left-2 size-3.5 text-muted-foreground pointer-events-none" />
+                <IconFilter className="absolute left-2 size-4 text-muted-foreground pointer-events-none" />
                 <Input
                   value={quickFilter}
                   onChange={(e) => setQuickFilter(e.target.value)}
                   placeholder="Filter tree by filename…"
-                  className="h-7 text-xs pl-7 pr-6 font-mono bg-muted/20"
+                  className="h-8 text-xs pl-8 pr-6 font-mono bg-muted/20"
                 />
                 {quickFilter && (
                   <button
                     onClick={() => setQuickFilter("")}
-                    className="absolute right-1.5 p-0.5 rounded text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="absolute right-2 p-0 rounded text-muted-foreground hover:text-foreground cursor-pointer"
                     title="Clear filter"
                   >
-                    <IconX className="size-3" />
+                    <IconX className="size-4" />
                   </button>
                 )}
               </div>
@@ -848,31 +848,31 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
             <div className="flex h-full flex-col">
             {/* Tree States */}
             {treeError && (
-              <div className="p-3 m-2 rounded-lg bg-destructive/10 border border-destructive/20 text-xs text-destructive flex flex-col gap-2">
-                <div className="flex items-center gap-1.5 font-semibold">
+              <div className="p-4 m-2 rounded-lg bg-destructive/10 border border-destructive/20 text-xs text-destructive flex flex-col gap-2">
+                <div className="flex items-center gap-2 font-semibold">
                   <IconInfoCircle className="size-4" />
                   <span>Comparison Error</span>
                 </div>
-                <p className="leading-relaxed">{treeError}</p>
+                <p className="leading-6">{treeError}</p>
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-7 text-xs mt-1 w-fit"
+                  className="h-8 text-xs mt-2 w-fit"
                   onClick={() => loadTree(selectedEnv)}
                 >
-                  <IconRefresh className="size-3 mr-1" /> Retry
+                  <IconRefresh className="size-4 mr-2" /> Retry
                 </Button>
               </div>
             )}
 
             {!treeData && !treeLoading && !treeError && (
-              <div className="p-4 flex flex-col items-center justify-center text-center gap-3 text-muted-foreground my-auto">
-                <div className="p-3 rounded-full bg-muted/60 border">
+              <div className="p-4 flex flex-col items-center justify-center text-center gap-4 text-muted-foreground my-auto">
+                <div className="p-4 rounded-full bg-muted/60 border">
                   <IconGitCompare className="size-6 text-primary" />
                 </div>
-                <div className="text-xs max-w-[220px]">
-                  <p className="font-medium text-foreground mb-1">Ready to compare</p>
-                  <p className="text-[11px] leading-relaxed">
+                <div className="text-xs max-w-56">
+                  <p className="font-medium text-foreground mb-2">Ready to compare</p>
+                  <p className="text-xs leading-6">
                     Select an environment above and click <strong>Compare</strong> to generate the diff tree.
                   </p>
                 </div>
@@ -883,19 +883,19 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
               <div className="flex flex-col items-center justify-center gap-2 p-6 text-xs text-muted-foreground my-auto">
                 <Spinner className="size-6 text-primary" />
                 <p className="font-medium text-foreground">Analyzing file differences…</p>
-                <p className="text-[11px] text-muted-foreground">Calculating SHA hashes</p>
+                <p className="text-xs text-muted-foreground">Calculating SHA hashes</p>
               </div>
             )}
 
             {treeData && !treeLoading && visibleFiles.length === 0 && (
               <div className="p-4 text-center text-xs text-muted-foreground">
                 <p className="font-medium text-foreground">No matching files</p>
-                <p className="text-[11px] mt-1">Try clearing filters or changing the status filter.</p>
+                <p className="text-xs mt-2">Try clearing filters or changing the status filter.</p>
                 {(quickFilter || statusFilter !== "all" || hideIdentical) && (
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-7 text-xs mt-2"
+                    className="h-8 text-xs mt-2"
                     onClick={() => {
                       setQuickFilter("");
                       setStatusFilter("all");
@@ -920,38 +920,38 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                   leftRoot={treeData.leftRoot}
                   rightRoot={treeData.rightRoot}
                   header={
-                <div className="flex flex-col px-3 py-2 border-y gap-1 bg-muted/20 text-[11px]">
+                <div className="flex flex-col px-4 py-2 border-y gap-2 bg-muted/20 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-foreground flex items-center gap-1">
+                    <span className="font-semibold text-foreground flex items-center gap-2">
                       <span className="size-2 rounded-full bg-info inline-block" />
                       Repo Root:
                     </span>
                     <button
                       onClick={() => handleCopyPath(treeData.leftRoot)}
-                      className="text-muted-foreground hover:text-foreground p-0.5 rounded cursor-pointer"
+                      className="text-muted-foreground hover:text-foreground p-0 rounded cursor-pointer"
                       title="Copy Repo path"
                     >
-                      <IconCopy className="size-3" />
+                      <IconCopy className="size-4" />
                     </button>
                   </div>
-                  <div className="font-mono text-[10px] text-muted-foreground truncate" title={treeData.leftRoot}>
+                  <div className="font-mono text-xs text-muted-foreground truncate" title={treeData.leftRoot}>
                     {treeData.leftRoot}
                   </div>
 
-                  <div className="flex items-center justify-between mt-1 pt-1 border-t border-border/40">
-                    <span className="font-semibold text-foreground flex items-center gap-1">
+                  <div className="flex items-center justify-between mt-2 pt-2 border-t border-border/40">
+                    <span className="font-semibold text-foreground flex items-center gap-2">
                       <span className="size-2 rounded-full bg-success inline-block" />
                       TWX Root:
                     </span>
                     <button
                       onClick={() => handleCopyPath(treeData.rightRoot)}
-                      className="text-muted-foreground hover:text-foreground p-0.5 rounded cursor-pointer"
+                      className="text-muted-foreground hover:text-foreground p-0 rounded cursor-pointer"
                       title="Copy TWX path"
                     >
-                      <IconCopy className="size-3" />
+                      <IconCopy className="size-4" />
                     </button>
                   </div>
-                  <div className="font-mono text-[10px] text-muted-foreground truncate" title={treeData.rightRoot}>
+                  <div className="font-mono text-xs text-muted-foreground truncate" title={treeData.rightRoot}>
                     {treeData.rightRoot}
                   </div>
                 </div>
@@ -966,9 +966,9 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
         {/* ── Resizable Split Drag Handle ────────────────────────────────────── */}
         <div
           onMouseDown={handleDragStart}
-          className="w-1.5 shrink-0 cursor-col-resize bg-border/40 hover:bg-primary/50 transition-colors relative group"
+          className="w-2 shrink-0 cursor-col-resize bg-border/40 hover:bg-primary/50 transition-colors relative group"
         >
-          <div className="absolute inset-y-0 -left-1 -right-1" />
+          <div className="absolute inset-y-0 -left-2 -right-2" />
         </div>
 
         {/* ── Right Panel: Multi-tab Monaco Diff Workspace ──────────────────── */}
@@ -993,16 +993,16 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                           handleCloseOtherTabs(path);
                         }}
                         className={cn(
-                          "group/tab flex items-center gap-2 px-3 py-1.5 border-r text-xs whitespace-nowrap cursor-pointer transition-all border-t-2",
+                          "group/tab flex items-center gap-2 px-4 py-2 border-r text-xs whitespace-nowrap cursor-pointer transition-all border-t-2",
                           isActive
                             ? "border-t-primary bg-background text-foreground font-medium shadow-xs"
                             : "border-t-transparent bg-muted/10 text-muted-foreground hover:bg-muted/30 hover:text-foreground"
                         )}
                       >
-                        <FileIcon name={fileName} className="size-3.5 shrink-0" />
-                        <span className="font-mono text-xs truncate max-w-[180px]">{fileName}</span>
+                        <FileIcon name={fileName} className="size-4 shrink-0" />
+                        <span className="font-mono text-xs truncate max-w-46">{fileName}</span>
                         <StatusBadge status={tab.node.status} />
-                        {tab.loading && <Spinner className="size-3 shrink-0 text-primary" />}
+                        {tab.loading && <Spinner className="size-4 shrink-0 text-primary" />}
 
                         <button
                           onClick={(e) => {
@@ -1010,20 +1010,20 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                             handleCloseTab(path);
                           }}
                           title="Close (Esc)"
-                          className="rounded p-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+                          className="rounded p-0 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
                         >
-                          <IconX className="size-3" />
+                          <IconX className="size-4" />
                         </button>
                       </div>
                     );
                   })}
                 </div>
 
-                <div className="flex items-center gap-1 px-2 shrink-0 border-l bg-background/50">
+                <div className="flex items-center gap-2 px-2 shrink-0 border-l bg-background/50">
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-6 px-2 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="h-6 px-2 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                     onClick={handleCloseAllTabs}
                     title="Close all open editors"
                   >
@@ -1035,7 +1035,7 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
               {/* Active Tab Diff Breadcrumbs & Editor Controls */}
               {activeTab && activeTabData && (
                 <>
-                  <div className="shrink-0 px-3 py-1.5 border-b bg-card flex items-center justify-between gap-2 flex-wrap">
+                  <div className="shrink-0 px-4 py-2 border-b bg-card flex items-center justify-between gap-2 flex-wrap">
                     {/* Left: Path Breadcrumb & Status */}
                     <div className="flex items-center gap-2 min-w-0">
                       <FileIcon name={activeTab} className="size-4 shrink-0" />
@@ -1046,16 +1046,16 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                       <StatusBadge status={activeTabData.node.status} size="md" />
 
                       {copiedPath === activeTab ? (
-                        <span className="flex items-center gap-1 text-[10px] text-success font-medium">
-                          <IconCheck className="size-3" /> Copied
+                        <span className="flex items-center gap-2 text-xs text-success font-medium">
+                          <IconCheck className="size-4" /> Copied
                         </span>
                       ) : (
                         <button
                           onClick={() => handleCopyPath(activeTab)}
-                          className="text-muted-foreground hover:text-foreground p-0.5 rounded transition-colors cursor-pointer"
+                          className="text-muted-foreground hover:text-foreground p-0 rounded transition-colors cursor-pointer"
                           title="Copy file path"
                         >
-                          <IconCopy className="size-3.5" />
+                          <IconCopy className="size-4" />
                         </button>
                       )}
                     </div>
@@ -1071,15 +1071,15 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                         title="Add to chat"
                         aria-label="Add comparison to chat"
                       >
-                        <IconMessagePlus className="size-3.5" />
+                        <IconMessagePlus className="size-4" />
                       </Button>
 
                       {/* Left vs Right Side Origin Indicator */}
-                      <div className="hidden md:flex items-center gap-1.5 text-[11px] text-muted-foreground bg-muted/40 px-2 py-0.5 rounded border">
+                      <div className="hidden md:flex items-center gap-2 text-xs text-muted-foreground bg-muted/40 px-2 py-0 rounded border">
                         <span className={cn(baseIsRepo ? "font-semibold text-foreground" : "")}>
                           Left: {baseIsRepo ? "Repo" : "TWX"}
                         </span>
-                        <IconArrowLeft className="size-3" />
+                        <IconArrowLeft className="size-4" />
                         <span className={cn(!baseIsRepo ? "font-semibold text-foreground" : "")}>
                           Right: {baseIsRepo ? "TWX" : "Repo"}
                         </span>
@@ -1090,65 +1090,65 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                         <div className="flex items-center rounded border bg-background overflow-hidden">
                           <button
                             onClick={handlePrevDiff}
-                            className="px-2 py-1 text-xs hover:bg-accent text-muted-foreground hover:text-foreground transition-colors border-r cursor-pointer"
+                            className="px-2 py-2 text-xs hover:bg-accent text-muted-foreground hover:text-foreground transition-colors border-r cursor-pointer"
                             title="Previous difference (Shift+F7)"
                           >
-                            <IconArrowUp className="size-3.5" />
+                            <IconArrowUp className="size-4" />
                           </button>
 
                           <button
                             onClick={handleNextDiff}
-                            className="px-2 py-1 text-xs hover:bg-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                            className="px-2 py-2 text-xs hover:bg-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                             title="Next difference (F7)"
                           >
-                            <IconArrowDown className="size-3.5" />
+                            <IconArrowDown className="size-4" />
                           </button>
                         </div>
                       )}
 
                       {/* Side-by-side vs Inline Toggle */}
                       {activeTabData.node.status !== "identical" && (
-                        <div className="flex items-center rounded border bg-background overflow-hidden p-0.5 text-xs">
+                        <div className="flex items-center rounded border bg-background overflow-hidden p-0 text-xs">
                           <button
                             onClick={() => setDiffView("side")}
                             className={cn(
-                              "flex items-center gap-1 px-2 py-0.5 rounded transition-colors text-[11px] cursor-pointer",
+                              "flex items-center gap-2 px-2 py-0 rounded transition-colors text-xs cursor-pointer",
                               diffView === "side"
                                 ? "bg-primary text-primary-foreground font-medium"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
                             )}
                             title="Side by side diff"
                           >
-                            <IconColumns className="size-3" />
+                            <IconColumns className="size-4" />
                             <span className="hidden lg:inline">Side-by-side</span>
                           </button>
                           <button
                             onClick={() => setDiffView("inline")}
                             className={cn(
-                              "flex items-center gap-1 px-2 py-0.5 rounded transition-colors text-[11px] cursor-pointer",
+                              "flex items-center gap-2 px-2 py-0 rounded transition-colors text-xs cursor-pointer",
                               diffView === "inline"
                                 ? "bg-primary text-primary-foreground font-medium"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
                             )}
                             title="Inline unified diff"
                           >
-                            <IconLayoutList className="size-3" />
+                            <IconLayoutList className="size-4" />
                             <span className="hidden lg:inline">Inline</span>
                           </button>
                         </div>
                       )}
 
                       {/* Editor Preferences: Whitespace & Wordwrap */}
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-2">
                         <Button
                           variant={ignoreTrimWhitespace ? "secondary" : "ghost"}
                           size="sm"
-                          className="h-7 px-2 text-[11px] cursor-pointer"
+                          className="h-8 px-2 text-xs cursor-pointer"
                           onClick={() => setIgnoreTrimWhitespace((v) => !v)}
                           title="Toggle ignore leading/trailing whitespace changes"
                         >
-                          <IconSpace className="size-3.5" />
-                          <span className="hidden xl:inline ml-1">
+                          <IconSpace className="size-4" />
+                          <span className="hidden xl:inline ml-2">
                             {ignoreTrimWhitespace ? "Ignore WS" : "Exact WS"}
                           </span>
                         </Button>
@@ -1156,12 +1156,12 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                         <Button
                           variant={wordWrap ? "secondary" : "ghost"}
                           size="sm"
-                          className="h-7 px-2 text-[11px] cursor-pointer"
+                          className="h-8 px-2 text-xs cursor-pointer"
                           onClick={() => setWordWrap((v) => !v)}
                           title="Toggle word wrap"
                         >
-                          <IconTextWrap className="size-3.5" />
-                          <span className="hidden xl:inline ml-1">
+                          <IconTextWrap className="size-4" />
+                          <span className="hidden xl:inline ml-2">
                             {wordWrap ? "Wrap" : "No Wrap"}
                           </span>
                         </Button>
@@ -1171,28 +1171,28 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
 
                   {/* One-Sided File Warning Notice */}
                   {activeTabData.node.status === "added" && (
-                    <div className="px-3 py-1.5 bg-success/10 border-b border-success/20 text-xs text-success flex items-center justify-between">
+                    <div className="px-4 py-2 bg-success/10 border-b border-success/20 text-xs text-success flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <IconPlus className="size-4 shrink-0" />
                         <span>
                           This file only exists in <strong>TWX Entities</strong> (Added / New file).
                         </span>
                       </div>
-                      <span className="font-mono text-[11px] opacity-80">
+                      <span className="font-mono text-xs opacity-80">
                         {formatBytes(activeTabData.rightSize)}
                       </span>
                     </div>
                   )}
 
                   {activeTabData.node.status === "removed" && (
-                    <div className="px-3 py-1.5 bg-destructive/10 border-b border-destructive/20 text-xs text-destructive flex items-center justify-between">
+                    <div className="px-4 py-2 bg-destructive/10 border-b border-destructive/20 text-xs text-destructive flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <IconMinus className="size-4 shrink-0" />
                         <span>
                           This file only exists in <strong>Repo</strong> (Deleted / Missing in TWX).
                         </span>
                       </div>
-                      <span className="font-mono text-[11px] opacity-80">
+                      <span className="font-mono text-xs opacity-80">
                         {formatBytes(activeTabData.leftSize)}
                       </span>
                     </div>
@@ -1236,8 +1236,8 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                             options={{
                               readOnly: true,
                               automaticLayout: true,
-                              fontSize: 12.5,
-                              lineHeight: 20,
+                              fontSize: 12,
+                              lineHeight: 16,
                               fontFamily:
                                 "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
                               minimap: { enabled: true },
@@ -1278,8 +1278,8 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                               originalEditable: false,
                               renderSideBySide: diffView === "side",
                               automaticLayout: true,
-                              fontSize: 12.5,
-                              lineHeight: 20,
+                              fontSize: 12,
+                              lineHeight: 16,
                               fontFamily:
                                 "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
                               minimap: { enabled: true },
@@ -1332,11 +1332,11 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
               {treeData ? (
                 <div className="max-w-xl w-full flex flex-col gap-6">
                   {/* Dashboard Header */}
-                  <div className="text-center space-y-1">
-                    <div className="inline-flex p-3 rounded-2xl bg-primary/10 text-primary mb-1">
+                  <div className="text-center space-y-2">
+                    <div className="inline-flex p-4 rounded-2xl bg-primary/10 text-primary mb-2">
                       <IconGitCompare className="size-8" />
                     </div>
-                    <h2 className="text-lg font-semibold tracking-tight">
+                    <h2 className="text-base font-semibold tracking-tight">
                       Comparison Summary for <span className="text-primary">{selectedEnv}</span>
                     </h2>
                     <p className="text-xs text-muted-foreground">
@@ -1345,82 +1345,82 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                   </div>
 
                   {/* Summary Metric Cards */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <button
                       onClick={() => setStatusFilter("modified")}
-                      className="p-3 rounded-xl border bg-card hover:bg-accent/40 transition-all text-left flex flex-col gap-1 cursor-pointer group"
+                      className="p-4 rounded-xl border bg-card hover:bg-accent/40 transition-all text-left flex flex-col gap-2 cursor-pointer group"
                     >
-                      <span className="text-[11px] text-muted-foreground flex items-center justify-between">
+                      <span className="text-xs text-muted-foreground flex items-center justify-between">
                         Modified
-                        <IconEdit className="size-3.5 text-warning" />
+                        <IconEdit className="size-4 text-warning" />
                       </span>
                       <span className="text-2xl font-bold tabular text-warning">
                         {treeData.summary.modified}
                       </span>
-                      <span className="text-[10px] text-muted-foreground group-hover:text-foreground flex items-center gap-1">
-                        Files with diffs <IconArrowRight className="size-3" />
+                      <span className="text-xs text-muted-foreground group-hover:text-foreground flex items-center gap-2">
+                        Files with diffs <IconArrowRight className="size-4" />
                       </span>
                     </button>
 
                     <button
                       onClick={() => setStatusFilter("added")}
-                      className="p-3 rounded-xl border bg-card hover:bg-accent/40 transition-all text-left flex flex-col gap-1 cursor-pointer group"
+                      className="p-4 rounded-xl border bg-card hover:bg-accent/40 transition-all text-left flex flex-col gap-2 cursor-pointer group"
                     >
-                      <span className="text-[11px] text-muted-foreground flex items-center justify-between">
+                      <span className="text-xs text-muted-foreground flex items-center justify-between">
                         Added
-                        <IconPlus className="size-3.5 text-success" />
+                        <IconPlus className="size-4 text-success" />
                       </span>
                       <span className="text-2xl font-bold tabular text-success">
                         {treeData.summary.added}
                       </span>
-                      <span className="text-[10px] text-muted-foreground group-hover:text-foreground flex items-center gap-1">
-                        Only in TWX <IconArrowRight className="size-3" />
+                      <span className="text-xs text-muted-foreground group-hover:text-foreground flex items-center gap-2">
+                        Only in TWX <IconArrowRight className="size-4" />
                       </span>
                     </button>
 
                     <button
                       onClick={() => setStatusFilter("removed")}
-                      className="p-3 rounded-xl border bg-card hover:bg-accent/40 transition-all text-left flex flex-col gap-1 cursor-pointer group"
+                      className="p-4 rounded-xl border bg-card hover:bg-accent/40 transition-all text-left flex flex-col gap-2 cursor-pointer group"
                     >
-                      <span className="text-[11px] text-muted-foreground flex items-center justify-between">
+                      <span className="text-xs text-muted-foreground flex items-center justify-between">
                         Deleted
-                        <IconMinus className="size-3.5 text-destructive" />
+                        <IconMinus className="size-4 text-destructive" />
                       </span>
                       <span className="text-2xl font-bold tabular text-destructive">
                         {treeData.summary.removed}
                       </span>
-                      <span className="text-[10px] text-muted-foreground group-hover:text-foreground flex items-center gap-1">
-                        Only in Repo <IconArrowRight className="size-3" />
+                      <span className="text-xs text-muted-foreground group-hover:text-foreground flex items-center gap-2">
+                        Only in Repo <IconArrowRight className="size-4" />
                       </span>
                     </button>
 
                     <button
                       onClick={() => setStatusFilter("identical")}
-                      className="p-3 rounded-xl border bg-card hover:bg-accent/40 transition-all text-left flex flex-col gap-1 cursor-pointer group"
+                      className="p-4 rounded-xl border bg-card hover:bg-accent/40 transition-all text-left flex flex-col gap-2 cursor-pointer group"
                     >
-                      <span className="text-[11px] text-muted-foreground flex items-center justify-between">
+                      <span className="text-xs text-muted-foreground flex items-center justify-between">
                         Identical
-                        <IconEqual className="size-3.5 text-info" />
+                        <IconEqual className="size-4 text-info" />
                       </span>
                       <span className="text-2xl font-bold tabular text-muted-foreground">
                         {treeData.summary.identical}
                       </span>
-                      <span className="text-[10px] text-muted-foreground group-hover:text-foreground flex items-center gap-1">
-                        Matching files <IconArrowRight className="size-3" />
+                      <span className="text-xs text-muted-foreground group-hover:text-foreground flex items-center gap-2">
+                        Matching files <IconArrowRight className="size-4" />
                       </span>
                     </button>
                   </div>
 
                   {/* Changed Files Quick-List */}
                   {totalChanges > 0 ? (
-                    <div className="rounded-xl border bg-card p-4 space-y-3">
+                    <div className="rounded-xl border bg-card p-4 space-y-4">
                       <div className="flex items-center justify-between border-b pb-2">
                         <span className="text-xs font-semibold">Quick Open Changed Files</span>
-                        <span className="text-[11px] text-muted-foreground font-mono">
+                        <span className="text-xs text-muted-foreground font-mono">
                           {totalChanges} changed file{totalChanges !== 1 ? "s" : ""}
                         </span>
                       </div>
-                      <div className="max-h-48 overflow-y-auto space-y-1 pr-1">
+                      <div className="max-h-48 overflow-y-auto space-y-2 pr-2">
                         {treeData.nodes
                           .filter((n) => n.type === "file" && n.status !== "identical")
                           .slice(0, 15)
@@ -1428,10 +1428,10 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                             <button
                               key={node.path}
                               onClick={() => handleFileClick(node.path, node)}
-                              className="w-full flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-muted/60 text-left transition-colors text-xs font-mono cursor-pointer"
+                              className="w-full flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-muted/60 text-left transition-colors text-xs font-mono cursor-pointer"
                             >
                               <div className="flex items-center gap-2 truncate">
-                                <FileIcon name={node.name} className="size-3.5 shrink-0" />
+                                <FileIcon name={node.name} className="size-4 shrink-0" />
                                 <span className="truncate">{node.path}</span>
                               </div>
                               <StatusBadge status={node.status} />
@@ -1441,35 +1441,35 @@ export function CompareExplorer({ envs }: CompareExplorerProps) {
                     </div>
                   ) : (
                     <div className="rounded-xl border bg-card p-4 text-center text-xs text-muted-foreground">
-                      <IconCheck className="size-5 text-success mx-auto mb-1" />
+                      <IconCheck className="size-6 text-success mx-auto mb-2" />
                       <p className="font-semibold text-foreground">All files are identical</p>
-                      <p className="text-[11px] mt-0.5">Repo and TWX entities are in sync for this environment.</p>
+                      <p className="text-xs mt-0">Repo and TWX entities are in sync for this environment.</p>
                     </div>
                   )}
 
                   {/* Keyboard Shortcuts Reference */}
-                  <div className="rounded-xl border bg-card/40 p-3 text-[11px] text-muted-foreground flex items-center justify-around flex-wrap gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <kbd className="px-1.5 py-0.5 rounded bg-muted border font-mono text-[10px]">F7</kbd>
+                  <div className="rounded-xl border bg-card/40 p-4 text-xs text-muted-foreground flex items-center justify-around flex-wrap gap-2">
+                    <div className="flex items-center gap-2">
+                      <kbd className="px-2 py-0 rounded bg-muted border font-mono text-xs">F7</kbd>
                       <span>Next Diff</span>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <kbd className="px-1.5 py-0.5 rounded bg-muted border font-mono text-[10px]">Shift+F7</kbd>
+                    <div className="flex items-center gap-2">
+                      <kbd className="px-2 py-0 rounded bg-muted border font-mono text-xs">Shift+F7</kbd>
                       <span>Prev Diff</span>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <kbd className="px-1.5 py-0.5 rounded bg-muted border font-mono text-[10px]">Esc</kbd>
+                    <div className="flex items-center gap-2">
+                      <kbd className="px-2 py-0 rounded bg-muted border font-mono text-xs">Esc</kbd>
                       <span>Close Tab</span>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col items-center justify-center text-center gap-3 max-w-sm">
+                <div className="flex flex-col items-center justify-center text-center gap-4 max-w-sm">
                   <div className="p-4 rounded-2xl bg-muted border">
                     <IconFileDiff className="size-8 text-muted-foreground" />
                   </div>
                   <h3 className="font-semibold text-sm">No Active Comparison</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-xs text-muted-foreground leading-6">
                     Select your target environment and start comparison from the top bar to inspect differences.
                   </p>
                 </div>

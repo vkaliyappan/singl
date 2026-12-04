@@ -76,7 +76,7 @@ function Segmented<T extends string>({
   onChange: (v: T) => void
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-0.5 rounded-lg bg-muted p-0.5">
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-0 rounded-lg bg-muted p-0">
       {options.map((o) => (
         <button
           key={o.value}
@@ -87,7 +87,7 @@ function Segmented<T extends string>({
           title={o.title}
           onClick={() => onChange(o.value)}
           className={cn(
-            "h-6 rounded-md px-2.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+            "h-6 rounded-md px-2 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
             value === o.value ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
           )}
         >
@@ -249,8 +249,8 @@ export function ReportDialog({
         </DialogHeader>
 
         <fieldset disabled={busy} className="contents">
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
               <Label htmlFor={`${ids}-run`}>Run</Label>
               <NativeSelect className="w-full" id={`${ids}-run`} value={runId} onChange={(e) => setRunId(e.target.value)}>
                 <NativeSelectOption value="">Latest run</NativeSelectOption>
@@ -262,7 +262,7 @@ export function ReportDialog({
               </NativeSelect>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <Label>Cases</Label>
               <Segmented
                 label="Cases"
@@ -280,15 +280,15 @@ export function ReportDialog({
               />
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <Label>Format</Label>
               <Segmented label="Format" value={format} onChange={pickFormat} options={FORMATS} />
             </div>
 
             {format === "docx" && (
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor={`${ids}-template`}>Style template (optional)</Label>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <Input
                     id={`${ids}-template`}
                     readOnly
@@ -305,12 +305,12 @@ export function ReportDialog({
                     </Button>
                   )}
                 </div>
-                <p className="text-[11px] text-muted-foreground">Uses the fonts and styles of an existing unit test document.</p>
+                <p className="text-xs text-muted-foreground">Uses the fonts and styles of an existing unit test document.</p>
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex flex-col gap-1.5">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor={`${ids}-story`}>User story</Label>
                 <Input
                   id={`${ids}-story`}
@@ -320,7 +320,7 @@ export function ReportDialog({
                   onChange={(e) => setUserStory(e.target.value)}
                 />
               </div>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor={`${ids}-iteration`}>Iteration</Label>
                 <Input
                   id={`${ids}-iteration`}
@@ -332,8 +332,8 @@ export function ReportDialog({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex flex-col gap-1.5">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor={`${ids}-title`}>Title</Label>
                 <Input
                   id={`${ids}-title`}
@@ -345,13 +345,13 @@ export function ReportDialog({
                   }}
                 />
               </div>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor={`${ids}-by`}>Prepared by</Label>
                 <Input id={`${ids}-by`} className="text-xs" value={preparedBy} onChange={(e) => setPreparedBy(e.target.value)} />
               </div>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <Label>Screenshots</Label>
               <Segmented
                 label="Screenshots"
@@ -365,9 +365,9 @@ export function ReportDialog({
               />
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <Label htmlFor={`${ids}-path`}>Location</Label>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <Input
                   id={`${ids}-path`}
                   readOnly
@@ -380,7 +380,7 @@ export function ReportDialog({
                 </Button>
               </div>
               {format === "md" && (
-                <p className="text-[11px] text-muted-foreground">Screenshots are saved in a folder next to the file.</p>
+                <p className="text-xs text-muted-foreground">Screenshots are saved in a folder next to the file.</p>
               )}
             </div>
           </div>
@@ -389,7 +389,7 @@ export function ReportDialog({
         <ErrorNote message={error} />
         {busy && (
           <p className="flex items-center gap-2 text-xs text-muted-foreground" role="status">
-            <IconLoader2 className="size-3.5 shrink-0 animate-spin" />
+            <IconLoader2 className="size-4 shrink-0 animate-spin" />
             <span className="truncate">{progress || "Working"}</span>
           </p>
         )}

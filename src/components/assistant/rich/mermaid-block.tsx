@@ -91,11 +91,11 @@ export function MermaidBlock({ source }: { source: string }) {
 
   const stable = settled === source;
   const btn =
-    "flex size-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
+    "flex size-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
 
   return (
     <div className="group/mermaid relative my-2 rounded-md border bg-card">
-      <div className="absolute top-1 right-1 z-10 flex gap-0.5 rounded bg-background/80 opacity-0 transition-opacity group-hover/mermaid:opacity-100 focus-within:opacity-100">
+      <div className="absolute top-2 right-2 z-10 flex gap-0 rounded bg-background/80 opacity-0 transition-opacity group-hover/mermaid:opacity-100 focus-within:opacity-100">
         <button
           type="button"
           className={btn}
@@ -104,7 +104,7 @@ export function MermaidBlock({ source }: { source: string }) {
           aria-pressed={showSource}
           onClick={() => setShowSource((v) => !v)}
         >
-          <IconCode className="size-3" />
+          <IconCode className="size-4" />
         </button>
         <button
           type="button"
@@ -119,9 +119,9 @@ export function MermaidBlock({ source }: { source: string }) {
           }}
         >
           {copied ? (
-            <IconCheck className="size-3" />
+            <IconCheck className="size-4" />
           ) : (
-            <IconCopy className="size-3" />
+            <IconCopy className="size-4" />
           )}
         </button>
         {svg && (
@@ -132,7 +132,7 @@ export function MermaidBlock({ source }: { source: string }) {
             aria-label="Open larger"
             onClick={() => setBig(true)}
           >
-            <IconArrowsMaximize className="size-3" />
+            <IconArrowsMaximize className="size-4" />
           </button>
         )}
       </div>
@@ -140,24 +140,24 @@ export function MermaidBlock({ source }: { source: string }) {
       {svg && (
         <div
           className={cn(
-            "flex justify-center overflow-x-auto p-3 [&>svg]:h-auto [&>svg]:max-w-full",
+            "flex justify-center overflow-x-auto p-4 [&>svg]:h-auto [&>svg]:max-w-full",
             !!error && !stable && "opacity-70",
           )}
           dangerouslySetInnerHTML={{ __html: svg }}
         />
       )}
       {!svg && !(error && stable) && (
-        <p className="px-3 pt-2 text-[11px] text-muted-foreground">
+        <p className="px-4 pt-2 text-xs text-muted-foreground">
           Diagram: rendering…
         </p>
       )}
       {error && stable && (
-        <p className="px-3 pt-2 text-[11px] text-destructive">
+        <p className="px-4 pt-2 text-xs text-destructive">
           Diagram error: {error}
         </p>
       )}
       {(showSource || !svg) && (
-        <pre className="selectable overflow-x-auto p-2.5 font-mono text-[11px] leading-relaxed">
+        <pre className="selectable overflow-x-auto p-2 font-mono text-xs leading-6">
           {source}
         </pre>
       )}

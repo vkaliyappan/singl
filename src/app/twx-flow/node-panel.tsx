@@ -256,8 +256,8 @@ export function NodePanel({
     storage: LAYOUT_STORAGE,
   });
 
-  const column = "flex min-h-0 min-w-0 flex-col gap-2 overflow-hidden p-3";
-  const heading = "flex items-center gap-1.5 text-xs font-semibold tracking-tight";
+  const column = "flex min-h-0 min-w-0 flex-col gap-2 overflow-hidden p-4";
+  const heading = "flex items-center gap-2 text-xs font-semibold tracking-tight";
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-background/80">
@@ -276,26 +276,26 @@ export function NodePanel({
           "relative m-auto flex flex-col overflow-hidden border bg-background shadow-2xl",
           fullscreen
             ? "h-full w-full rounded-none border-0"
-            : "h-[88vh] w-[95vw] max-w-[1240px] rounded-xl xl:max-w-[1600px] 2xl:max-w-[1900px]"
+            : "h-[88vh] w-[95vw] max-w-[1240px] rounded-xl xl:max-w-[1600px] 2xl:max-w-476"
         )}
       >
         {/* Header */}
-        <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
+        <div className="flex shrink-0 items-center gap-2 border-b px-4 py-2">
           <Input
             value={node.label}
             onChange={(e) => onRename(node.id, e.target.value)}
-            className="h-7 w-64 text-xs font-medium"
+            className="h-8 w-64 text-xs font-medium"
           />
           <span className="truncate font-mono text-xs text-muted-foreground">
             {subtitleOf(node)}
           </span>
           {graph.nodes.some((n) => n.id !== node.id && n.label === node.label) && (
-            <Badge variant="destructive" className="shrink-0 text-[10px]">
+            <Badge variant="destructive" className="shrink-0 text-xs">
               duplicate title — expressions address nodes by title
             </Badge>
           )}
 
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-2">
             {node.kind === "service" && (
               <>
                 <Button
@@ -353,7 +353,7 @@ export function NodePanel({
               onClick={() => onRunNode(node.id, "step")}
               title="Run just this node, reusing the results already on the board"
             >
-              {running ? <Spinner className="size-3.5" /> : <IconPlayerPlay />}
+              {running ? <Spinner className="size-4" /> : <IconPlayerPlay />}
               Test step
             </Button>
             <Button
@@ -412,7 +412,7 @@ export function NodePanel({
             <div className={heading}>
               Input
               {inputIsSample && inputNode && (
-                <Badge variant="outline" className="text-[9px]">
+                <Badge variant="outline" className="text-xs">
                   declared schema
                 </Badge>
               )}
@@ -427,7 +427,7 @@ export function NodePanel({
               <>
                 {/* Every upstream node is available at once — pick whose fields
                     to browse; expressions can mix as many as you like. */}
-                <div className="flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-2">
                   {upstream.map((n) => (
                     <Button
                       key={n.id}
@@ -450,7 +450,7 @@ export function NodePanel({
 
                 {inputNode && (
                   <>
-                    <p className="flex flex-wrap items-center gap-1 text-[10px] text-muted-foreground">
+                    <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       {isPrimaryParent ? (
                         <>
                           <code className="font-mono">$json</code> ·{" "}
@@ -495,7 +495,7 @@ export function NodePanel({
             <div className={heading}>
               {BODY_HEADING[node.kind] ?? "Parameters"}
               {node.kind === "service" && (
-                <span className="text-[10px] font-normal text-muted-foreground">
+                <span className="text-xs font-normal text-muted-foreground">
                   {node.params.length} input{node.params.length === 1 ? "" : "s"}
                 </span>
               )}
@@ -503,7 +503,7 @@ export function NodePanel({
                 <Badge
                   variant="outline"
                   className={cn(
-                    "text-[9px]",
+                    "text-xs",
                     filterPreview.error
                       ? "border-destructive/50 text-destructive"
                       : filterPreview.warning
@@ -521,7 +521,7 @@ export function NodePanel({
                 <Badge
                   variant="outline"
                   className={cn(
-                    "text-[9px]",
+                    "text-xs",
                     preview.error
                       ? "border-destructive/50 text-destructive"
                       : preview.branch === "true"
@@ -552,13 +552,13 @@ export function NodePanel({
                   value={node.notes ?? ""}
                   onChange={(e) => onChange(node.id, { notes: e.target.value })}
                   placeholder="Notes — why this step exists…"
-                  className="min-h-9 shrink-0 text-xs"
+                  className="min-h-10 shrink-0 text-xs"
                 />
               </>
             ) : (
-              <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-auto pr-1">
+              <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-auto pr-2">
                 {node.kind !== "service" ? (
-                  <div className="border-b pb-2.5">
+                  <div className="border-b pb-2">
                     <NodeSettings
                       node={node}
                       ctx={ctx}
@@ -578,7 +578,7 @@ export function NodePanel({
                       </p>
                     )}
                     {node.params.map((param) => (
-                      <div key={param.name} className="border-b pb-2.5 last:border-b-0">
+                      <div key={param.name} className="border-b pb-2 last:border-b-0">
                         <ExpressionField
                           param={param}
                           value={node.inputs?.[param.name] ?? ""}
@@ -593,8 +593,8 @@ export function NodePanel({
                   </>
                 )}
 
-                <div className="mt-1">
-                  <p className="mb-1 text-[10px] text-muted-foreground">Notes</p>
+                <div className="mt-2">
+                  <p className="mb-2 text-xs text-muted-foreground">Notes</p>
                   <Textarea
                     value={node.notes ?? ""}
                     onChange={(e) => onChange(node.id, { notes: e.target.value })}
@@ -615,7 +615,7 @@ export function NodePanel({
               {schema.dataShape ? (
                 <Badge
                   variant="outline"
-                  className="text-[10px] hover:border-primary/50 hover:text-primary"
+                  className="text-xs hover:border-primary/50 hover:text-primary"
                   render={
                     <a
                       href={twxEntityHref({
@@ -634,18 +634,18 @@ export function NodePanel({
                   <IconExternalLink data-icon="inline-end" />
                 </Badge>
               ) : (
-                <Badge variant="outline" className="text-[10px]">
+                <Badge variant="outline" className="text-xs">
                   {describeSchema(schema)}
                 </Badge>
               )}
               {outputIsSample ? (
-                <Badge variant="outline" className="text-[9px]">
+                <Badge variant="outline" className="text-xs">
                   not run yet
                 </Badge>
               ) : (
                 <span
                   className={cn(
-                    "text-[10px] font-normal",
+                    "text-xs font-normal",
                     state?.status === "ok" ? "text-success" : "text-destructive"
                   )}
                 >
@@ -669,8 +669,8 @@ export function NodePanel({
             </div>
 
             {state?.status === "error" && (
-              <p className="flex items-start gap-1.5 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-xs text-destructive">
-                <IconAlertCircle className="mt-0.5 size-3.5 shrink-0" />
+              <p className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-xs text-destructive">
+                <IconAlertCircle className="mt-0 size-4 shrink-0" />
                 <span className="min-w-0 flex-1 break-words whitespace-pre-wrap">{state.error}</span>
                 <CopyButton text={state.error ?? ""} />
               </p>
@@ -685,11 +685,11 @@ export function NodePanel({
               initialTab={outputIsSample ? "schema" : "table"}
               hint={
                 node.kind !== "service" && outputIsSample ? (
-                  <span className="ml-1 text-[10px] text-muted-foreground">
+                  <span className="ml-2 text-xs text-muted-foreground">
                     {OUTPUT_HINT[node.kind]}
                   </span>
                 ) : schema.baseType === "INFOTABLE" && !schema.fields.length ? (
-                  <span className="ml-1 text-[10px] text-muted-foreground">
+                  <span className="ml-2 text-xs text-muted-foreground">
                     {schema.dataShape
                       ? "DataShape not resolved — press refresh"
                       : "Shape declared dynamically"}
@@ -699,22 +699,22 @@ export function NodePanel({
             />
 
             {state?.logs?.length ? (
-              <details className="shrink-0 rounded-md border p-1.5" open>
-                <summary className="cursor-pointer text-[10px] text-muted-foreground">
+              <details className="shrink-0 rounded-md border p-2" open>
+                <summary className="cursor-pointer text-xs text-muted-foreground">
                   console ({state.logs.length})
                 </summary>
-                <pre className="mt-1 max-h-32 overflow-auto font-mono text-[10px] whitespace-pre-wrap">
+                <pre className="mt-2 max-h-32 overflow-auto font-mono text-xs whitespace-pre-wrap">
                   {state.logs.join("\n")}
                 </pre>
               </details>
             ) : null}
 
             {state?.inputs && (
-              <details className="shrink-0 rounded-md border p-1.5">
-                <summary className="cursor-pointer text-[10px] text-muted-foreground">
+              <details className="shrink-0 rounded-md border p-2">
+                <summary className="cursor-pointer text-xs text-muted-foreground">
                   {node.kind === "service" ? "Request body sent" : "What this node decided"}
                 </summary>
-                <JsonView value={state.inputs} className="mt-1 max-h-32 overflow-auto" />
+                <JsonView value={state.inputs} className="mt-2 max-h-32 overflow-auto" />
               </details>
             )}
           </ResizablePanel>

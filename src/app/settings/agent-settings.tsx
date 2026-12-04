@@ -47,7 +47,7 @@ export function AgentSettings() {
 
   return (
     <Card className="gap-0 py-0">
-      <CardHeader className="border-b px-3.5 py-2.5">
+      <CardHeader className="border-b px-4 py-2">
         <div className="flex items-center gap-2">
           <IconRobot className="size-4 text-primary" />
           <CardTitle className="text-xs font-semibold">Coding-agent CLIs</CardTitle>
@@ -55,35 +55,35 @@ export function AgentSettings() {
             <IconRefresh />
           </Button>
         </div>
-        <CardDescription className="text-[11px]">
+        <CardDescription className="text-xs">
           Which agents Service Flow Agent nodes can run. The CLIs run on this computer, signed in as you, in your
           workspace folder (or <code className="font-mono">TWX_FLOW_AGENT_ROOT</code> when set).
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3 p-3.5">
-        {!agents && !error && <p className="text-[11px] text-muted-foreground">Looking for installed CLIs…</p>}
+      <CardContent className="space-y-4 p-4">
+        {!agents && !error && <p className="text-xs text-muted-foreground">Looking for installed CLIs…</p>}
         {agents && (
           <ul className="divide-y rounded-md border">
             {agents.map((agent) => (
-              <li key={agent.provider} className="flex items-center gap-3 px-3 py-2">
+              <li key={agent.provider} className="flex items-center gap-4 px-4 py-2">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-medium">{agent.title}</span>
                     {agent.installed ? (
                       <Badge
-                        variant="success" className="h-4 py-0 text-[10px] font-normal"
+                        variant="success" className="h-4 py-0 text-xs font-normal"
                       >
                         Installed
                       </Badge>
                     ) : (
                       <Badge
-                        variant="warning" className="h-4 py-0 text-[10px] font-normal"
+                        variant="warning" className="h-4 py-0 text-xs font-normal"
                       >
                         Not found
                       </Badge>
                     )}
                   </div>
-                  <p className="text-[10px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     <code className="font-mono">{agent.bin}</code>
                     {!agent.installed && " is not on PATH"}
                   </p>
@@ -98,7 +98,7 @@ export function AgentSettings() {
             ))}
           </ul>
         )}
-        {error && <p className="text-[10px] font-medium text-destructive">{error}</p>}
+        {error && <p className="text-xs font-medium text-destructive">{error}</p>}
       </CardContent>
     </Card>
   )

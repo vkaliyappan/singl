@@ -57,6 +57,15 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  /* Type scale on the 8px grid: 12/16, 14/24, 16/24, 24/32, 32/40, 40/48 */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base--line-height: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 3rem;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -75,11 +84,11 @@
   --popover-foreground: oklch(0.2 0.012 270);
   --primary: oklch(0.52 0.2 275);
   --primary-foreground: oklch(0.985 0.005 275);
-  --secondary: oklch(0.955 0.004 270);
+  --secondary: oklch(0.955 0.008 275);
   --secondary-foreground: oklch(0.25 0.012 270);
-  --muted: oklch(0.955 0.004 270);
+  --muted: oklch(0.955 0.008 275);
   --muted-foreground: oklch(0.52 0.012 270);
-  --accent: oklch(0.95 0.006 270);
+  --accent: oklch(0.945 0.012 275);
   --accent-foreground: oklch(0.22 0.012 270);
   --destructive: oklch(0.577 0.215 27.325);
   /* Status hues: use as text (text-success), tint (bg-success/10) or border (border-success/30).
@@ -90,8 +99,8 @@
   --warning-foreground: oklch(0.985 0.01 85);
   --info: oklch(0.5 0.16 245);
   --info-foreground: oklch(0.985 0.01 245);
-  --border: oklch(0.915 0.005 270);
-  --input: oklch(0.905 0.006 270);
+  --border: oklch(0.912 0.008 275);
+  --input: oklch(0.9 0.009 275);
   --ring: oklch(0.52 0.2 275 / 55%);
   --chart-1: oklch(0.785 0.115 274.713);
   --chart-2: oklch(0.585 0.233 277.117);
@@ -100,15 +109,15 @@
   --chart-5: oklch(0.398 0.195 277.366);
   --radius: 0.625rem;
   /* Window chrome: title bar + sidebar share one surface */
-  --chrome: oklch(0.962 0.004 270);
+  --chrome: oklch(0.958 0.009 275);
   --chrome-highlight: oklch(1 0 0 / 70%);
-  --sidebar: oklch(0.962 0.004 270);
+  --sidebar: oklch(0.958 0.009 275);
   --sidebar-foreground: oklch(0.3 0.012 270);
   --sidebar-primary: oklch(0.52 0.2 275);
   --sidebar-primary-foreground: oklch(0.985 0.005 275);
-  --sidebar-accent: oklch(0.925 0.006 270);
+  --sidebar-accent: oklch(0.925 0.016 275);
   --sidebar-accent-foreground: oklch(0.2 0.012 270);
-  --sidebar-border: oklch(0.9 0.006 270);
+  --sidebar-border: oklch(0.9 0.009 275);
   --sidebar-ring: oklch(0.52 0.2 275 / 55%);
   --scrollbar: oklch(0.2 0.012 270 / 18%);
   --scrollbar-hover: oklch(0.2 0.012 270 / 32%);
@@ -123,11 +132,11 @@
   --popover-foreground: oklch(0.94 0.004 270);
   --primary: oklch(0.66 0.17 275);
   --primary-foreground: oklch(0.16 0.02 275);
-  --secondary: oklch(0.255 0.008 270);
+  --secondary: oklch(0.255 0.012 275);
   --secondary-foreground: oklch(0.94 0.004 270);
-  --muted: oklch(0.255 0.008 270);
+  --muted: oklch(0.255 0.012 275);
   --muted-foreground: oklch(0.66 0.01 270);
-  --accent: oklch(0.26 0.009 270);
+  --accent: oklch(0.265 0.016 275);
   --accent-foreground: oklch(0.96 0.004 270);
   --destructive: oklch(0.704 0.191 22.216);
   --success: oklch(0.78 0.15 155);
@@ -144,9 +153,9 @@
   --chart-3: oklch(0.511 0.262 276.966);
   --chart-4: oklch(0.457 0.24 277.023);
   --chart-5: oklch(0.398 0.195 277.366);
-  --chrome: oklch(0.145 0.005 270);
+  --chrome: oklch(0.15 0.01 275);
   --chrome-highlight: oklch(1 0 0 / 4%);
-  --sidebar: oklch(0.145 0.005 270);
+  --sidebar: oklch(0.15 0.01 275);
   --sidebar-foreground: oklch(0.8 0.006 270);
   --sidebar-primary: oklch(0.66 0.17 275);
   --sidebar-primary-foreground: oklch(0.16 0.02 275);
@@ -209,15 +218,15 @@
   }
 
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
     background: var(--scrollbar);
-    border: 3px solid transparent;
+    border: 2px solid transparent;
     background-clip: padding-box;
     border-radius: 9999px;
   }
@@ -230,6 +239,19 @@
   }
 }
 
+/* Reduced motion: drop entrances and transitions, keep spinners turning so
+   "still working" stays visible. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animate-spin),
+  *:not(.animate-spin)::before,
+  *:not(.animate-spin)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Pop-out clock widget window: let the transparent native window show through */
 html.widget-window,
 html.widget-window body {
@@ -239,7 +261,7 @@ html.widget-window body {
 
 /* Assistant composer (Tiptap): markdown blocks as they look once sent. */
 .composer-editor > * + * {
-  margin-top: 0.4em;
+  margin-top: 0.5rem;
 }
 .composer-editor p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
@@ -248,14 +270,14 @@ html.widget-window body {
   pointer-events: none;
   color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
 }
-.composer-editor h1 { font-size: 1.25em; font-weight: 600; }
-.composer-editor h2 { font-size: 1.12em; font-weight: 600; }
+.composer-editor h1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.composer-editor h2 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
 .composer-editor h3 { font-weight: 600; }
-.composer-editor ul { list-style: disc; padding-left: 1.4em; }
-.composer-editor ol { list-style: decimal; padding-left: 1.4em; }
+.composer-editor ul { list-style: disc; padding-left: 1.5rem; }
+.composer-editor ol { list-style: decimal; padding-left: 1.5rem; }
 .composer-editor blockquote {
   border-left: 2px solid var(--border);
-  padding-left: 0.75em;
+  padding-left: 0.5rem;
   color: var(--muted-foreground);
 }
 .composer-editor code {
@@ -269,7 +291,7 @@ html.widget-window body {
   overflow-x: auto;
   border-radius: 0.375rem;
   background: var(--muted);
-  padding: 0.5em 0.75em;
+  padding: 0.5rem 1rem;
 }
 .composer-editor pre code {
   background: none;
@@ -338,17 +360,18 @@ html.widget-window body {
 
 .md-rich li.task-list-item { list-style: none; }
 .md-rich li.task-list-item input[type="checkbox"] { margin: 0 0.4em 0 -1.1em; vertical-align: middle; }
-.md-rich ul.contains-task-list { padding-left: 0.25rem; list-style: none; }
+.md-rich ul.contains-task-list { padding-left: 0.5rem; list-style: none; }
 
 .md-rich section.footnotes {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
   border-top: 1px solid var(--border);
   padding-top: 0.5rem;
-  font-size: 0.85em;
+  font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--muted-foreground);
 }
 .md-rich section.footnotes h2 { display: none; }
-.md-rich section.footnotes ol { padding-left: 1.25rem; }
+.md-rich section.footnotes ol { padding-left: 1.5rem; }
 .md-rich sup a { text-decoration: none; color: var(--primary); }
 
 /* DataGrid header-filter popup: the adapttable library draws it with inline
@@ -356,7 +379,7 @@ html.widget-window body {
    gap), so restyle it as a popover here. */
 [data-adapttable-part="filter-header-trigger"] > [data-adapttable-part="filter-header-cell"] {
   min-width: 14rem !important;
-  margin-top: 4px;
+  margin-top: 8px;
   padding: 0.5rem !important;
   background: var(--popover) !important;
   color: var(--popover-foreground) !important;
@@ -366,9 +389,67 @@ html.widget-window body {
   z-index: 30 !important;
 }
 [data-adapttable-part="filter-header-cell"] [data-adapttable-part="filter-field"] {
-  gap: 0.375rem !important;
+  gap: 0.5rem !important;
 }
 [data-adapttable-part="filter-header-cell"] :is([data-adapttable-part="filter-operator"], [data-adapttable-part="filter-input"], [data-adapttable-part="filter-select"]) {
-  height: 1.75rem;
+  height: 2rem;
   font-size: 0.75rem;
 }
+
+/* Windchill $metadata XML: clickable type names and the jumped-to definition */
+.wc-xml-link {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.wc-xml-link:hover {
+  text-decoration-style: solid;
+}
+.wc-xml-target {
+  background: color-mix(in oklab, #facc15 28%, transparent);
+}
+
+/* ===== Azure Wiki editor (Tiptap): pages styled close to how Azure DevOps shows them ===== */
+.wiki-editor { font-size: 0.875rem; line-height: 1.6; color: var(--foreground); min-height: 60vh; }
+.wiki-editor > * + * { margin-top: 0.75rem; }
+.wiki-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder); float: left; height: 0; pointer-events: none;
+  color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+.wiki-editor h1, .wiki-editor h2, .wiki-editor h3, .wiki-editor h4, .wiki-editor h5, .wiki-editor h6 {
+  font-weight: 600; line-height: 1.3; margin-top: 1.5rem;
+}
+.wiki-editor h1 { font-size: 1.75rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+.wiki-editor h2 { font-size: 1.375rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+.wiki-editor h3 { font-size: 1.125rem; }
+.wiki-editor h4 { font-size: 1rem; }
+.wiki-editor h5, .wiki-editor h6 { font-size: 0.875rem; }
+.wiki-editor > :first-child { margin-top: 0; }
+.wiki-editor ul { list-style: disc; padding-left: 1.75rem; }
+.wiki-editor ol { list-style: decimal; padding-left: 1.75rem; }
+.wiki-editor li > p { margin: 0; }
+.wiki-editor li + li { margin-top: 0.2rem; }
+.wiki-editor ul[data-type="taskList"] { list-style: none; padding-left: 0.25rem; }
+.wiki-editor ul[data-type="taskList"] li { display: flex; gap: 0.5rem; align-items: flex-start; }
+.wiki-editor ul[data-type="taskList"] li > label { margin-top: 0.2rem; user-select: none; }
+.wiki-editor ul[data-type="taskList"] li > div { flex: 1; }
+.wiki-editor blockquote { border-left: 3px solid var(--border); padding-left: 0.85rem; color: var(--muted-foreground); }
+.wiki-editor code {
+  border-radius: 0.25rem; background: var(--muted); padding: 0.1em 0.35em;
+  font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.88em;
+}
+.wiki-editor > pre {
+  overflow-x: auto; border-radius: 0.375rem; background: var(--muted); border: 1px solid var(--border);
+  padding: 0.75rem 1rem; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.8rem; line-height: 1.5;
+}
+.wiki-editor > pre code { background: none; padding: 0; font-size: inherit; }
+.wiki-editor a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.wiki-editor hr { border: 0; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.wiki-editor table { border-collapse: collapse; width: auto; max-width: 100%; table-layout: auto; }
+.wiki-editor th, .wiki-editor td { border: 1px solid var(--border); padding: 0.35rem 0.65rem; vertical-align: top; min-width: 4rem; }
+.wiki-editor th { background: var(--muted); font-weight: 600; text-align: left; }
+.wiki-editor th > p, .wiki-editor td > p { margin: 0; }
+.wiki-editor .selectedCell { background: color-mix(in oklab, var(--primary) 12%, transparent); }
+.wiki-editor .tableWrapper { overflow-x: auto; }
+.wiki-editor img { max-width: 100%; }
+.wiki-editor .ProseMirror-selectednode { outline: 2px solid var(--ring); }

@@ -69,7 +69,7 @@ function ResultChart({ result }: { result: QueryResult }) {
   )
   if (!time || !ys.length || data.length < 2) return null
   return (
-    <div className="h-64 rounded-xl border bg-card p-3">
+    <div className="h-64 rounded-xl border bg-card p-4">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
@@ -79,14 +79,14 @@ function ResultChart({ result }: { result: QueryResult }) {
             scale="time"
             domain={["dataMin", "dataMax"]}
             tickFormatter={(v) => new Date(v).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
-            tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+            tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
           />
-          <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} width={48} />
+          <YAxis tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} width={48} />
           <Tooltip
             labelFormatter={(v) => new Date(Number(v)).toLocaleString()}
-            contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 11 }}
+            contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }}
           />
-          {ys.length > 1 && <Legend wrapperStyle={{ fontSize: 11 }} />}
+          {ys.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
           {ys.map((y, i) => (
             <Line key={y} dataKey={y} stroke={COLORS[i % COLORS.length]} dot={data.length < 60} strokeWidth={1.5} isAnimationActive={false} />
           ))}
@@ -242,8 +242,8 @@ export function StreamsTab({ env }: { env: string }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-card p-3">
-        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4">
+        <label className="flex flex-col gap-2 text-xs text-muted-foreground">
           Source
           <NativeSelect value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
             <NativeSelectOption value="stream">Stream entries</NativeSelectOption>
@@ -252,7 +252,7 @@ export function StreamsTab({ env }: { env: string }) {
         </label>
 
         {mode === "stream" ? (
-          <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+          <label className="flex flex-col gap-2 text-xs text-muted-foreground">
             Stream
             <NativeSelect value={stream} onChange={(e) => setStream(e.target.value)}>
               {!streams && <NativeSelectOption value="">Loading…</NativeSelectOption>}
@@ -278,7 +278,7 @@ export function StreamsTab({ env }: { env: string }) {
           </label>
         ) : (
           <>
-            <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+            <label className="flex flex-col gap-2 text-xs text-muted-foreground">
               Thing
               <Input className="w-56" list="twx-things" placeholder="Thing name" value={thing} onChange={(e) => pickThing(e.target.value)} />
               <datalist id="twx-things">
@@ -287,7 +287,7 @@ export function StreamsTab({ env }: { env: string }) {
                 ))}
               </datalist>
             </label>
-            <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+            <label className="flex flex-col gap-2 text-xs text-muted-foreground">
               Logged property
               <NativeSelect value={property} onChange={(e) => setProperty(e.target.value)} disabled={!properties.length}>
                 {!properties.length && <NativeSelectOption value="">{thing ? "No logged properties" : "Pick a thing"}</NativeSelectOption>}
@@ -301,7 +301,7 @@ export function StreamsTab({ env }: { env: string }) {
           </>
         )}
 
-        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+        <label className="flex flex-col gap-2 text-xs text-muted-foreground">
           Time range
           <NativeSelect value={range} onChange={(e) => setRange(e.target.value)}>
             {RANGES.map((r) => (
@@ -313,21 +313,21 @@ export function StreamsTab({ env }: { env: string }) {
         </label>
         {range === "custom" && (
           <>
-            <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+            <label className="flex flex-col gap-2 text-xs text-muted-foreground">
               From
               <Input type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} />
             </label>
-            <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+            <label className="flex flex-col gap-2 text-xs text-muted-foreground">
               To
               <Input type="datetime-local" value={to} onChange={(e) => setTo(e.target.value)} />
             </label>
           </>
         )}
-        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+        <label className="flex flex-col gap-2 text-xs text-muted-foreground">
           Max items
           <Input className="w-24" type="number" min={1} max={5000} value={maxItems} onChange={(e) => setMaxItems(e.target.value)} />
         </label>
-        <label className="flex items-center gap-1.5 pb-1.5 text-xs">
+        <label className="flex items-center gap-2 pb-2 text-xs">
           <input type="checkbox" checked={oldestFirst} onChange={(e) => setOldestFirst(e.target.checked)} /> Oldest first
         </label>
         <Button size="sm" onClick={() => void run().catch(() => {})} disabled={!ready || loading}>
@@ -335,7 +335,7 @@ export function StreamsTab({ env }: { env: string }) {
         </Button>
       </div>
 
-      {error && <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-3 text-xs text-destructive">{error}</p>}
+      {error && <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-4 text-xs text-destructive">{error}</p>}
 
       {result && (
         <>

@@ -176,14 +176,14 @@ export function SubscriptionsTab({ env }: { env: string }) {
       key: "events",
       label: "Source and event",
       kind: "text",
-      width: 340,
+      width: 336,
       truncate: false,
       value: (s) => s.events.map((ev) => `${ev.source || "?"} · ${ev.eventName}`).join("; "),
       render: (s) =>
         s.events.length === 0 ? (
           <span className="text-muted-foreground">none</span>
         ) : (
-          <ul className="flex flex-col gap-0.5">
+          <ul className="flex flex-col gap-0">
             {s.events.map((ev, i) => (
               <li key={i} className="text-xs">
                 <span className="font-mono">{ev.source || "?"}</span>
@@ -193,19 +193,19 @@ export function SubscriptionsTab({ env }: { env: string }) {
           </ul>
         ),
     },
-    { key: "owner", label: "Owner", kind: "text", width: 220, render: (s) => <span className="text-xs text-muted-foreground">{s.owner}</span> },
+    { key: "owner", label: "Owner", kind: "text", width: 224, render: (s) => <span className="text-xs text-muted-foreground">{s.owner}</span> },
     {
       key: "inherited",
       label: "Inherited",
       kind: "boolean",
-      width: 100,
+      width: 96,
       render: (s) => (s.inherited ? <Badge variant="secondary">Inherited</Badge> : <span className="text-muted-foreground">No</span>),
     },
     {
       key: "enabled",
       label: "Enabled",
       kind: "boolean",
-      width: 110,
+      width: 112,
       render: (s) => (
         <div className="flex items-center gap-2">
           <Switch
@@ -222,7 +222,7 @@ export function SubscriptionsTab({ env }: { env: string }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
+      <section className="flex flex-col gap-4">
         <h2 className="text-sm font-medium">Thing</h2>
         <form
           className="flex gap-2"
@@ -244,7 +244,7 @@ export function SubscriptionsTab({ env }: { env: string }) {
           </Button>
         </form>
         {shownMatches && (
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-2">
             {shownMatches.length === 0 && <p className="text-sm text-muted-foreground">No Things match.</p>}
             <div className="flex flex-wrap gap-2">
               {shownMatches.slice(0, MAX_MATCHES).map((m) => (
@@ -268,7 +268,7 @@ export function SubscriptionsTab({ env }: { env: string }) {
       </section>
 
       {shownLoaded && (
-        <section className="flex flex-col gap-3">
+        <section className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-medium">
               Subscriptions on <span className="font-mono">{shownLoaded.thing}</span>
@@ -320,7 +320,7 @@ export function SubscriptionsTab({ env }: { env: string }) {
             </div>
             {fireError && <p className="text-sm text-destructive">{fireError}</p>}
             {fireReply !== null && (
-              <pre className="max-h-64 overflow-auto rounded-md bg-muted p-3 text-xs">{fireReply}</pre>
+              <pre className="max-h-64 overflow-auto rounded-md bg-muted p-4 text-xs">{fireReply}</pre>
             )}
           </div>
         </section>

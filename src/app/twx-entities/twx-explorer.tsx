@@ -129,7 +129,7 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center gap-2 h-full text-muted-foreground text-xs font-mono">
-      <Spinner className="size-3.5" />
+      <Spinner className="size-4" />
       Loading editor…
     </div>
   ),
@@ -913,6 +913,12 @@ export function TwxExplorer({
       reloadCleanTabs();
     });
   }, [treeRoot, loadTree, reloadCleanTabs]);
+  // Files edited outside the app (an external agent, another editor) show on return.
+  useEffect(() => {
+    const onFocus = () => reloadCleanTabs();
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, [reloadCleanTabs]);
 
   const openNameDialog = (state: NameDialogState) => {
     setNameDialog(state);
@@ -1235,14 +1241,14 @@ export function TwxExplorer({
   return (
     <div className="flex flex-col h-full overflow-hidden bg-background">
       {/* ── Elevated Command Bar / Toolbar ───────────────────────────────────── */}
-      <div className="shrink-0 border-b bg-card px-4 py-2.5 flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-3 flex-wrap">
+      <div className="shrink-0 border-b bg-card px-4 py-2 flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-4 flex-wrap">
           {/* Left: Environment & Project Pickers */}
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
             {/* Environment Picker */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <Select value={selectedEnv} onValueChange={(v) => v && setSelectedEnv(v)}>
-                <SelectTrigger className="h-8.5 text-xs font-medium min-w-36 bg-background shadow-2xs border-border">
+                <SelectTrigger className="h-8 text-xs font-medium min-w-36 bg-background shadow-2xs border-border">
                   <div className="flex items-center gap-2 truncate">
                     <span
                       className={cn(
@@ -1258,12 +1264,12 @@ export function TwxExplorer({
                 <SelectContent>
                   {envs.map((e) => (
                     <SelectItem key={e.environment} value={e.environment} className="text-xs">
-                      <div className="flex items-center justify-between w-full gap-3">
+                      <div className="flex items-center justify-between w-full gap-4">
                         <span className="font-semibold">{e.environment}</span>
                         {e.hasAppKey ? (
-                          <span className="text-[10px] text-muted-foreground">Connected</span>
+                          <span className="text-xs text-muted-foreground">Connected</span>
                         ) : (
-                          <span className="text-[10px] text-warning">No App Key</span>
+                          <span className="text-xs text-warning">No App Key</span>
                         )}
                       </div>
                     </SelectItem>
@@ -1278,12 +1284,12 @@ export function TwxExplorer({
             </div>
 
             {/* Project Scope Selector */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <Select
                 value={selectedProject}
                 onValueChange={(v) => { if (v) setSelectedProject(v); }}
               >
-                <SelectTrigger className="h-8.5 text-xs font-medium min-w-48 max-w-64 bg-background shadow-2xs border-border">
+                <SelectTrigger className="h-8 text-xs font-medium min-w-48 max-w-64 bg-background shadow-2xs border-border">
                   <SelectValue placeholder="Select Project Scope" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1294,10 +1300,10 @@ export function TwxExplorer({
                   </SelectItem>
                   {selectedEnvRecord?.projects.map((p: ProjectConfig) => (
                     <SelectItem key={p.id} value={p.projectName} className="text-xs">
-                      <div className="flex items-center gap-1.5 truncate">
+                      <div className="flex items-center gap-2 truncate">
                         <span>{p.projectName}</span>
                         {p.alias && p.alias !== p.projectName && (
-                          <span className="text-[11px] text-muted-foreground">→ {p.alias}</span>
+                          <span className="text-xs text-muted-foreground">→ {p.alias}</span>
                         )}
                       </div>
                     </SelectItem>
@@ -1317,7 +1323,7 @@ export function TwxExplorer({
                   onChange={(e) => setCustomProject(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter" && canExport) handleExport(); }}
                   placeholder="ThingWorx project name…"
-                  className="h-8.5 text-xs w-44 bg-background"
+                  className="h-8 text-xs w-44 bg-background"
                   autoFocus
                 />
               </div>
@@ -1327,16 +1333,16 @@ export function TwxExplorer({
           {/* Right: Primary Action Group & Telemetry */}
           <div className="flex items-center gap-2 shrink-0">
             {/* Utilities: refresh, settings, info in one quiet tray */}
-            <div className="flex items-center h-8.5 rounded-lg border border-input bg-background shadow-2xs p-0.5 gap-0.5">
+            <div className="flex items-center h-8 rounded-lg border border-input bg-background shadow-2xs p-0 gap-0">
               {/* Quick Refresh Local Files */}
               <button
                 type="button"
                 onClick={() => selectedEnv && loadLocalDirectory(selectedEnv)}
                 disabled={!selectedEnv || treeLoading}
                 title="Rescan local exported files"
-                className="size-7 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                className="size-8 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
               >
-                <IconRefresh className={cn("size-3.5", treeLoading && "animate-spin")} />
+                <IconRefresh className={cn("size-4", treeLoading && "animate-spin")} />
               </button>
 
               {/* Manage Environments Shortcut */}
@@ -1344,59 +1350,59 @@ export function TwxExplorer({
                 type="button"
                 onClick={() => router.push("/settings")}
                 title="Manage Environments & Projects"
-                className="size-7 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
+                className="size-8 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
               >
-                <IconSettings className="size-3.5" />
+                <IconSettings className="size-4" />
               </button>
 
             {/* Info & Telemetry Popover */}
             <Popover>
               <PopoverTrigger
-                className="size-7 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
+                className="size-8 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
                 title="Environment details & history"
                 render={<button type="button" />}
               >
-                <IconInfoCircle className="size-3.5" />
+                <IconInfoCircle className="size-4" />
               </PopoverTrigger>
-              <PopoverContent align="end" className="w-80 p-3.5 space-y-3">
+              <PopoverContent align="end" className="w-80 p-4 space-y-4">
                 <div className="flex items-center justify-between border-b pb-2">
                   <span className="font-semibold text-xs text-foreground">Environment Details</span>
-                  <Badge variant="outline" className="text-[10px] font-mono">
+                  <Badge variant="outline" className="text-xs font-mono">
                     {selectedEnv || "None"}
                   </Badge>
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <div className="flex justify-between py-0.5">
+                  <div className="flex justify-between py-0">
                     <span className="text-muted-foreground">Base URL:</span>
-                    <span className="font-mono text-[11px] truncate max-w-44 text-right">
+                    <span className="font-mono text-xs truncate max-w-44 text-right">
                       {selectedEnvRecord?.twxBaseUrl || "Not set"}
                     </span>
                   </div>
 
-                  <div className="flex justify-between py-0.5">
+                  <div className="flex justify-between py-0">
                     <span className="text-muted-foreground">App Key:</span>
                     <span className={cn("font-medium", selectedEnvRecord?.hasAppKey ? "text-success" : "text-warning")}>
                       {selectedEnvRecord?.hasAppKey ? "Configured" : "Missing"}
                     </span>
                   </div>
 
-                  <div className="flex justify-between py-0.5">
+                  <div className="flex justify-between py-0">
                     <span className="text-muted-foreground">Configured Projects:</span>
                     <span className="font-medium">{selectedEnvRecord?.projects.length ?? 0}</span>
                   </div>
 
-                  <div className="flex justify-between gap-3 py-0.5 border-t pt-1.5">
+                  <div className="flex justify-between gap-4 py-0 border-t pt-2">
                     <span className="text-muted-foreground shrink-0">Last Exported:</span>
                     <span className="text-right">
                       <span className="font-medium block">{fmtDateTime(lastExported)}</span>
                       {fmtAgo(lastExported) && (
-                        <span className="text-[10px] text-muted-foreground">{fmtTimestamp(lastExported)}</span>
+                        <span className="text-xs text-muted-foreground">{fmtTimestamp(lastExported)}</span>
                       )}
                     </span>
                   </div>
 
-                  <div className="flex justify-between gap-3 py-0.5">
+                  <div className="flex justify-between gap-4 py-0">
                     <span className="text-muted-foreground shrink-0">Last Extracted:</span>
                     <span className="text-right">
                       <span
@@ -1406,7 +1412,7 @@ export function TwxExplorer({
                         {fmtDateTime(lastExtracted)}
                       </span>
                       {fmtAgo(lastExtracted) && (
-                        <span className="text-[10px] text-muted-foreground">{fmtTimestamp(lastExtracted)}</span>
+                        <span className="text-xs text-muted-foreground">{fmtTimestamp(lastExtracted)}</span>
                       )}
                     </span>
                   </div>
@@ -1416,16 +1422,16 @@ export function TwxExplorer({
                   size="xs"
                   variant="outline"
                   onClick={() => router.push("/settings")}
-                  className="w-full text-xs gap-1.5 h-7"
+                  className="w-full text-xs gap-2 h-8"
                 >
-                  <IconSettings className="size-3" />
+                  <IconSettings className="size-4" />
                   Edit in Settings
                 </Button>
               </PopoverContent>
             </Popover>
             </div>
 
-            <div className="h-5 w-px bg-border mx-0.5" />
+            <div className="h-6 w-px bg-border mx-0" />
 
             {/* Extract from CLI Bundle: secondary step after Export */}
             <button
@@ -1433,32 +1439,32 @@ export function TwxExplorer({
               onClick={() => handleExtract()}
               disabled={!selectedEnv || jobBusy}
               title={extractStale ? staleHint : "Extract the exported CLI bundle into Code/ folders"}
-              className="relative flex items-center gap-1.5 h-8.5 px-3 rounded-lg border border-input bg-background shadow-2xs text-xs font-medium hover:bg-accent/60 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+              className="relative flex items-center gap-2 h-8 px-4 rounded-lg border border-input bg-background shadow-2xs text-xs font-medium hover:bg-accent/60 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
             >
               {extractStatus === "extracting" ? (
-                <Spinner className="size-3.5" />
+                <Spinner className="size-4" />
               ) : (
-                <IconPackageImport className="size-3.5 text-muted-foreground" />
+                <IconPackageImport className="size-4 text-muted-foreground" />
               )}
               {extractStatus === "extracting" ? "Extracting…" : "Extract"}
               {extractStale && extractStatus !== "extracting" && (
-                <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-warning ring-2 ring-background" />
+                <span className="absolute top-0 right-0 size-2 rounded-full bg-warning ring-2 ring-background" />
               )}
             </button>
 
             {/* Export from ThingWorx: primary action, rightmost; menu holds variants */}
-            <div className="flex items-stretch h-8.5 rounded-lg bg-primary text-primary-foreground shadow-xs overflow-hidden">
+            <div className="flex items-stretch h-8 rounded-lg bg-primary text-primary-foreground shadow-xs overflow-hidden">
               <button
                 type="button"
                 onClick={() => handleExport()}
                 disabled={!canExport}
                 title="Export the selected project scope from ThingWorx"
-                className="flex items-center gap-1.5 pl-3 pr-2.5 text-xs font-semibold hover:bg-white/10 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                className="flex items-center gap-2 pl-4 pr-2 text-xs font-semibold hover:bg-white/10 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
               >
                 {exportStatus === "exporting" ? (
-                  <Spinner className="size-3.5" />
+                  <Spinner className="size-4" />
                 ) : (
-                  <IconDownload className="size-3.5" />
+                  <IconDownload className="size-4" />
                 )}
                 {exportStatus === "exporting" ? "Exporting…" : "Export"}
               </button>
@@ -1466,22 +1472,22 @@ export function TwxExplorer({
                 <DropdownMenuTrigger
                   disabled={!canExport || extractStatus === "extracting"}
                   title="More export options"
-                  className="flex items-center px-1.5 border-l border-primary-foreground/20 hover:bg-white/10 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                  className="flex items-center px-2 border-l border-primary-foreground/20 hover:bg-white/10 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
                   render={<button type="button" />}
                 >
-                  <IconChevronDown className="size-3.5" />
+                  <IconChevronDown className="size-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="text-xs min-w-48">
                   <DropdownMenuItem onClick={() => handleExport()}>
-                    <IconDownload className="size-3.5" />
+                    <IconDownload className="size-4" />
                     Export project
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => handleExport(undefined, true)}>
-                    <IconPackageImport className="size-3.5" />
+                    <IconPackageImport className="size-4" />
                     Export and Extract
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setPickerOpen(true)}>
-                    <IconListCheck className="size-3.5" />
+                    <IconListCheck className="size-4" />
                     Choose entities…
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -1492,7 +1498,7 @@ export function TwxExplorer({
 
         {/* Warning banner when no app key */}
         {selectedEnvRecord && !selectedEnvRecord.hasAppKey && (
-          <div className="flex items-center justify-between text-xs px-3 py-1.5 rounded-md bg-warning/10 border border-warning/20 text-warning">
+          <div className="flex items-center justify-between text-xs px-4 py-2 rounded-md bg-warning/10 border border-warning/20 text-warning">
             <span>
               No App Key configured for &quot;{selectedEnv}&quot;. Exporting requires a valid ThingWorx App Key.
             </span>
@@ -1514,7 +1520,7 @@ export function TwxExplorer({
           <div className="flex-1 min-h-0 flex overflow-hidden">
             {treeLoading ? (
               <div className="flex flex-1 items-center justify-center gap-2 text-muted-foreground">
-                <Spinner className="size-5" />
+                <Spinner className="size-6" />
                 <span className="text-sm">Loading file tree…</span>
               </div>
             ) : (
@@ -1557,14 +1563,14 @@ export function TwxExplorer({
                         header={
                           <AppFileTreeHeader
                             title={<span title={treeLabel}>{treeLabel}</span>}
-                            icon={<IconFolder className="size-3.5 text-muted-foreground shrink-0" />}
+                            icon={<IconFolder className="size-4 text-muted-foreground shrink-0" />}
                             count={`${treePaths.filter((p) => !p.endsWith("/")).length} files`}
                             onExpandAll={expandAllTree}
                             onCollapseAll={collapseAllTree}
                           >
-                            <div className="flex items-center gap-2 px-2.5 pb-2">
+                            <div className="flex items-center gap-2 px-2 pb-2">
                               {/* Quick Entity Type Filter Chips */}
-                              <div className="flex min-w-0 items-center gap-1 overflow-x-auto">
+                              <div className="flex min-w-0 items-center gap-2 overflow-x-auto">
                                 {[
                                   { id: "all", label: "All" },
                                   { id: "Things", label: "Things" },
@@ -1576,7 +1582,7 @@ export function TwxExplorer({
                                     key={chip.id}
                                     onClick={() => setEntityFilter(chip.id)}
                                     className={cn(
-                                      "px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors whitespace-nowrap cursor-pointer",
+                                      "px-2 py-0 rounded-full text-xs font-medium transition-colors whitespace-nowrap cursor-pointer",
                                       entityFilter === chip.id
                                         ? "bg-primary text-primary-foreground font-semibold shadow-xs"
                                         : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -1586,20 +1592,20 @@ export function TwxExplorer({
                                   </button>
                                 ))}
                               </div>
-                              <div className="ml-auto flex items-center gap-1 shrink-0">
+                              <div className="ml-auto flex items-center gap-2 shrink-0">
                                 <button
                                   onClick={() => lastExportDir && openNameDialog({ mode: "file", parent: lastExportDir })}
                                   title="New File…"
                                   className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                                 >
-                                  <IconFilePlus className="size-3.5" />
+                                  <IconFilePlus className="size-4" />
                                 </button>
                                 <button
                                   onClick={() => lastExportDir && openNameDialog({ mode: "dir", parent: lastExportDir })}
                                   title="New Folder…"
                                   className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                                 >
-                                  <IconFolderPlus className="size-3.5" />
+                                  <IconFolderPlus className="size-4" />
                                 </button>
                               </div>
                             </div>
@@ -1686,7 +1692,7 @@ export function TwxExplorer({
                               onClick={() => setActiveTab(path)}
                               onKeyDown={(e) => e.key === "Enter" && setActiveTab(path)}
                               className={cn(
-                                "group flex items-center gap-1.5 px-3 py-1.5 border-r text-xs whitespace-nowrap cursor-pointer transition-colors relative",
+                                "group flex items-center gap-2 px-4 py-2 border-r text-xs whitespace-nowrap cursor-pointer transition-colors relative",
                                 isActive
                                   ? "bg-background text-foreground font-medium shadow-2xs"
                                   : "bg-muted/10 text-muted-foreground hover:bg-muted/30 hover:text-foreground"
@@ -1695,36 +1701,36 @@ export function TwxExplorer({
                               {isActive && (
                                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-primary" />
                               )}
-                              <FileIcon name={fileName} className="size-3.5 shrink-0" />
-                              <span className="font-mono text-[11.5px] truncate max-w-48">{fileName}</span>
+                              <FileIcon name={fileName} className="size-4 shrink-0" />
+                              <span className="font-mono text-xs truncate max-w-48">{fileName}</span>
                               {badge && (
                                 <span
                                   className={cn(
-                                    "px-1 py-0 text-[8.5px] font-mono font-bold rounded border uppercase select-none",
+                                    "px-2 py-0 text-xs font-mono font-bold rounded border uppercase select-none",
                                     badge.color
                                   )}
                                 >
                                   {badge.label}
                                 </span>
                               )}
-                              {(tab.loading || tab.saving) && <Spinner className="size-3 shrink-0 ml-0.5" />}
+                              {(tab.loading || tab.saving) && <Spinner className="size-4 shrink-0 ml-0" />}
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleCloseTab(path);
                                 }}
                                 title={isDirty(tab) ? "Unsaved changes — close tab" : "Close tab"}
-                                className="ml-1 rounded p-0.5 text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors"
+                                className="ml-2 rounded p-0 text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors"
                               >
                                 {isDirty(tab) ? (
                                   <>
-                                    <span className="block size-3 group-hover:hidden">
-                                      <span className="block size-2 m-0.5 rounded-full bg-foreground/70" />
+                                    <span className="block size-4 group-hover:hidden">
+                                      <span className="block size-2 m-0 rounded-full bg-foreground/70" />
                                     </span>
-                                    <IconX className="size-3 hidden group-hover:block" />
+                                    <IconX className="size-4 hidden group-hover:block" />
                                   </>
                                 ) : (
-                                  <IconX className="size-3" />
+                                  <IconX className="size-4" />
                                 )}
                               </button>
                             </div>
@@ -1735,7 +1741,7 @@ export function TwxExplorer({
                         <div className="ml-auto shrink-0 flex items-center px-2">
                           <DropdownMenu>
                             <DropdownMenuTrigger
-                              className="h-6 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground rounded hover:bg-accent/50 transition-colors cursor-pointer"
+                              className="h-6 px-2 text-xs font-medium text-muted-foreground hover:text-foreground rounded hover:bg-accent/50 transition-colors cursor-pointer"
                               render={<button type="button" />}
                             >
                               Tabs
@@ -1756,10 +1762,10 @@ export function TwxExplorer({
 
                       {/* Breadcrumbs & View Mode Switcher */}
                       {activeTab && (
-                        <div className="shrink-0 px-4 py-1.5 border-b bg-card/40 flex items-center justify-between gap-3 flex-wrap text-xs">
+                        <div className="shrink-0 px-4 py-2 border-b bg-card/40 flex items-center justify-between gap-4 flex-wrap text-xs">
                           {/* Breadcrumb path */}
-                          <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground truncate min-w-0">
-                            <span className="truncate">{activeTab}</span>
+                          <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground truncate min-w-0">
+                            <span className="truncate selectable cursor-text">{activeTab}</span>
                             <Button
                               size="xs"
                               variant="ghost"
@@ -1768,9 +1774,9 @@ export function TwxExplorer({
                                 toast.success("Copied relative path");
                               }}
                               title="Copy path"
-                              className="h-5 w-5 p-0 text-muted-foreground hover:text-foreground"
+                              className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
                             >
-                              <IconCopy className="size-3" />
+                              <IconCopy className="size-4" />
                             </Button>
                           </div>
 
@@ -1783,9 +1789,9 @@ export function TwxExplorer({
                                 onDragStart={(e) => setDragPins(e, [codePin(true)])}
                                 onClick={() => addPins([codePin(false)])}
                                 title="Add the open code (or your selection in it) to the assistant chat"
-                                className="h-5 gap-1 px-1.5 text-[10.5px] font-sans shrink-0"
+                                className="h-6 gap-2 px-2 text-xs font-sans shrink-0"
                               >
-                                <IconMessagePlus className="size-3" />
+                                <IconMessagePlus className="size-4" />
                                 Add to chat
                               </Button>
                             )}
@@ -1802,9 +1808,9 @@ export function TwxExplorer({
                                   );
                                 }}
                                 title="Copy this file's code, to paste into ThingWorx"
-                                className="h-5 gap-1 px-1.5 text-[10.5px] font-sans shrink-0"
+                                className="h-6 gap-2 px-2 text-xs font-sans shrink-0"
                               >
-                                <IconClipboard className="size-3" />
+                                <IconClipboard className="size-4" />
                                 Copy code
                               </Button>
                             )}
@@ -1815,12 +1821,12 @@ export function TwxExplorer({
                                 onClick={() => saveTab(activeTab)}
                                 disabled={activeTabState.saving}
                                 title="Save (Ctrl+S)"
-                                className="h-5 gap-1 px-1.5 text-[10.5px] font-sans shrink-0"
+                                className="h-6 gap-2 px-2 text-xs font-sans shrink-0"
                               >
                                 {activeTabState.saving ? (
-                                  <Spinner className="size-3" />
+                                  <Spinner className="size-4" />
                                 ) : (
-                                  <IconDeviceFloppy className="size-3" />
+                                  <IconDeviceFloppy className="size-4" />
                                 )}
                                 Save
                               </Button>
@@ -1828,43 +1834,43 @@ export function TwxExplorer({
 
                           {/* View Mode Switcher (Overview | Code | Split) */}
                           {parsedEntity && (
-                            <div className="flex items-center gap-1 bg-muted/60 p-0.5 rounded-lg border">
+                            <div className="flex items-center gap-2 bg-muted/60 p-0 rounded-lg border">
                               <button
                                 onClick={() => setViewMode("overview")}
                                 className={cn(
-                                  "flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer",
+                                  "flex items-center gap-2 px-2 py-0 rounded-md text-xs font-medium transition-colors cursor-pointer",
                                   viewMode === "overview"
                                     ? "bg-background text-foreground shadow-2xs font-semibold"
                                     : "text-muted-foreground hover:text-foreground"
                                 )}
                               >
-                                <IconEye className="size-3" />
+                                <IconEye className="size-4" />
                                 Overview
                               </button>
 
                               <button
                                 onClick={() => setViewMode("split")}
                                 className={cn(
-                                  "flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer",
+                                  "flex items-center gap-2 px-2 py-0 rounded-md text-xs font-medium transition-colors cursor-pointer",
                                   viewMode === "split"
                                     ? "bg-background text-foreground shadow-2xs font-semibold"
                                     : "text-muted-foreground hover:text-foreground"
                                 )}
                               >
-                                <IconLayoutColumns className="size-3" />
+                                <IconLayoutColumns className="size-4" />
                                 Split
                               </button>
 
                               <button
                                 onClick={() => setViewMode("code")}
                                 className={cn(
-                                  "flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer",
+                                  "flex items-center gap-2 px-2 py-0 rounded-md text-xs font-medium transition-colors cursor-pointer",
                                   viewMode === "code"
                                     ? "bg-background text-foreground shadow-2xs font-semibold"
                                     : "text-muted-foreground hover:text-foreground"
                                 )}
                               >
-                                <IconCode className="size-3" />
+                                <IconCode className="size-4" />
                                 Raw XML
                               </button>
                             </div>
@@ -1882,7 +1888,7 @@ export function TwxExplorer({
                           </div>
                         ) : activeTabState?.error ? (
                           <div className="p-6">
-                            <p className="text-xs text-destructive bg-destructive/10 p-3 rounded-lg border border-destructive/20 font-mono">
+                            <p className="text-xs text-destructive bg-destructive/10 p-4 rounded-lg border border-destructive/20 font-mono">
                               {activeTabState.error}
                             </p>
                           </div>
@@ -1931,7 +1937,7 @@ export function TwxExplorer({
                                       minimap: { enabled: false },
                                       scrollBeyondLastLine: false,
                                       wordWrap: "on",
-                                      fontSize: 13,
+                                      fontSize: 12,
                                       lineNumbers: "on",
                                       folding: true,
                                       automaticLayout: true,
@@ -1954,7 +1960,7 @@ export function TwxExplorer({
                                     minimap: { enabled: true },
                                     scrollBeyondLastLine: false,
                                     wordWrap: "on",
-                                    fontSize: 13,
+                                    fontSize: 12,
                                     lineNumbers: "on",
                                     folding: true,
                                     renderLineHighlight: "line",
@@ -1983,11 +1989,11 @@ export function TwxExplorer({
                     </>
                   ) : (
                     /* Editor Empty State */
-                    <div className="flex flex-col items-center justify-center h-full text-muted-foreground gap-3 p-6">
+                    <div className="flex flex-col items-center justify-center h-full text-muted-foreground gap-4 p-6">
                       <div className="flex size-14 items-center justify-center rounded-2xl bg-muted/40 border">
-                        <IconFile className="size-7 opacity-40" />
+                        <IconFile className="size-8 opacity-40" />
                       </div>
-                      <div className="text-center space-y-1">
+                      <div className="text-center space-y-2">
                         <h3 className="text-sm font-semibold text-foreground">No File Selected</h3>
                         <p className="text-xs text-muted-foreground max-w-sm">
                           Select any entity from the explorer on the left to view its structured properties, services, and raw XML.
@@ -2008,15 +2014,15 @@ export function TwxExplorer({
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                <h3 className="text-base font-semibold tracking-tight text-foreground">
                   ThingWorx Entity Explorer
                 </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
+                <p className="text-xs text-muted-foreground leading-6">
                   Export XML entities from ThingWorx, extract CLI bundles, and inspect properties, services, and JavaScript implementation code in high fidelity.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <Button
                   size="default"
                   onClick={() => handleExport()}
@@ -2040,7 +2046,7 @@ export function TwxExplorer({
               </div>
 
               {envs.length === 0 && (
-                <div className="p-3 rounded-lg border bg-warning/10 border-warning/20 text-xs text-warning flex items-center justify-between gap-2 text-left">
+                <div className="p-4 rounded-lg border bg-warning/10 border-warning/20 text-xs text-warning flex items-center justify-between gap-2 text-left">
                   <span>No environments configured yet.</span>
                   <Button
                     size="xs"
@@ -2072,17 +2078,17 @@ export function TwxExplorer({
       </div>
 
       {/* ── Footer: last export / extract ─────────────────────────────────── */}
-      <div className="shrink-0 border-t bg-card/70 px-4 py-1 flex items-center justify-end gap-4 text-[11px] text-muted-foreground overflow-x-auto whitespace-nowrap">
-        <span className="flex items-center gap-1.5" title={fmtAgo(lastExported)}>
-          <IconDownload className="size-3" />
+      <div className="shrink-0 border-t bg-card/70 px-4 py-2 flex items-center justify-end gap-4 text-xs text-muted-foreground overflow-x-auto whitespace-nowrap">
+        <span className="flex items-center gap-2" title={fmtAgo(lastExported)}>
+          <IconDownload className="size-4" />
           Last exported:
           <span className="font-medium text-foreground">{fmtDateTime(lastExported)}</span>
         </span>
         <span
-          className={cn("flex items-center gap-1.5", extractStale && "text-destructive")}
+          className={cn("flex items-center gap-2", extractStale && "text-destructive")}
           title={extractStale ? staleHint : fmtAgo(lastExtracted)}
         >
-          <IconPackageImport className="size-3" />
+          <IconPackageImport className="size-4" />
           Last extracted:
           <span className={cn("font-medium", extractStale ? "text-destructive" : "text-foreground")}>
             {fmtDateTime(lastExtracted)}
@@ -2112,7 +2118,7 @@ export function TwxExplorer({
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleteBusy}>Cancel</AlertDialogCancel>
             <AlertDialogAction variant="destructive" disabled={deleteBusy} onClick={confirmDelete}>
-              {deleteBusy && <Spinner className="size-3.5" />}
+              {deleteBusy && <Spinner className="size-4" />}
               Delete
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -2144,14 +2150,14 @@ export function TwxExplorer({
                 ? "New folder"
                 : "New file"}
             </DialogTitle>
-            <DialogDescription className="font-mono text-[11px] break-all">
+            <DialogDescription className="font-mono text-xs break-all">
               {nameDialog?.mode === "rename"
                 ? nameDialog.target.path
                 : `in ${nameDialog?.parent ?? ""}`}
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={submitNameDialog} className="flex flex-col gap-3">
+          <form onSubmit={submitNameDialog} className="flex flex-col gap-4">
             <Input
               autoFocus
               value={nameValue}
@@ -2180,7 +2186,7 @@ export function TwxExplorer({
                 Cancel
               </Button>
               <Button type="submit" size="sm" disabled={nameBusy || !nameValue.trim()}>
-                {nameBusy && <Spinner className="size-3.5" />}
+                {nameBusy && <Spinner className="size-4" />}
                 {nameDialog?.mode === "rename" ? "Rename" : "Create"}
               </Button>
             </DialogFooter>

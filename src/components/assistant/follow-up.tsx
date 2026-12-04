@@ -40,25 +40,44 @@ const TITLE: Record<FollowUpMode, string> = {
     "Queue: a message sent mid-answer waits and is sent when the answer finishes. Click to steer instead.",
 };
 
+/** Providers whose running answer reads messages sent mid-answer. */
+const STEERABLE = ["anthropic", "openrouter", "claude"];
+export const canSteer = (provider: string) => STEERABLE.includes(provider);
+
+const PROVIDER_TITLES: Record<string, string> = {
+  codex: "Codex CLI",
+  antigravity: "Antigravity CLI",
+  copilot: "GitHub Copilot CLI",
+};
+export const providerTitle = (provider: string) => PROVIDER_TITLES[provider] ?? provider;
+
 export function FollowUpToggle({
   mode,
   onChange,
+  blockedBy,
 }: {
   mode: FollowUpMode;
   onChange: (m: FollowUpMode) => void;
+  /** Set while a turn that can't be steered runs: the toggle shows Queue and is locked. */
+  blockedBy?: string;
 }) {
   const Glyph = mode === "steer" ? IconSteeringWheel : IconClockPlay;
   return (
     <button
       type="button"
       aria-label={`While answering: ${mode}`}
-      title={TITLE[mode]}
+      title={
+        blockedBy
+          ? `Queue: this answer runs on ${blockedBy}, which can't take messages mid-answer. Steering works with Claude Code and the API providers; the model you pick now applies from the next message.`
+          : TITLE[mode]
+      }
+      disabled={!!blockedBy}
       onClick={() => onChange(mode === "steer" ? "queue" : "steer")}
       className={cn(
-        "flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-[11px] font-medium text-muted-foreground transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30",
+        "flex h-8 shrink-0 items-center gap-2 rounded-full px-2 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent",
       )}
     >
-      <Glyph className="size-3.5 shrink-0" />
+      <Glyph className="size-4 shrink-0" />
       <span className="hidden @md:inline">{mode === "steer" ? "Steer" : "Queue"}</span>
     </button>
   );

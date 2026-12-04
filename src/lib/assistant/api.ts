@@ -244,8 +244,23 @@ export type AssistantEvent =
       schema: unknown;
     }
   | { type: "elicitationResolved"; requestId: string }
+  /** A tool needs the user to sign in; answered with `assistantSignInReply`. */
+  | {
+      type: "signInRequest";
+      requestId: string;
+      chatId: string | null;
+      target: SignInTarget;
+    }
+  | { type: "signInResolved"; requestId: string; ok: boolean }
   | { type: "usageUpdated"; chatId: string }
   | { type: "chatsChanged" };
+
+/** What a sign-in card signs in to: an OAuth MCP server (`id` = its name) or a Windchill environment (`id` = its id). */
+export type SignInTarget = { kind: "mcp" | "windchill"; id: string; label: string; message: string };
+
+/** Answers a `signInRequest`: `ok` once signed in, false to give up. */
+export const assistantSignInReply = (requestId: string, ok: boolean) =>
+  invoke<boolean>("assistant_sign_in_reply", { requestId, ok });
 
 export type ApprovalMode = "ask" | "auto" | "readOnly";
 /** Which approval mode governs a tool: local changes or the ThingWorx server. */

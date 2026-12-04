@@ -154,10 +154,10 @@ export function useMcpComposer(
 export type McpComposer = ReturnType<typeof useMcpComposer>;
 
 export const McpResourceIcon = () => (
-  <IconPlugConnected className="size-3.5 text-primary" />
+  <IconPlugConnected className="size-4 text-primary" />
 );
 export const McpPromptIcon = () => (
-  <IconMessage2 className="size-3.5 text-primary" />
+  <IconMessage2 className="size-4 text-primary" />
 );
 
 /** The argument form, anchored above the composer card like the mention list. */
@@ -192,7 +192,7 @@ export function McpArgsForm({
     <div
       role="dialog"
       aria-label={form.title}
-      className="absolute inset-x-0 bottom-full z-30 mb-1.5 max-h-72 overflow-y-auto rounded-xl border bg-popover p-3 text-popover-foreground shadow-md"
+      className="absolute inset-x-0 bottom-full z-30 mb-2 max-h-72 overflow-y-auto rounded-xl border bg-popover p-4 text-popover-foreground shadow-md"
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           e.stopPropagation();
@@ -200,18 +200,18 @@ export function McpArgsForm({
         }
       }}
     >
-      <p className="mb-2 font-mono text-[11px] font-medium">{form.title}</p>
+      <p className="mb-2 font-mono text-xs font-medium">{form.title}</p>
       <div className="flex flex-col gap-2">
         {form.fields.map((f, i) => (
-          <div key={f.name} className="flex flex-col gap-1">
-            <Label htmlFor={`mcp-arg-${f.name}`} className="text-[11px]">
+          <div key={f.name} className="flex flex-col gap-2">
+            <Label htmlFor={`mcp-arg-${f.name}`} className="text-xs">
               {f.name}
               {f.required && <span className="text-destructive"> *</span>}
             </Label>
             <Input
               id={`mcp-arg-${f.name}`}
               ref={i === 0 ? first : undefined}
-              className="h-7 text-xs"
+              className="h-8 text-xs"
               value={values[f.name] ?? ""}
               onChange={(e) =>
                 setValues((v) => ({ ...v, [f.name]: e.target.value }))
@@ -219,14 +219,14 @@ export function McpArgsForm({
               onKeyDown={(e) => e.key === "Enter" && submit()}
             />
             {f.description && (
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {f.description}
               </p>
             )}
           </div>
         ))}
       </div>
-      <div className="mt-2.5 flex gap-1.5">
+      <div className="mt-2 flex gap-2">
         <Button size="xs" disabled={missing} onClick={submit}>
           Use
         </Button>

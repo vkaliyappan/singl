@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { readEntityFile } from "@/lib/entities";
+import { readRepoFile } from "@/lib/repo";
 import { errorMessage } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { DiffView } from "./diff-view";
@@ -15,7 +16,7 @@ function Cell({ value }: { value: unknown }) {
     return (
       <span
         className={cn(
-          "rounded px-1 text-[10px]",
+          "rounded px-2 text-xs",
           value ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground",
         )}
       >
@@ -33,7 +34,7 @@ function Cell({ value }: { value: unknown }) {
     }
   }
   return (
-    <span className="font-mono text-[11px] break-all whitespace-pre-wrap">
+    <span className="font-mono text-xs break-all whitespace-pre-wrap">
       {text.length > 600 ? `${text.slice(0, 600)}…` : text}
     </span>
   );
@@ -60,13 +61,13 @@ export function KeyValueInput({ input }: { input: unknown }) {
                 <th
                   scope="row"
                   className={cn(
-                    "w-px px-2 py-1 text-left text-[11px] font-medium whitespace-nowrap",
+                    "w-px px-2 py-2 text-left text-xs font-medium whitespace-nowrap",
                     risky ? "text-destructive" : "text-muted-foreground",
                   )}
                 >
                   {k}
                 </th>
-                <td className="px-2 py-1">
+                <td className="px-2 py-2">
                   <Cell value={v} />
                 </td>
               </tr>
@@ -106,14 +107,21 @@ function ErrorBlock({ error, content, path }: { error: string; content: string; 
       <div className="text-destructive">
         Could not read current file{path ? ` ${path}` : ""}: {error}
       </div>
-      <div className="mt-1 text-[10.5px] text-muted-foreground">New content:</div>
-      <pre className="max-h-60 overflow-auto font-mono text-[11px] whitespace-pre-wrap">{content}</pre>
+      <div className="mt-2 text-xs text-muted-foreground">New content:</div>
+      <pre className="max-h-60 overflow-auto font-mono text-xs whitespace-pre-wrap">{content}</pre>
     </div>
   );
 }
 
-function EntityWrite({ path, content }: { path: string; content: string }) {
-  const s = useLoaded(path, () => readEntityFile(path));
+type ReadFile = (path: string) => Promise<string>;
+
+/** Reads a file in a repository page's clone (slot 1 = TWX, 2 = Windchill). */
+function repoReader(slot: unknown): ReadFile {
+  return (path) => readRepoFile(slot === 2 ? 2 : 1, path);
+}
+
+function EntityWrite({ path, content, read = readEntityFile }: { path: string; content: string; read?: ReadFile }) {
+  const s = useLoaded(path, () => read(path));
   if (!s) return <Skeleton />;
   if (s.error !== undefined) {
     // A missing file is a new file, not a failure.
@@ -140,8 +148,20 @@ function replacePassage(text: string, old: string, next: string, all: boolean): 
   return all ? text.split(old).join(next) : text.replace(old, () => next);
 }
 
-function EntityEdit({ path, old, next, all }: { path: string; old: string; next: string; all: boolean }) {
-  const s = useLoaded(path, () => readEntityFile(path));
+function EntityEdit({
+  path,
+  old,
+  next,
+  all,
+  read = readEntityFile,
+}: {
+  path: string;
+  old: string;
+  next: string;
+  all: boolean;
+  read?: ReadFile;
+}) {
+  const s = useLoaded(path, () => read(path));
   if (!s) return <Skeleton />;
   if (s.error !== undefined) return <ErrorBlock error={s.error} content={next} path={path} />;
   let modified: string;
@@ -174,7 +194,7 @@ function FlowSave({ id, graph }: { id: string; graph: unknown }) {
 function SetPropertyValues({ input }: { input: Record<string, unknown> }) {
   const values = isRecord(input.values) ? input.values : {};
   return (
-    <div className="my-2 flex flex-col gap-1.5">
+    <div className="my-2 flex flex-col gap-2">
       <div className="text-xs">
         Write to Thing <span className="font-medium">{String(input.thing ?? "")}</span>
         {typeof input.env === "string" && <span className="text-muted-foreground"> on {input.env}</span>}
@@ -187,12 +207,12 @@ function SetPropertyValues({ input }: { input: Record<string, unknown> }) {
 function ImportFiles({ input }: { input: Record<string, unknown> }) {
   const files = Array.isArray(input.files) ? input.files.map(String) : [];
   return (
-    <div className="my-2 flex flex-col gap-1.5">
+    <div className="my-2 flex flex-col gap-2">
       <div className="text-xs">
         {input.dryRun === true ? "Preview" : "Import"} {files.length} {files.length === 1 ? "file" : "files"}
         {typeof input.env === "string" && <span className="text-muted-foreground"> into {input.env}</span>}
       </div>
-      <ul className="max-h-48 overflow-auto rounded-md border bg-card p-1.5 font-mono text-[11px]">
+      <ul className="max-h-48 overflow-auto rounded-md border bg-card p-2 font-mono text-xs">
         {files.slice(0, 100).map((f) => (
           <li key={f} className="truncate" title={f}>
             {f}
@@ -220,6 +240,23 @@ export function ApprovalPreview({ tool, input }: { tool: string; input: unknown 
           old={input.old_string}
           next={input.new_string}
           all={input.replace_all === true}
+        />
+      );
+    if (tool === "repo_write_file" && typeof input.path === "string" && typeof input.content === "string")
+      return <EntityWrite path={input.path} content={input.content} read={repoReader(input.slot)} />;
+    if (
+      tool === "repo_edit_file" &&
+      typeof input.path === "string" &&
+      typeof input.old_string === "string" &&
+      typeof input.new_string === "string"
+    )
+      return (
+        <EntityEdit
+          path={input.path}
+          old={input.old_string}
+          next={input.new_string}
+          all={input.replace_all === true}
+          read={repoReader(input.slot)}
         />
       );
     if (tool === "twx_set_property_values" && isRecord(input.values)) return <SetPropertyValues input={input} />;

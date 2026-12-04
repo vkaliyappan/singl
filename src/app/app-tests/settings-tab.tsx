@@ -35,14 +35,14 @@ export function SettingsTab({
   const modelList = suite.provider ? models : []
   return (
     <div className="h-full min-h-0 overflow-y-auto p-4">
-      <div className="flex max-w-2xl flex-col gap-3">
+      <div className="flex max-w-2xl flex-col gap-4">
         <Field label="Suite name">
           <Input value={suite.name} onChange={(e) => onEdit({ name: e.target.value })} />
         </Field>
         <Field label="Description">
           <Input value={suite.description} onChange={(e) => onEdit({ description: e.target.value })} />
         </Field>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Environment">
             <NativeSelect className="w-full" value={suite.envId} onChange={(e) => onEdit({ envId: e.target.value })}>
               <NativeSelectOption value="">None</NativeSelectOption>
@@ -81,7 +81,7 @@ export function SettingsTab({
             </NativeSelect>
           </Field>
         </div>
-        <div className="flex items-center gap-2 pt-1">
+        <div className="flex items-center gap-2 pt-2">
           <Button size="sm" onClick={onSave} disabled={!dirty || busy}>
             {suite.id ? "Save settings" : "Create suite"}
           </Button>

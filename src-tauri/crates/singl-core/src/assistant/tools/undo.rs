@@ -23,7 +23,7 @@ pub fn tools() -> Vec<Tool> {
       |a, args, _| async move {
         let x = Args(&args);
         let limit = x.i64("limit").unwrap_or(20).clamp(1, 100);
-        ser(&snapshots::list(&a, x.str("chatId"), x.str("path"), limit).await?)
+        ser(&snapshots::list(&a, snapshots::Area::Entities, x.str("chatId"), x.str("path"), limit).await?)
       },
     ),
     tool(

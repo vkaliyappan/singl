@@ -342,17 +342,17 @@ export function FlowHub({
   return (
     <div className="flex flex-1 min-h-0 flex-col">
       {/* Header */}
-      <header className="flex flex-wrap items-center gap-3 border-b px-4 py-3">
+      <header className="flex flex-wrap items-center gap-4 border-b px-4 py-4">
         <div className="flex items-center gap-2">
-          <IconSitemap className="size-5 text-primary" />
+          <IconSitemap className="size-6 text-primary" />
           <h1 className="text-sm font-semibold tracking-tight">Service Flows</h1>
-          <Badge variant="secondary" className="font-mono text-[10px]">
+          <Badge variant="secondary" className="font-mono text-xs">
             {flows.length}
           </Badge>
         </div>
 
         <div className="relative min-w-52 flex-1 max-w-md">
-          <IconSearch className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <IconSearch className="pointer-events-none absolute left-2 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -367,15 +367,15 @@ export function FlowHub({
             size="sm"
             onClick={() => setBlueprintsOpen(true)}
           >
-            <IconSparkles className="size-3.5 text-warning" />
+            <IconSparkles className="size-4 text-warning" />
             Blueprints
           </Button>
           <Button variant="outline" size="sm" onClick={() => setImportOpen(true)}>
-            <IconFileImport className="size-3.5" />
+            <IconFileImport className="size-4" />
             Import
           </Button>
           <Button size="sm" onClick={() => setCreateOpen(true)}>
-            <IconPlus className="size-3.5" />
+            <IconPlus className="size-4" />
             New flow
           </Button>
         </div>
@@ -442,23 +442,23 @@ export function FlowHub({
         >
           {/* Breadcrumb + toolbar */}
           <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2 border-b bg-background/95 px-4 py-2">
-            <nav className="flex min-w-0 items-center gap-1 text-xs">
+            <nav className="flex min-w-0 items-center gap-2 text-xs">
               <button
                 type="button"
                 onClick={() => selectFolder(null)}
-                className="flex items-center gap-1 rounded px-1.5 py-0.5 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                className="flex items-center gap-2 rounded px-2 py-0 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
-                <IconStack2 className="size-3.5" />
+                <IconStack2 className="size-4" />
                 All flows
               </button>
               {breadcrumb.map((node, i) => (
-                <span key={node.id} className="flex min-w-0 items-center gap-1">
-                  <IconChevronRight className="size-3 shrink-0 text-muted-foreground" />
+                <span key={node.id} className="flex min-w-0 items-center gap-2">
+                  <IconChevronRight className="size-4 shrink-0 text-muted-foreground" />
                   <button
                     type="button"
                     onClick={() => selectFolder(node.id)}
                     className={cn(
-                      "truncate rounded px-1.5 py-0.5 hover:bg-accent",
+                      "truncate rounded px-2 py-0 hover:bg-accent",
                       i === breadcrumb.length - 1
                         ? "font-medium text-foreground"
                         : "text-muted-foreground"
@@ -483,7 +483,7 @@ export function FlowHub({
                   onClick={() => setIncludeSubfolders((v) => !v)}
                   title="Include flows from subfolders"
                 >
-                  <IconFolder className="size-3.5" />
+                  <IconFolder className="size-4" />
                   Subfolders
                 </Button>
               )}
@@ -491,7 +491,7 @@ export function FlowHub({
               <NativeSelect
                 value={envFilter}
                 onChange={(e) => setEnvFilter(e.target.value)}
-                className="h-7 w-36 text-xs"
+                className="h-8 w-36 text-xs"
                 aria-label="Filter by environment"
               >
                 <option value="all">All environments</option>
@@ -507,7 +507,7 @@ export function FlowHub({
                 onChange={(e) =>
                   setSortBy(e.target.value as "updated" | "name" | "nodes")
                 }
-                className="h-7 w-36 text-xs"
+                className="h-8 w-36 text-xs"
                 aria-label="Sort flows"
               >
                 <option value="updated">Recently updated</option>
@@ -515,7 +515,7 @@ export function FlowHub({
                 <option value="nodes">Most steps</option>
               </NativeSelect>
 
-              <div className="flex items-center gap-0.5 rounded-md border p-0.5">
+              <div className="flex items-center gap-0 rounded-md border p-0">
                 <Button
                   variant={viewMode === "grid" ? "secondary" : "ghost"}
                   size="icon-sm"
@@ -523,7 +523,7 @@ export function FlowHub({
                   aria-label="Grid view"
                   title="Grid view"
                 >
-                  <IconLayoutGrid className="size-3.5" />
+                  <IconLayoutGrid className="size-4" />
                 </Button>
                 <Button
                   variant={viewMode === "table" ? "secondary" : "ghost"}
@@ -532,7 +532,7 @@ export function FlowHub({
                   aria-label="Table view"
                   title="Table view"
                 >
-                  <IconLayoutList className="size-3.5" />
+                  <IconLayoutList className="size-4" />
                 </Button>
               </div>
             </div>
@@ -547,7 +547,7 @@ export function FlowHub({
                 onBrowse={() => setBlueprintsOpen(true)}
               />
             ) : viewMode === "grid" ? (
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                 {visibleFlows.map((flow) => (
                   <FlowCard
                     key={flow.id}
@@ -610,10 +610,10 @@ export function FlowHub({
               if (res.error) toast.error(res.error);
               else if (res.id) router.push(flowHref(res.id));
             }}
-            className="flex flex-col gap-3"
+            className="flex flex-col gap-4"
           >
             <input type="hidden" name="folderId" value={selectedFolderId ?? ""} />
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
               <label className="text-xs font-medium">Flow name</label>
               <Input
                 name="name"
@@ -622,7 +622,7 @@ export function FlowHub({
                 required
               />
             </div>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
               <label className="text-xs font-medium">Target environment</label>
               <NativeSelect
                 name="environment"
@@ -666,9 +666,9 @@ export function FlowHub({
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleImportSubmit} className="flex flex-col gap-3">
+          <form onSubmit={handleImportSubmit} className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-2">
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <label className="text-xs font-medium">Flow name</label>
                 <Input
                   value={importName}
@@ -677,7 +677,7 @@ export function FlowHub({
                   className="h-8 text-xs"
                 />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <label className="text-xs font-medium">Target environment</label>
                 <NativeSelect
                   value={importEnv}
@@ -693,7 +693,7 @@ export function FlowHub({
               </div>
             </div>
 
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
               <label className="text-xs font-medium">Graph JSON</label>
               <textarea
                 value={importJson}
@@ -736,23 +736,23 @@ export function FlowHub({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid max-h-[60vh] gap-3 overflow-auto pr-1 sm:grid-cols-2">
+          <div className="grid max-h-[60vh] gap-4 overflow-auto pr-2 sm:grid-cols-2">
             {BLUEPRINTS.map((tmpl) => (
               <div
                 key={tmpl.id}
-                className="flex flex-col gap-2 rounded-lg border bg-card/60 p-3"
+                className="flex flex-col gap-2 rounded-lg border bg-card/60 p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-xs font-semibold">{tmpl.name}</p>
-                  <Badge variant="secondary" className="shrink-0 text-[10px]">
+                  <Badge variant="secondary" className="shrink-0 text-xs">
                     {tmpl.category}
                   </Badge>
                 </div>
-                <p className="text-xs leading-relaxed text-muted-foreground">
+                <p className="text-xs leading-6 text-muted-foreground">
                   {tmpl.description}
                 </p>
-                <div className="mt-auto flex items-center justify-between pt-1">
-                  <span className="font-mono text-[10px] text-muted-foreground">
+                <div className="mt-auto flex items-center justify-between pt-2">
+                  <span className="font-mono text-xs text-muted-foreground">
                     {tmpl.graph.nodes.length} steps
                   </span>
                   <Button
@@ -788,7 +788,7 @@ export function FlowHub({
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={submitFolderDialog} className="flex flex-col gap-3">
+          <form onSubmit={submitFolderDialog} className="flex flex-col gap-4">
             <Input
               autoFocus
               value={folderName}
@@ -835,7 +835,7 @@ export function FlowHub({
 
           <DialogFooter className="sm:flex-col sm:items-stretch sm:gap-2">
             <Button size="sm" variant="outline" onClick={() => removeFolder(false)}>
-              <IconFolderSymlink className="size-3.5" />
+              <IconFolderSymlink className="size-4" />
               Delete folder, keep contents
             </Button>
             <Button
@@ -843,7 +843,7 @@ export function FlowHub({
               variant="destructive"
               onClick={() => removeFolder(true)}
             >
-              <IconTrash className="size-3.5" />
+              <IconTrash className="size-4" />
               Delete folder and everything inside
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setDeleteTarget(null)}>
@@ -868,13 +868,13 @@ function EmptyState({
   onBrowse: () => void;
 }) {
   return (
-    <div className="flex h-full min-h-64 flex-col items-center justify-center gap-3 rounded-xl border border-dashed bg-card/30 py-16 text-center">
-      <IconSitemap className="size-9 text-muted-foreground/50" />
+    <div className="flex h-full min-h-64 flex-col items-center justify-center gap-4 rounded-xl border border-dashed bg-card/30 py-16 text-center">
+      <IconSitemap className="size-10 text-muted-foreground/50" />
       <div>
         <p className="text-xs font-medium text-foreground">
           {hasFlows ? `Nothing in ${folderLabel}` : "No service flows yet"}
         </p>
-        <p className="mt-0.5 text-xs text-muted-foreground">
+        <p className="mt-0 text-xs text-muted-foreground">
           {hasFlows
             ? "Drag a flow onto this pane to move it here, or create a new one."
             : "Create a canvas, or start from a blueprint."}
@@ -882,11 +882,11 @@ function EmptyState({
       </div>
       <div className="flex items-center gap-2">
         <Button size="sm" onClick={onCreate}>
-          <IconPlus className="size-3.5" />
+          <IconPlus className="size-4" />
           New flow
         </Button>
         <Button size="sm" variant="outline" onClick={onBrowse}>
-          <IconSparkles className="size-3.5 text-warning" />
+          <IconSparkles className="size-4 text-warning" />
           Blueprints
         </Button>
       </div>
@@ -920,33 +920,33 @@ function FlowActionsMenu({
         className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"
         render={<button type="button" aria-label={`Actions for ${flowName}`} />}
       >
-        <IconDotsVertical className="size-3.5" />
+        <IconDotsVertical className="size-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52 text-xs">
         <DropdownMenuItem onClick={onAddToChat}>
-          <IconMessagePlus className="size-3.5" />
+          <IconMessagePlus className="size-4" />
           Add to chat
         </DropdownMenuItem>
         <DropdownMenuItem onClick={onExport}>
-          <IconDownload className="size-3.5" />
+          <IconDownload className="size-4" />
           Export JSON
         </DropdownMenuItem>
         <DropdownMenuItem onClick={onDuplicate}>
-          <IconCopy className="size-3.5" />
+          <IconCopy className="size-4" />
           Duplicate
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuLabel className="text-[10px] uppercase tracking-wide">
+          <DropdownMenuLabel className="text-xs uppercase tracking-wide">
             Move to
           </DropdownMenuLabel>
           <DropdownMenuItem onClick={() => onMove(null)}>
-            <IconStack2 className="size-3.5" />
+            <IconStack2 className="size-4" />
             All flows (root)
           </DropdownMenuItem>
           {folderOptions.length === 0 ? (
             <DropdownMenuItem disabled>
-              <IconFolderPlus className="size-3.5" />
+              <IconFolderPlus className="size-4" />
               No folders yet
             </DropdownMenuItem>
           ) : (
@@ -956,7 +956,7 @@ function FlowActionsMenu({
                 onClick={() => onMove(option.id)}
                 className="truncate"
               >
-                <IconFolder className="size-3.5 text-warning/90" />
+                <IconFolder className="size-4 text-warning/90" />
                 {option.label}
               </DropdownMenuItem>
             ))
@@ -977,7 +977,7 @@ function FlowActionsMenu({
             render={<button type="submit" />}
             closeOnClick={false}
           >
-            <IconTrash className="size-3.5" />
+            <IconTrash className="size-4" />
             Delete flow
           </DropdownMenuItem>
         </form>
@@ -1014,7 +1014,7 @@ function FlowCard({
       draggable
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
-      className="group flex cursor-grab flex-col gap-2.5 rounded-xl border bg-card/70 p-3 transition-colors hover:border-primary/50 hover:bg-card active:cursor-grabbing"
+      className="group flex cursor-grab flex-col gap-2 rounded-xl border bg-card/70 p-4 transition-colors hover:border-primary/50 hover:bg-card active:cursor-grabbing"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
@@ -1024,7 +1024,7 @@ function FlowCard({
           >
             {flow.name}
           </Link>
-          <p className="mt-0.5 flex items-center gap-1 text-[10px] text-muted-foreground">
+          <p className="mt-0 flex items-center gap-2 text-xs text-muted-foreground">
             <span>{formatRelativeTime(flow.updatedAt)}</span>
             <span>·</span>
             <span>{nodes.length} steps</span>
@@ -1032,9 +1032,9 @@ function FlowCard({
             <span>{edges.length} wires</span>
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-2">
           {flow.environment && (
-            <Badge variant="secondary" className="font-mono text-[10px]">
+            <Badge variant="secondary" className="font-mono text-xs">
               {flow.environment}
             </Badge>
           )}
@@ -1050,20 +1050,20 @@ function FlowCard({
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5 overflow-hidden rounded-md border bg-muted/30 px-2 py-1.5 font-mono text-[10px]">
+      <div className="flex items-center gap-2 overflow-hidden rounded-md border bg-muted/30 px-2 py-2 font-mono text-xs">
         {preview.length === 0 ? (
           <span className="text-muted-foreground italic">Empty canvas</span>
         ) : (
           preview.map((node, i) => (
-            <div key={node.id} className="flex min-w-0 items-center gap-1">
+            <div key={node.id} className="flex min-w-0 items-center gap-2">
               <span
-                className="truncate rounded border bg-background px-1.5 py-0.5"
+                className="truncate rounded border bg-background px-2 py-0"
                 title={node.label}
               >
                 {node.label}
               </span>
               {i < preview.length - 1 && (
-                <IconArrowRight className="size-3 shrink-0 text-muted-foreground" />
+                <IconArrowRight className="size-4 shrink-0 text-muted-foreground" />
               )}
             </div>
           ))
@@ -1075,18 +1075,18 @@ function FlowCard({
 
       <div className="mt-auto flex items-center justify-between border-t pt-2">
         {folderLabel ? (
-          <span className="flex items-center gap-1 truncate text-[10px] text-muted-foreground">
-            <IconFolder className="size-3 text-warning/80" />
+          <span className="flex items-center gap-2 truncate text-xs text-muted-foreground">
+            <IconFolder className="size-4 text-warning/80" />
             {folderLabel}
           </span>
         ) : (
-          <span className="text-[10px] text-muted-foreground">Root</span>
+          <span className="text-xs text-muted-foreground">Root</span>
         )}
         <Link
           href={flowHref(flow.id)}
           className="text-xs font-medium text-primary hover:underline"
         >
-          Open canvas <IconArrowRight className="inline size-3 align-[-2px]" />
+          Open canvas <IconArrowRight className="inline size-4 align-[-2px]" />
         </Link>
       </div>
     </div>
@@ -1119,7 +1119,7 @@ function FlowTable({
       key: "name",
       label: "Flow",
       kind: "text",
-      width: 260,
+      width: 256,
       render: (flow) => (
         // The cell is the drag handle: drop it on a folder to move the flow.
         <span
@@ -1145,7 +1145,7 @@ function FlowTable({
       key: "environment",
       label: "Environment",
       kind: "text",
-      width: 140,
+      width: 144,
       value: (flow) => flow.environment || "—",
       render: (flow) => <span className="font-mono text-xs text-muted-foreground">{flow.environment || "—"}</span>,
     },
@@ -1155,14 +1155,14 @@ function FlowTable({
       key: "updatedAt",
       label: "Updated",
       kind: "date",
-      width: 130,
+      width: 128,
       render: (flow) => <span className="text-muted-foreground">{formatRelativeTime(flow.updatedAt)}</span>,
     },
     {
       key: "actions",
       label: "Actions",
       kind: "none",
-      width: 70,
+      width: 72,
       align: "end",
       render: (flow) => (
         <FlowActionsMenu

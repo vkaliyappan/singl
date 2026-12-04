@@ -1,4 +1,5 @@
-//! Undo for the assistant's local entity file changes.
+//! Undo for the assistant's local entity file changes, and its repository file
+//! edits (tools named `repo_*`, paths relative to the workspace's `repo/` folder).
 //!
 //! Before an entity tool changes a file under the entities folder, it saves a
 //! snapshot of what the change overwrites, keyed by the tool call
@@ -400,23 +401,47 @@ pub struct SavedCall {
   pub paths: Vec<String>,
 }
 
-/// The newest saved changes, newest first. `path` matches any path containing it.
-pub async fn list(a: &Assistant, chat_id: Option<&str>, path: Option<&str>, limit: i64) -> Result<Vec<SavedCall>> {
-  list_in(&a.pool().await, chat_id, path, limit).await
+/// Which files a snapshot is about, from the tool that saved it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Area {
+  /// The exported entities (`twx-entities/`).
+  Entities,
+  /// Repository clones (`repo/`); the tool is named `repo_*`.
+  Repo,
 }
 
-async fn list_in(pool: &SqlitePool, chat_id: Option<&str>, path: Option<&str>, limit: i64) -> Result<Vec<SavedCall>> {
+impl Area {
+  fn of(tool: &str) -> Area {
+    if tool.starts_with("repo_") { Area::Repo } else { Area::Entities }
+  }
+
+  fn undo_tool(self) -> &'static str {
+    match self {
+      Area::Entities => "entity_undo",
+      Area::Repo => "repo_undo",
+    }
+  }
+}
+
+/// The newest saved changes in `area`, newest first. `path` matches any path containing it.
+pub async fn list(a: &Assistant, area: Area, chat_id: Option<&str>, path: Option<&str>, limit: i64) -> Result<Vec<SavedCall>> {
+  list_in(&a.pool().await, area, chat_id, path, limit).await
+}
+
+async fn list_in(pool: &SqlitePool, area: Area, chat_id: Option<&str>, path: Option<&str>, limit: i64) -> Result<Vec<SavedCall>> {
   let like = path.map(|p| format!("%{p}%"));
   let rows: Vec<SnapRow> = sqlx::query_as(
     "SELECT * FROM entity_snapshots WHERE callId IN (
        SELECT callId FROM entity_snapshots
        WHERE (?1 IS NULL OR chatId = ?1) AND (?2 IS NULL OR path LIKE ?2 OR newPath LIKE ?2)
+         AND ((substr(tool, 1, 5) = 'repo_') = ?4)
        GROUP BY callId ORDER BY MAX(rowid) DESC LIMIT ?3)
      ORDER BY rowid",
   )
   .bind(chat_id)
   .bind(like)
   .bind(limit)
+  .bind(area == Area::Repo)
   .fetch_all(pool)
   .await?;
 
@@ -439,28 +464,35 @@ async fn list_in(pool: &SqlitePool, chat_id: Option<&str>, path: Option<&str>, l
   Ok(calls)
 }
 
-fn base(a: &Assistant) -> Result<PathBuf> {
-  a.workspace()
-    .resolve(PathKind::TwxEntities)
-    .ok_or_else(|| invalid("No workspace folder is set. Choose one in Settings."))
+fn base(a: &Assistant, area: Area) -> Result<PathBuf> {
+  let kind = match area {
+    Area::Entities => PathKind::TwxEntities,
+    Area::Repo => PathKind::Repo,
+  };
+  a.workspace().resolve(kind).ok_or_else(|| invalid("No workspace folder is set. Choose one in Settings."))
 }
 
 /// Undoes the change saved for `id`, a snapshot id or a tool call id. `by` is
 /// the call doing the undo (None from the page); the undo is saved as its own
 /// snapshot under that call.
 pub async fn undo(a: &Assistant, id: &str, by: Option<&CallMeta>) -> Result<String> {
-  undo_in(&a.pool().await, &base(a)?, id, by).await
+  let pool = a.pool().await;
+  let (_, tool) = find_call(&pool, id).await?;
+  undo_in(&pool, &base(a, Area::of(&tool))?, id, by).await
 }
 
-async fn undo_in(pool: &SqlitePool, base: &Path, id: &str, by: Option<&CallMeta>) -> Result<String> {
-  let call: Option<String> =
-    sqlx::query_scalar("SELECT callId FROM entity_snapshots WHERE id = ?1 OR callId = ?1 LIMIT 1")
+/// The call id and tool of the snapshot `id` (a snapshot id or tool call id).
+async fn find_call(pool: &SqlitePool, id: &str) -> Result<(String, String)> {
+  let call: Option<(String, String)> =
+    sqlx::query_as("SELECT callId, tool FROM entity_snapshots WHERE id = ?1 OR callId = ?1 LIMIT 1")
       .bind(id)
       .fetch_optional(pool)
       .await?;
-  let Some(call) = call else {
-    return Err(CoreError::NotFound(format!("No saved change for \"{id}\". It may be older than 30 days or pruned.")));
-  };
+  call.ok_or_else(|| CoreError::NotFound(format!("No saved change for \"{id}\". It may be older than 30 days or pruned.")))
+}
+
+async fn undo_in(pool: &SqlitePool, base: &Path, id: &str, by: Option<&CallMeta>) -> Result<String> {
+  let (call, _) = find_call(pool, id).await?;
   let rows: Vec<SnapRow> =
     sqlx::query_as("SELECT * FROM entity_snapshots WHERE callId = ?1 ORDER BY seq").bind(&call).fetch_all(pool).await?;
   let first = &rows[0];
@@ -469,7 +501,7 @@ async fn undo_in(pool: &SqlitePool, base: &Path, id: &str, by: Option<&CallMeta>
   let redo = plan_undo(base, &steps)?;
   let undo_call = by.map_or_else(|| uuid::Uuid::new_v4().to_string(), |m| m.call_id.clone());
   let chat = by.and_then(|m| m.chat_id.as_deref()).or(first.chat_id.as_deref());
-  save_group(pool, &undo_call, chat, "entity_undo", &redo).await?;
+  save_group(pool, &undo_call, chat, Area::of(&first.tool).undo_tool(), &redo).await?;
   apply_undo(base, &steps)?;
 
   let paths: Vec<String> = steps.iter().map(|s| path_text(&s.path, s.new_path.as_deref())).collect();
@@ -617,7 +649,7 @@ mod tests {
       guard(&pool, &meta, "entity_write", std::slice::from_ref(&step), || -> Result<()> { Err(invalid("disk full")) })
         .await;
     assert!(failed.is_err());
-    assert!(list_in(&pool, None, None, 20).await.unwrap().is_empty());
+    assert!(list_in(&pool, Area::Entities, None, None, 20).await.unwrap().is_empty());
 
     guard(&pool, &meta, "entity_write", &[step], || -> Result<()> {
       fs::write(base.join("a.xml"), "new")?;
@@ -625,7 +657,7 @@ mod tests {
     })
     .await
     .unwrap();
-    let calls = list_in(&pool, Some("chat"), Some("a.xml"), 20).await.unwrap();
+    let calls = list_in(&pool, Area::Entities, Some("chat"), Some("a.xml"), 20).await.unwrap();
     assert_eq!(calls.len(), 1);
     assert_eq!(calls[0].tool, "entity_write");
     assert_eq!(calls[0].paths, vec!["a.xml".to_string()]);
@@ -635,11 +667,23 @@ mod tests {
     assert!(undo_in(&pool, &base, "call-1", None).await.is_err(), "second undo is refused");
 
     // The undo is a saved change too, newest in the list, and undoing it puts the new text back.
-    let calls = list_in(&pool, None, None, 20).await.unwrap();
+    let calls = list_in(&pool, Area::Entities, None, None, 20).await.unwrap();
     assert_eq!(calls.len(), 2);
     assert_eq!(calls[0].tool, "entity_undo");
     undo_in(&pool, &base, &calls[0].call_id, None).await.unwrap();
     assert_eq!(fs::read_to_string(base.join("a.xml")).unwrap(), "new");
+
+    // Repository edits are listed apart, and their undo is a repo_undo.
+    let repo_meta = CallMeta { call_id: "call-2".into(), ..meta };
+    let step = write_step(&base, "b.txt", b"x").unwrap();
+    guard(&pool, &repo_meta, "repo_write_file", &[step], || -> Result<()> { Ok(fs::write(base.join("b.txt"), "x")?) })
+      .await
+      .unwrap();
+    assert!(list_in(&pool, Area::Entities, None, Some("b.txt"), 20).await.unwrap().is_empty());
+    assert_eq!(list_in(&pool, Area::Repo, None, None, 20).await.unwrap().len(), 1);
+    undo_in(&pool, &base, "call-2", None).await.unwrap();
+    assert!(!base.join("b.txt").exists());
+    assert_eq!(list_in(&pool, Area::Repo, None, None, 20).await.unwrap()[0].tool, "repo_undo");
   }
 
   #[test]

@@ -85,10 +85,10 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-1 border-b pb-2.5 last:border-b-0">
+    <div className="flex flex-col gap-2 border-b pb-2 last:border-b-0">
       <p className="text-xs font-medium">{label}</p>
       {children}
-      {hint && <p className="text-[10px] leading-snug text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-xs leading-snug text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -97,13 +97,13 @@ function Field({
 function InputOrder({ node, parents }: { node: FlowNode; parents: string[] }) {
   const names = node.kind === "compare" ? ["Input A", "Input B"] : ["Input 1", "Input 2"];
   return (
-    <div className="flex flex-col gap-1 rounded-md border border-dashed p-2">
-      <p className="text-[10px] text-muted-foreground">
+    <div className="flex flex-col gap-2 rounded-md border border-dashed p-2">
+      <p className="text-xs text-muted-foreground">
         Inputs are taken in wire order. Use “Make $json” on the left to swap them round.
       </p>
       {names.map((name, index) => (
-        <p key={name} className="flex items-center gap-1.5 text-xs">
-          <Badge variant="outline" className="text-[9px]">
+        <p key={name} className="flex items-center gap-2 text-xs">
+          <Badge variant="outline" className="text-xs">
             {name}
           </Badge>
           <span className={cn("truncate", !parents[index] && "text-muted-foreground")}>
@@ -144,7 +144,7 @@ function ConditionRow({
 
   return (
     <div className="flex flex-col gap-2 rounded-md border p-2">
-      <div className="flex items-start gap-1.5">
+      <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <ExpressionField
             compact
@@ -159,7 +159,7 @@ function ConditionRow({
         <Button
           variant="ghost"
           size="icon-xs"
-          className="mt-0.5 shrink-0 text-muted-foreground hover:text-destructive"
+          className="mt-0 shrink-0 text-muted-foreground hover:text-destructive"
           aria-label="Delete condition"
           onClick={onRemove}
         >
@@ -269,14 +269,14 @@ function ConditionBuilder({
         Add condition
       </Button>
 
-      <label className="mt-1 flex items-center gap-2 text-xs">
+      <label className="mt-2 flex items-center gap-2 text-xs">
         <Switch
           checked={node.convertTypes}
           onCheckedChange={(checked) => onChange({ convertTypes: checked === true })}
         />
         Convert types where required
       </label>
-      <p className="text-[10px] leading-snug text-muted-foreground">
+      <p className="text-xs leading-snug text-muted-foreground">
         Off, a column holding the text <span className="font-mono">&quot;12&quot;</span> is not the
         number 12. On, it is.
       </p>
@@ -299,9 +299,9 @@ function SwitchRules({
   return (
     <div className="flex flex-col gap-2">
       {rules.map((rule, index) => (
-        <div key={rule.id} className="flex flex-col gap-1.5 rounded-md border p-2">
-          <div className="flex items-center gap-1.5">
-            <Badge variant="outline" className="shrink-0 text-[9px]">
+        <div key={rule.id} className="flex flex-col gap-2 rounded-md border p-2">
+          <div className="flex items-center gap-2">
+            <Badge variant="outline" className="shrink-0 text-xs">
               output {index + 1}
             </Badge>
             <Input
@@ -434,7 +434,7 @@ function AgentSettings({
   ].join(" ");
 
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-2">
       <Field
         label="Agent"
         hint={`Runs on this computer. The ${def.bin} CLI has to be installed and on PATH, and switched on under Settings → AI Agents.`}
@@ -481,7 +481,7 @@ function AgentSettings({
           value={node.cwd ?? ""}
           onChange={(e) => onChange({ cwd: e.target.value })}
           placeholder="."
-          className="h-7 text-xs"
+          className="h-8 text-xs"
         />
       </Field>
 
@@ -520,7 +520,7 @@ function AgentSettings({
               ),
             })
           }
-          className="h-7 w-32 text-xs"
+          className="h-8 w-32 text-xs"
         />
       </Field>
 
@@ -529,11 +529,11 @@ function AgentSettings({
           value={node.extraArgs ?? ""}
           onChange={(e) => onChange({ extraArgs: e.target.value })}
           placeholder="--add-dir ./src"
-          className="h-7 text-xs"
+          className="h-8 text-xs"
         />
       </Field>
 
-      <div className="flex flex-col gap-1 border-b pb-2.5">
+      <div className="flex flex-col gap-2 border-b pb-2">
         <label className="flex items-center gap-2 text-xs">
           <Checkbox
             checked={node.autoApprove === true}
@@ -541,20 +541,20 @@ function AgentSettings({
           />
           Let the agent run its own tools unattended
         </label>
-        <p className="text-[10px] leading-snug text-muted-foreground">
+        <p className="text-xs leading-snug text-muted-foreground">
           Adds <span className="font-mono">{def.approveArgs.join(" ")}</span>, which{" "}
           {def.approveHint}. The agent can then edit files and run commands in its working
           directory with nobody watching — leave this off unless that is the point.
         </p>
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-2">
         <p className="text-xs font-medium">Command</p>
-        <pre className="overflow-x-auto rounded-md border bg-muted/40 p-2 text-[10px] leading-snug">
+        <pre className="overflow-x-auto rounded-md border bg-muted/40 p-2 text-xs leading-snug">
           {preview}
         </pre>
         {def.promptVia === "stdin" && (
-          <p className="text-[10px] leading-snug text-muted-foreground">
+          <p className="text-xs leading-snug text-muted-foreground">
             The prompt goes in on standard input — no shell ever sees it.
           </p>
         )}
@@ -601,10 +601,10 @@ export function NodeSettings({
 
     case "filter":
       return (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           {/* Two ways to say the same thing, as in n8n: the builder, or one
               expression over the whole row. */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <span className="text-xs font-medium">Conditions</span>
             <div className="ml-auto flex overflow-hidden rounded-md border">
               {(["rules", "expression"] as const).map((mode) => (
@@ -622,7 +622,7 @@ export function NodeSettings({
                     })
                   }
                   className={cn(
-                    "px-2 py-0.5 text-[10px] capitalize",
+                    "px-2 py-0 text-xs capitalize",
                     node.mode === mode
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:bg-accent"
@@ -650,7 +650,7 @@ export function NodeSettings({
 
     case "switch":
       return (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           <SwitchRules
             rules={node.rules ?? []}
             ctx={ctx}
@@ -668,7 +668,7 @@ export function NodeSettings({
 
     case "loop":
       return (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           <Field
             label="Batch size"
             hint="Rows handed out per pass. Wire the end of the loop body back into this node — that return wire is what asks for the next batch."
@@ -678,10 +678,10 @@ export function NodeSettings({
               min={1}
               value={node.batchSize}
               onChange={(e) => onChange({ batchSize: Math.max(1, Number(e.target.value) || 1) })}
-              className="h-7 w-28 text-xs"
+              className="h-8 w-28 text-xs"
             />
           </Field>
-          <p className="text-[10px] leading-snug text-muted-foreground">
+          <p className="text-xs leading-snug text-muted-foreground">
             The <span className="font-mono">loop</span> output carries one batch at a time. Once the
             rows run out, everything the body sent back leaves by{" "}
             <span className="font-mono">done</span>.
@@ -691,7 +691,7 @@ export function NodeSettings({
 
     case "merge":
       return (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           <InputOrder node={node} parents={parents} />
           <Field label="Mode">
             <NativeSelect
@@ -714,7 +714,7 @@ export function NodeSettings({
                 value={node.field}
                 onChange={(e) => onChange({ field: e.target.value })}
                 placeholder="id"
-                className="h-7 text-xs"
+                className="h-8 text-xs"
               />
             </Field>
           )}
@@ -723,7 +723,7 @@ export function NodeSettings({
 
     case "compare":
       return (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           <InputOrder node={node} parents={parents} />
           <Field
             label="Key field in A"
@@ -733,7 +733,7 @@ export function NodeSettings({
               value={node.keyA}
               onChange={(e) => onChange({ keyA: e.target.value })}
               placeholder="id"
-              className="h-7 text-xs"
+              className="h-8 text-xs"
             />
           </Field>
           <Field label="Key field in B" hint="Leave empty when both inputs use the same names.">
@@ -741,7 +741,7 @@ export function NodeSettings({
               value={node.keyB}
               onChange={(e) => onChange({ keyB: e.target.value })}
               placeholder="same as A"
-              className="h-7 text-xs"
+              className="h-8 text-xs"
             />
           </Field>
           <Field
@@ -765,7 +765,7 @@ export function NodeSettings({
 
     case "stop":
       return (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           <ExpressionField
             param={STOP_PARAM}
             value={node.message ?? ""}
@@ -773,7 +773,7 @@ export function NodeSettings({
             runError={state?.status === "error" ? state.error : undefined}
             onChange={(message) => onChange({ message })}
           />
-          <p className="text-[10px] leading-snug text-muted-foreground">
+          <p className="text-xs leading-snug text-muted-foreground">
             Reaching this node fails the run outright — nothing after it executes, in this flow or
             in whatever called it.
           </p>
@@ -782,7 +782,7 @@ export function NodeSettings({
 
     case "wait":
       return (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           <Field label="Wait for">
             <NativeSelect
               className="w-full"
@@ -801,7 +801,7 @@ export function NodeSettings({
                 step={100}
                 value={node.waitMs}
                 onChange={(e) => onChange({ waitMs: Math.max(0, Number(e.target.value) || 0) })}
-                className="h-7 w-32 text-xs"
+                className="h-8 w-32 text-xs"
               />
             </Field>
           ) : (

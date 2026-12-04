@@ -96,7 +96,7 @@ export function McpServerProfiles() {
 
   return (
     <Card className="gap-0 py-0">
-      <CardHeader className="border-b px-3.5 py-2.5">
+      <CardHeader className="border-b px-4 py-2">
         <div className="flex items-center gap-2">
           <CardTitle className="text-xs font-semibold">
             Client tool profiles
@@ -115,13 +115,13 @@ export function McpServerProfiles() {
             <IconPlus /> Add profile
           </Button>
         </div>
-        <CardDescription className="text-[11px]">
+        <CardDescription className="text-xs">
           Limit which tools an outside MCP client sees, by the name it reports
           (claude-code, codex, copilot…). Use * for clients with no profile of
           their own. With no profiles, every client gets every tool.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3 p-3.5">
+      <CardContent className="space-y-4 p-4">
         {profiles.length === 0 && !editing && (
           <p className="text-xs text-muted-foreground">
             No profiles: all clients get all tools.
@@ -130,11 +130,11 @@ export function McpServerProfiles() {
         {profiles.map((p, i) => (
           <div
             key={p.client}
-            className="flex items-center gap-2 rounded-md border px-2.5 py-1.5"
+            className="flex items-center gap-2 rounded-md border px-2 py-2"
           >
             <div className="min-w-0 flex-1">
               <div className="font-mono text-xs">{p.client}</div>
-              <div className="truncate text-[11px] text-muted-foreground">
+              <div className="truncate text-xs text-muted-foreground">
                 {riskLabel(p.maxRisk)} ·{" "}
                 {p.groups.length === 0 ? "no tools" : p.groups.join(", ")}
               </div>
@@ -167,9 +167,9 @@ export function McpServerProfiles() {
         ))}
 
         {editing && draft && (
-          <div className="space-y-3 rounded-md border bg-muted/30 p-3">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="space-y-1">
+          <div className="space-y-4 rounded-md border bg-muted/30 p-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
                 <Label htmlFor="mcp-profile-client" className="text-xs">
                   Client name
                 </Label>
@@ -180,7 +180,7 @@ export function McpServerProfiles() {
                   onChange={(e) => setDraft({ client: e.target.value })}
                 />
               </div>
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <Label htmlFor="mcp-profile-risk" className="text-xs">
                   Riskiest tool allowed
                 </Label>
@@ -198,13 +198,13 @@ export function McpServerProfiles() {
                 </NativeSelect>
               </div>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label className="text-xs">Tool groups</Label>
-              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {groups.map((g) => (
                   <label
                     key={g}
-                    className="flex items-center gap-1.5 text-xs"
+                    className="flex items-center gap-2 text-xs"
                     htmlFor={`mcp-group-${g}`}
                   >
                     <Checkbox
@@ -222,7 +222,7 @@ export function McpServerProfiles() {
                   </label>
                 ))}
               </div>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 &ldquo;mcp&rdquo; is tools from other MCP servers; &ldquo;other&rdquo;
                 is anything not in a named group.
               </p>

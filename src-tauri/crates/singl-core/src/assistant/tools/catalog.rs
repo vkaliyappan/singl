@@ -30,6 +30,8 @@ pub const GROUPS: &[(&str, &str)] = &[
   ("deploy", "export, bundle and upload deployment files"),
   ("automation", "service test suites, drift reports, schedules"),
   ("apptests", "App Tests: write, import/export and run AI browser test cases for ThingWorx mashups"),
+  ("wiki", "Azure DevOps wiki: page tree, read/search pages, edit drafts, create, sync, export, publish, move, delete"),
+  ("windchill", "Windchill REST API (OData): environments, domains and services, calls, saved requests and collections, history"),
 ];
 
 /// Groups offered when the screen has no profile.

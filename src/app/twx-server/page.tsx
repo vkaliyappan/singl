@@ -70,7 +70,7 @@ function TwxServer() {
   if (error) {
     return (
       <div className="p-8">
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{error}</p>
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{error}</p>
       </div>
     )
   }
@@ -78,7 +78,7 @@ function TwxServer() {
   if (!envs.length) {
     return (
       <div className="p-8">
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">
           No ThingWorx environment is enabled. Add one in Settings.
         </p>
       </div>
@@ -86,7 +86,7 @@ function TwxServer() {
   }
 
   return (
-    <div className="flex flex-col gap-5 p-8">
+    <div className="flex flex-col gap-6 p-8">
       <PageHeader
         title="ThingWorx server"
         description="Health, subscriptions, schedulers, streams and data tables of one environment."

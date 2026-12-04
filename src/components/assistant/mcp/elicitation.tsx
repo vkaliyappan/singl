@@ -241,11 +241,11 @@ function ElicitationCard({ request }: { request: ElicitRequest }) {
     <div
       role="group"
       aria-label={`${request.server} asks for input`}
-      className="my-1.5 rounded-md border border-primary/30 bg-primary/5 p-2 text-xs"
+      className="my-2 rounded-md border border-primary/30 bg-primary/5 p-2 text-xs"
     >
-      <div className="mb-1.5 flex items-center gap-1.5">
-        <IconForms className="size-3.5 text-primary" />
-        <span className="min-w-0 flex-1 truncate text-[11px] font-medium">
+      <div className="mb-2 flex items-center gap-2">
+        <IconForms className="size-4 text-primary" />
+        <span className="min-w-0 flex-1 truncate text-xs font-medium">
           {request.server} asks for input
         </span>
       </div>
@@ -254,7 +254,7 @@ function ElicitationCard({ request }: { request: ElicitRequest }) {
       )}
       <div className="mb-2 flex flex-col gap-2">
         {fields.map((f) => (
-          <div key={f.key} className="flex flex-col gap-1">
+          <div key={f.key} className="flex flex-col gap-2">
             {f.kind === "boolean" ? (
               <label className="flex items-center gap-2">
                 <Switch
@@ -265,7 +265,7 @@ function ElicitationCard({ request }: { request: ElicitRequest }) {
                 {f.title}
               </label>
             ) : (
-              <Label htmlFor={id(f.key)} className="text-[11px]">
+              <Label htmlFor={id(f.key)} className="text-xs">
                 {f.title}
                 {f.required && <span className="text-destructive"> *</span>}
               </Label>
@@ -287,7 +287,7 @@ function ElicitationCard({ request }: { request: ElicitRequest }) {
             ) : f.kind !== "boolean" ? (
               <Input
                 id={id(f.key)}
-                className="h-7 text-xs"
+                className="h-8 text-xs"
                 type={
                   f.kind === "string"
                     ? f.format === "email"
@@ -301,19 +301,19 @@ function ElicitationCard({ request }: { request: ElicitRequest }) {
               />
             ) : null}
             {f.description && (
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {f.description}
               </p>
             )}
             {errors[f.key] && (
-              <p role="alert" className="text-[10px] text-destructive">
+              <p role="alert" className="text-xs text-destructive">
                 {errors[f.key]}
               </p>
             )}
           </div>
         ))}
       </div>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         <Button size="xs" disabled={busy} onClick={accept}>
           Accept
         </Button>

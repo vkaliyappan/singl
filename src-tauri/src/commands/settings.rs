@@ -16,6 +16,15 @@ pub async fn settings_azure_pat_set(state: State<'_, AppState>, token: String) -
   Ok(settings::set_azure_pat_token(&state.db().await, &token).await?)
 }
 
+/// The Azure DevOps wiki the Azure Wiki page edits; empty clears it.
+#[tauri::command]
+pub async fn settings_azure_wiki_url_set(state: State<'_, AppState>, url: String) -> IpcResult<()> {
+  if !url.trim().is_empty() {
+    singl_core::wiki::paths::parse_url(&url)?;
+  }
+  Ok(settings::set_azure_wiki_url(&state.db().await, &url).await?)
+}
+
 #[tauri::command]
 pub async fn settings_compare_paths_set(
   state: State<'_, AppState>,

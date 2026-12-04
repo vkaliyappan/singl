@@ -63,5 +63,10 @@ pub enum AssistantEvent {
   ElicitationRequest { request_id: String, chat_id: Option<String>, server: String, message: String, schema: Value },
   #[serde(rename_all = "camelCase")]
   ElicitationResolved { request_id: String },
+  /// A tool needs the user to sign in first. Answered with `assistant_sign_in_reply`.
+  #[serde(rename_all = "camelCase")]
+  SignInRequest { request_id: String, chat_id: Option<String>, target: super::sign_in::SignInTarget },
+  #[serde(rename_all = "camelCase")]
+  SignInResolved { request_id: String, ok: bool },
   ChatsChanged,
 }

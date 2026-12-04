@@ -85,7 +85,7 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center gap-2 h-full text-muted-foreground text-xs">
-      <Spinner className="size-3.5" /> Loading editor…
+      <Spinner className="size-4" /> Loading editor…
     </div>
   ),
 });
@@ -670,15 +670,15 @@ export function RepoExplorer({
       {hasClone && (
         <>
           {/* Top Repository Bar */}
-          <div className="shrink-0 border-b bg-card px-3 py-1.5 flex items-center justify-between gap-3 select-none">
+          <div className="shrink-0 border-b bg-card px-4 py-2 flex items-center justify-between gap-4 select-none">
             {/* Left: Repo Identity & Branch Selector */}
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
               {/* Sidebar toggle */}
               <Button
                 size="sm"
                 variant="ghost"
                 onClick={() => setSidebarOpen((v) => !v)}
-                className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground shrink-0"
+                className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground shrink-0"
                 title={sidebarOpen ? "Hide sidebar (Ctrl+B)" : "Show sidebar (Ctrl+B)"}
               >
                 {sidebarOpen ? (
@@ -691,7 +691,7 @@ export function RepoExplorer({
               <div className="h-4 w-px bg-border/60 shrink-0" />
 
               {/* Repo Tag / Provider */}
-              <div className="flex items-center gap-1.5 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
                 <ProviderIcon className={cn("size-4 shrink-0", provider.color)} />
                 <span className="text-xs font-semibold tracking-tight text-foreground truncate">
                   {repoName}
@@ -700,12 +700,12 @@ export function RepoExplorer({
                 <Tooltip>
                   <TooltipTrigger
                     onClick={handleCopyCloneUrl}
-                    className="p-1 rounded text-muted-foreground/60 hover:text-foreground transition-colors shrink-0"
+                    className="p-2 rounded text-muted-foreground/60 hover:text-foreground transition-colors shrink-0"
                   >
                     {copiedCloneUrl ? (
-                      <IconCheck className="size-3 text-success" />
+                      <IconCheck className="size-4 text-success" />
                     ) : (
-                      <IconCopy className="size-3" />
+                      <IconCopy className="size-4" />
                     )}
                   </TooltipTrigger>
                   <TooltipContent side="bottom">Copy repository URL</TooltipContent>
@@ -713,26 +713,26 @@ export function RepoExplorer({
               </div>
 
               {/* Branch Selector */}
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-2">
                 {branches.length > 0 ? (
                   <Select
                     value={currentBranch}
                     onValueChange={(v) => v && handleCheckout(v)}
                     disabled={!!gitOp}
                   >
-                    <SelectTrigger className="h-7 text-xs font-mono max-w-[190px] gap-1.5 bg-background shadow-2xs border-border/70">
-                      <IconGitBranch className="size-3.5 shrink-0 text-primary" />
+                    <SelectTrigger className="h-8 text-xs font-mono max-w-48 gap-2 bg-background shadow-2xs border-border/70">
+                      <IconGitBranch className="size-4 shrink-0 text-primary" />
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="max-h-64">
                       {branches.map((b) => (
                         <SelectItem key={b} value={b} className="font-mono text-xs">
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-2">
                             <span>{b}</span>
                             {b === currentBranch && (
                               <Badge
                                 variant="secondary"
-                                className="text-[10px] px-1 py-0 h-3.5 bg-primary/10 text-primary border-primary/20"
+                                className="text-xs px-2 py-0 h-4 bg-primary/10 text-primary border-primary/20"
                               >
                                 active
                               </Badge>
@@ -743,38 +743,38 @@ export function RepoExplorer({
                     </SelectContent>
                   </Select>
                 ) : (
-                  <div className="flex items-center gap-1.5 px-2 py-0.5 rounded border bg-background text-xs font-mono">
-                    <IconGitBranch className="size-3.5 text-primary" />
+                  <div className="flex items-center gap-2 px-2 py-0 rounded border bg-background text-xs font-mono">
+                    <IconGitBranch className="size-4 text-primary" />
                     <span>{currentBranch}</span>
                     <Button
                       size="sm"
                       variant="ghost"
                       onClick={handleFetchBranches}
                       disabled={fetchingBranches}
-                      className="h-5 w-5 p-0 text-muted-foreground hover:text-foreground ml-0.5"
+                      className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground ml-0"
                       title="Fetch branches"
                     >
                       {fetchingBranches ? (
-                        <Spinner className="size-3" />
+                        <Spinner className="size-4" />
                       ) : (
-                        <IconRefresh className="size-3" />
+                        <IconRefresh className="size-4" />
                       )}
                     </Button>
                   </div>
                 )}
 
                 {gitOp === "checkout" && (
-                  <Badge variant="outline" className="text-[10px] animate-pulse gap-1 h-5">
-                    <Spinner className="size-2.5" /> switching
+                  <Badge variant="outline" className="text-xs animate-pulse gap-2 h-6">
+                    <Spinner className="size-4" /> switching
                   </Badge>
                 )}
               </div>
             </div>
 
             {/* Right: Git Actions & Tools */}
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               {/* Sync Actions */}
-              <div className="flex items-center rounded-md border bg-background p-0.5 shadow-2xs">
+              <div className="flex items-center rounded-md border bg-background p-0 shadow-2xs">
                 <Tooltip>
                   <TooltipTrigger
                     render={
@@ -783,12 +783,12 @@ export function RepoExplorer({
                         variant="ghost"
                         onClick={handleFetch}
                         disabled={!!gitOp}
-                        className="h-6 text-xs gap-1 px-2 text-muted-foreground hover:text-foreground"
+                        className="h-6 text-xs gap-2 px-2 text-muted-foreground hover:text-foreground"
                       >
                         {gitOp === "fetch" ? (
-                          <Spinner className="size-3" />
+                          <Spinner className="size-4" />
                         ) : (
-                          <IconRefresh className="size-3.5" />
+                          <IconRefresh className="size-4" />
                         )}
                         Fetch
                       </Button>
@@ -799,7 +799,7 @@ export function RepoExplorer({
                   </TooltipContent>
                 </Tooltip>
 
-                <div className="h-3.5 w-px bg-border/60" />
+                <div className="h-4 w-px bg-border/60" />
 
                 <Tooltip>
                   <TooltipTrigger
@@ -809,12 +809,12 @@ export function RepoExplorer({
                         variant="ghost"
                         onClick={handlePull}
                         disabled={!!gitOp}
-                        className="h-6 text-xs gap-1 px-2 text-muted-foreground hover:text-foreground"
+                        className="h-6 text-xs gap-2 px-2 text-muted-foreground hover:text-foreground"
                       >
                         {gitOp === "pull" ? (
-                          <Spinner className="size-3" />
+                          <Spinner className="size-4" />
                         ) : (
-                          <IconArrowDown className="size-3.5" />
+                          <IconArrowDown className="size-4" />
                         )}
                         Pull
                       </Button>
@@ -837,12 +837,12 @@ export function RepoExplorer({
                       variant="outline"
                       onClick={handleExtract}
                       disabled={!!gitOp || extractStatus === "extracting"}
-                      className="h-7 text-xs gap-1.5 shadow-2xs border-border/70"
+                      className="h-8 text-xs gap-2 shadow-2xs border-border/70"
                     >
                       {extractStatus === "extracting" ? (
-                        <Spinner className="size-3" />
+                        <Spinner className="size-4" />
                       ) : (
-                        <IconPackageImport className="size-3.5 text-primary" />
+                        <IconPackageImport className="size-4 text-primary" />
                       )}
                       {extractStatus === "extracting" ? "Extracting…" : "Extract"}
                     </Button>
@@ -860,12 +860,12 @@ export function RepoExplorer({
                       size="sm"
                       variant="outline"
                       disabled={!!gitOp || clearStatus === "clearing"}
-                      className="h-7 text-xs gap-1 text-destructive hover:text-destructive border-destructive/30 hover:bg-destructive/10 shadow-2xs"
+                      className="h-8 text-xs gap-2 text-destructive hover:text-destructive border-destructive/30 hover:bg-destructive/10 shadow-2xs"
                     >
                       {clearStatus === "clearing" ? (
-                        <Spinner className="size-3" />
+                        <Spinner className="size-4" />
                       ) : (
-                        <IconTrash className="size-3.5" />
+                        <IconTrash className="size-4" />
                       )}
                       Clear
                     </Button>
@@ -896,7 +896,7 @@ export function RepoExplorer({
               </>
               )}
 
-              <div className="h-4 w-px bg-border/60 mx-0.5" />
+              <div className="h-4 w-px bg-border/60 mx-0" />
 
               {/* Search Toggle */}
               <Tooltip>
@@ -909,9 +909,9 @@ export function RepoExplorer({
                         if (!sidebarOpen) setSidebarOpen(true);
                         setSearchActive((v) => !v);
                       }}
-                      className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
+                      className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
                     >
-                      <IconSearch className="size-3.5" />
+                      <IconSearch className="size-4" />
                     </Button>
                   }
                 />
@@ -920,11 +920,11 @@ export function RepoExplorer({
 
               {/* Info / Timestamps */}
               <Tooltip>
-                <TooltipTrigger className="h-7 w-7 flex items-center justify-center rounded text-muted-foreground hover:text-foreground transition-colors shrink-0">
-                  <IconInfoCircle className="size-3.5" />
+                <TooltipTrigger className="h-8 w-8 flex items-center justify-center rounded text-muted-foreground hover:text-foreground transition-colors shrink-0">
+                  <IconInfoCircle className="size-4" />
                 </TooltipTrigger>
                 <TooltipContent side="bottom">
-                  <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-left text-xs">
+                  <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0 text-left text-xs">
                     <span className="opacity-70">Repository:</span>
                     <span className="font-mono">{repoName}</span>
                     <span className="opacity-70">Last pulled:</span>
@@ -940,9 +940,9 @@ export function RepoExplorer({
                 size="sm"
                 variant="ghost"
                 onClick={handleChangeRepo}
-                className="h-7 text-xs gap-1 text-muted-foreground hover:text-foreground px-2"
+                className="h-8 text-xs gap-2 text-muted-foreground hover:text-foreground px-2"
               >
-                <IconX className="size-3.5" />
+                <IconX className="size-4" />
                 <span className="hidden sm:inline">Switch</span>
               </Button>
             </div>
@@ -955,25 +955,25 @@ export function RepoExplorer({
               <button
                 onClick={() => setView("explorer")}
                 className={cn(
-                  "flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border-b-2 transition-all cursor-pointer",
+                  "flex items-center gap-2 px-4 py-2 text-xs font-medium border-b-2 transition-all cursor-pointer",
                   view === "explorer"
                     ? "border-primary text-foreground font-semibold"
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 )}
               >
-                <IconFile className="size-3.5" />
+                <IconFile className="size-4" />
                 Explorer
               </button>
               <button
                 onClick={() => setView("changes")}
                 className={cn(
-                  "flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border-b-2 transition-all cursor-pointer",
+                  "flex items-center gap-2 px-4 py-2 text-xs font-medium border-b-2 transition-all cursor-pointer",
                   view === "changes"
                     ? "border-primary text-foreground font-semibold"
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 )}
               >
-                <IconGitCommit className="size-3.5" />
+                <IconGitCommit className="size-4" />
                 Changes
               </button>
             </div>
@@ -983,7 +983,7 @@ export function RepoExplorer({
               <div className="flex-1 min-h-0 flex overflow-hidden">
                 {treeLoading ? (
                   <div className="flex flex-1 items-center justify-center gap-2 text-muted-foreground">
-                    <Spinner className="size-5" />
+                    <Spinner className="size-6" />
                     <span className="text-sm font-mono">Loading file tree…</span>
                   </div>
                 ) : (
@@ -1055,36 +1055,36 @@ export function RepoExplorer({
                                   onClick={() => setActiveTab(path)}
                                   onKeyDown={(e) => e.key === "Enter" && setActiveTab(path)}
                                   className={cn(
-                                    "group/tab flex items-center gap-1.5 px-3 py-1.5 border-r text-xs whitespace-nowrap cursor-pointer transition-all",
+                                    "group/tab flex items-center gap-2 px-4 py-2 border-r text-xs whitespace-nowrap cursor-pointer transition-all",
                                     isActive
                                       ? "border-t-2 border-t-primary bg-background text-foreground font-medium shadow-2xs"
                                       : "border-t-2 border-t-transparent bg-muted/10 text-muted-foreground hover:bg-muted/30 hover:text-foreground"
                                   )}
                                 >
-                                  <FileIcon name={fileName} className="size-3.5 shrink-0" />
+                                  <FileIcon name={fileName} className="size-4 shrink-0" />
                                   <span className="font-mono text-xs">{fileName}</span>
-                                  {tab.loading && <Spinner className="size-3 shrink-0 ml-0.5" />}
+                                  {tab.loading && <Spinner className="size-4 shrink-0 ml-0" />}
                                   <button
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       handleCloseTab(path);
                                     }}
                                     title="Close tab (Esc)"
-                                    className="ml-1 rounded p-0.5 text-muted-foreground opacity-60 group-hover/tab:opacity-100 hover:text-foreground hover:bg-accent/60 transition-all"
+                                    className="ml-2 rounded p-0 text-muted-foreground opacity-60 group-hover/tab:opacity-100 hover:text-foreground hover:bg-accent/60 transition-all"
                                   >
-                                    <IconX className="size-3" />
+                                    <IconX className="size-4" />
                                   </button>
                                 </div>
                               );
                             })}
 
-                            <div className="ml-auto flex items-center shrink-0 pr-1">
+                            <div className="ml-auto flex items-center shrink-0 pr-2">
                               <Button
                                 size="xs"
                                 variant="ghost"
                                 onClick={() => activeTab && handleCloseOtherTabs(activeTab)}
                                 title="Close other tabs"
-                                className="h-6 text-[11px] px-2 text-muted-foreground hover:text-foreground"
+                                className="h-6 text-xs px-2 text-muted-foreground hover:text-foreground"
                               >
                                 Close Others
                               </Button>
@@ -1093,7 +1093,7 @@ export function RepoExplorer({
                                 variant="ghost"
                                 onClick={handleCloseAllTabs}
                                 title="Close all tabs"
-                                className="h-6 text-[11px] px-2 text-muted-foreground hover:text-foreground"
+                                className="h-6 text-xs px-2 text-muted-foreground hover:text-foreground"
                               >
                                 Close All
                               </Button>
@@ -1103,21 +1103,21 @@ export function RepoExplorer({
                           {activeTab && activeTabState && (
                             <>
                               {/* Breadcrumbs & File Action Bar */}
-                              <div className="shrink-0 px-3 py-1 border-b bg-muted/10 flex items-center justify-between gap-2 select-none">
+                              <div className="shrink-0 px-4 py-2 border-b bg-muted/10 flex items-center justify-between gap-2 select-none">
                                 {/* Breadcrumb Path */}
-                                <div className="flex items-center gap-1 min-w-0 text-[11px] font-mono text-muted-foreground truncate">
-                                  <FileIcon name={activeFileName} className="size-3.5 shrink-0" />
+                                <div className="flex items-center gap-2 min-w-0 text-xs font-mono text-muted-foreground truncate">
+                                  <FileIcon name={activeFileName} className="size-4 shrink-0" />
                                   <span className="truncate">{activeTab}</span>
 
                                   <Tooltip>
                                     <TooltipTrigger
                                       onClick={handleCopyBreadcrumbPath}
-                                      className="p-0.5 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors shrink-0"
+                                      className="p-0 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors shrink-0"
                                     >
                                       {copiedBreadcrumb ? (
-                                        <IconCheck className="size-3 text-success" />
+                                        <IconCheck className="size-4 text-success" />
                                       ) : (
-                                        <IconCopy className="size-3" />
+                                        <IconCopy className="size-4" />
                                       )}
                                     </TooltipTrigger>
                                     <TooltipContent side="bottom">Copy relative path</TooltipContent>
@@ -1125,7 +1125,7 @@ export function RepoExplorer({
                                 </div>
 
                                 {/* Editor Action Buttons */}
-                                <div className="flex items-center gap-1 shrink-0 text-xs">
+                                <div className="flex items-center gap-2 shrink-0 text-xs">
                                   <Button
                                     size="xs"
                                     variant="ghost"
@@ -1135,19 +1135,19 @@ export function RepoExplorer({
                                     title="Add to chat"
                                     aria-label="Add file to chat"
                                   >
-                                    <IconMessagePlus className="size-3.5" />
+                                    <IconMessagePlus className="size-4" />
                                   </Button>
                                   {activeLang && (
                                     <Badge
                                       variant="secondary"
-                                      className="text-[10px] uppercase font-mono px-1.5 py-0 h-4"
+                                      className="text-xs uppercase font-mono px-2 py-0 h-4"
                                     >
                                       {activeLang}
                                     </Badge>
                                   )}
 
                                   {activeLineCount > 0 && (
-                                    <span className="text-[10px] text-muted-foreground font-mono hidden md:inline px-1">
+                                    <span className="text-xs text-muted-foreground font-mono hidden md:inline px-2">
                                       {activeLineCount} lines
                                     </span>
                                   )}
@@ -1161,7 +1161,7 @@ export function RepoExplorer({
                                           onClick={() => setWordWrap((w) => (w === "on" ? "off" : "on"))}
                                           className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
                                         >
-                                          <IconTextWrap className="size-3.5" />
+                                          <IconTextWrap className="size-4" />
                                         </Button>
                                       }
                                     />
@@ -1177,7 +1177,7 @@ export function RepoExplorer({
                                           onClick={() => setMinimapEnabled((m) => !m)}
                                           className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
                                         >
-                                          <IconMap className="size-3.5" />
+                                          <IconMap className="size-4" />
                                         </Button>
                                       }
                                     />
@@ -1194,9 +1194,9 @@ export function RepoExplorer({
                                           className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
                                         >
                                           {copiedContent ? (
-                                            <IconCheck className="size-3 text-success" />
+                                            <IconCheck className="size-4 text-success" />
                                           ) : (
-                                            <IconCopy className="size-3.5" />
+                                            <IconCopy className="size-4" />
                                           )}
                                         </Button>
                                       }
@@ -1213,7 +1213,7 @@ export function RepoExplorer({
                                           onClick={handleDownloadFile}
                                           className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
                                         >
-                                          <IconDownload className="size-3.5" />
+                                          <IconDownload className="size-4" />
                                         </Button>
                                       }
                                     />
@@ -1226,14 +1226,14 @@ export function RepoExplorer({
                               <div className="flex-1 min-h-0">
                                 {activeTabState.loading ? (
                                   <div className="flex items-center justify-center h-full gap-2 text-muted-foreground">
-                                    <Spinner className="size-5" />
+                                    <Spinner className="size-6" />
                                     <span className="text-xs font-mono">Loading content…</span>
                                   </div>
                                 ) : activeTabState.error ? (
                                   <div className="p-6">
                                     <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive">
                                       <p className="font-medium">Failed to read file content</p>
-                                      <p className="mt-1 font-mono">{activeTabState.error}</p>
+                                      <p className="mt-2 font-mono">{activeTabState.error}</p>
                                     </div>
                                   </div>
                                 ) : (
@@ -1249,7 +1249,7 @@ export function RepoExplorer({
                                       minimap: { enabled: minimapEnabled },
                                       scrollBeyondLastLine: false,
                                       wordWrap: wordWrap,
-                                      fontSize: 13,
+                                      fontSize: 12,
                                       lineNumbers: "on",
                                       folding: true,
                                       renderLineHighlight: "line",
@@ -1290,13 +1290,13 @@ export function RepoExplorer({
                         </>
                       ) : (
                         /* Empty state when no tabs are open */
-                        <div className="flex flex-col items-center justify-center h-full text-muted-foreground gap-3 p-6 text-center">
+                        <div className="flex flex-col items-center justify-center h-full text-muted-foreground gap-4 p-6 text-center">
                           <div className="size-12 rounded-2xl bg-muted/40 border flex items-center justify-center">
                             <IconCode className="size-6 opacity-40" />
                           </div>
                           <div>
                             <p className="text-sm font-medium text-foreground">No file open</p>
-                            <p className="text-xs text-muted-foreground mt-0.5">
+                            <p className="text-xs text-muted-foreground mt-0">
                               Select a file from the explorer sidebar to view and inspect
                             </p>
                           </div>
@@ -1308,9 +1308,9 @@ export function RepoExplorer({
                                 if (!sidebarOpen) setSidebarOpen(true);
                                 setSearchActive(true);
                               }}
-                              className="h-8 text-xs gap-1.5"
+                              className="h-8 text-xs gap-2"
                             >
-                              <IconSearch className="size-3.5" />
+                              <IconSearch className="size-4" />
                               Search in Files
                             </Button>
                           </div>

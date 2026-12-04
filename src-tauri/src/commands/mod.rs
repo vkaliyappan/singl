@@ -22,3 +22,6 @@ pub mod deps;
 pub mod automation;
 pub mod uitest;
 pub mod twx_events;
+pub mod wc;
+pub mod wiki;
+pub mod editions;

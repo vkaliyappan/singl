@@ -94,7 +94,7 @@ export function RepoDirBrowser({ onSelect, env = "", initialPath = "/", disabled
         title={env ? "Browse SystemRepository folders" : "Choose an environment to browse its SystemRepository"}
         className="shrink-0"
       >
-        <IconDatabase className="size-3.5" />
+        <IconDatabase className="size-4" />
       </Button>
 
       <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -103,46 +103,46 @@ export function RepoDirBrowser({ onSelect, env = "", initialPath = "/", disabled
             <DialogTitle>Select SystemRepository folder</DialogTitle>
           </DialogHeader>
 
-          <div className="flex items-center gap-1.5 px-2 py-1.5 bg-muted/50 rounded-md overflow-hidden">
-            <IconFolderOpen className="size-3 shrink-0 text-muted-foreground" />
-            <span className="text-[11px] font-mono text-muted-foreground truncate">
+          <div className="flex items-center gap-2 px-2 py-2 bg-muted/50 rounded-md overflow-hidden">
+            <IconFolderOpen className="size-4 shrink-0 text-muted-foreground" />
+            <span className="text-xs font-mono text-muted-foreground truncate">
               SystemRepository{currentPath === "/" ? "/" : currentPath}
             </span>
             {env && (
-              <span className="ml-auto text-[10px] text-muted-foreground shrink-0">{env}</span>
+              <span className="ml-auto text-xs text-muted-foreground shrink-0">{env}</span>
             )}
           </div>
 
           <div className="border rounded-md overflow-hidden">
             <div className="max-h-64 overflow-y-auto">
               {loading && (
-                <div className="flex items-center gap-2 px-3 py-4 text-xs text-muted-foreground">
-                  <IconLoader2 className="size-3.5 animate-spin" />
+                <div className="flex items-center gap-2 px-4 py-4 text-xs text-muted-foreground">
+                  <IconLoader2 className="size-4 animate-spin" />
                   Loading…
                 </div>
               )}
-              {!loading && error && <p className="px-3 py-4 text-xs text-destructive">{error}</p>}
+              {!loading && error && <p className="px-4 py-4 text-xs text-destructive">{error}</p>}
               {!loading && !error && (
                 <>
                   {parentPath !== null && (
                     <button
                       onClick={() => loadDir(parentPath)}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground hover:bg-muted/50 transition-colors border-b"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-xs text-muted-foreground hover:bg-muted/50 transition-colors border-b"
                     >
-                      <IconChevronUp className="size-3.5 shrink-0" />
+                      <IconChevronUp className="size-4 shrink-0" />
                       <span className="font-mono">..</span>
                     </button>
                   )}
                   {entries.length === 0 ? (
-                    <p className="px-3 py-4 text-xs text-muted-foreground">No subfolders</p>
+                    <p className="px-4 py-4 text-xs text-muted-foreground">No subfolders</p>
                   ) : (
                     entries.map((entry) => (
                       <button
                         key={entry.path}
                         onClick={() => loadDir(entry.path)}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-muted/50 transition-colors border-b last:border-b-0"
+                        className="w-full flex items-center gap-2 px-4 py-2 text-xs hover:bg-muted/50 transition-colors border-b last:border-b-0"
                       >
-                        <IconFolder className="size-3.5 shrink-0 text-muted-foreground" />
+                        <IconFolder className="size-4 shrink-0 text-muted-foreground" />
                         <span>{entry.name}</span>
                       </button>
                     ))
@@ -152,8 +152,8 @@ export function RepoDirBrowser({ onSelect, env = "", initialPath = "/", disabled
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <IconFolderPlus className="size-3.5 shrink-0 text-muted-foreground" />
+          <div className="flex items-center gap-2">
+            <IconFolderPlus className="size-4 shrink-0 text-muted-foreground" />
             <Input
               className="h-8 text-xs font-mono"
               placeholder="New subfolder (optional, created on upload)"

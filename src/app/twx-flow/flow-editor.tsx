@@ -1282,7 +1282,7 @@ export function FlowEditor({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Toolbar */}
-      <div className="relative flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
+      <div className="relative flex shrink-0 flex-wrap items-center gap-2 border-b px-4 py-2">
         <Button
           variant="ghost"
           size="icon"
@@ -1296,10 +1296,10 @@ export function FlowEditor({
           value={name}
           onChange={(e) => setName(e.target.value)}
           onBlur={() => renameFlow(flowId, name)}
-          className="h-7 w-52 text-xs font-medium"
+          className="h-8 w-52 text-xs font-medium"
         />
         <NativeSelect
-          className="h-7 w-36"
+          className="h-8 w-36"
           value={env}
           onChange={(e) => {
             dirty.current = true;
@@ -1315,7 +1315,7 @@ export function FlowEditor({
           ))}
         </NativeSelect>
 
-        <div className="flex items-center gap-0.5 border-l pl-2">
+        <div className="flex items-center gap-0 border-l pl-2">
           <Button
             variant="ghost"
             size="icon-sm"
@@ -1341,7 +1341,7 @@ export function FlowEditor({
         <Button size="sm" variant="outline" onClick={() => setPalette({ open: true })}>
           <IconPlus />
           Add node
-          <kbd className="ml-1 rounded border px-1 text-[9px] text-muted-foreground">Tab</kbd>
+          <kbd className="ml-2 rounded border px-2 text-xs text-muted-foreground">Tab</kbd>
         </Button>
 
         {running ? (
@@ -1365,14 +1365,14 @@ export function FlowEditor({
           >
             <IconPlayerPlay />
             Run selected ({selectedNodeIds.length})
-            <kbd className="ml-1 rounded border px-1 text-[9px] text-muted-foreground">
+            <kbd className="ml-2 rounded border px-2 text-xs text-muted-foreground">
               Ctrl+↵
             </kbd>
           </Button>
         )}
 
         {!running && selectedNodeIds.length > 1 && (
-          <div className="flex items-center gap-1 rounded-md border bg-muted/40 p-0.5">
+          <div className="flex items-center gap-2 rounded-md border bg-muted/40 p-0">
             <Button
               variant="ghost"
               size="icon-sm"
@@ -1380,7 +1380,7 @@ export function FlowEditor({
               aria-label="Align Left"
               title="Align Left"
             >
-              <IconLayoutAlignLeft className="size-3.5" />
+              <IconLayoutAlignLeft className="size-4" />
             </Button>
             <Button
               variant="ghost"
@@ -1389,13 +1389,13 @@ export function FlowEditor({
               aria-label="Align Top"
               title="Align Top"
             >
-              <IconLayoutAlignTop className="size-3.5" />
+              <IconLayoutAlignTop className="size-4" />
             </Button>
             <Button
               variant="ghost"
               size="xs"
               onClick={distributeHorizontally}
-              className="text-[10px] px-1.5 h-6"
+              className="text-xs px-2 h-6"
               title="Distribute Horizontally"
             >
               Distribute X
@@ -1404,7 +1404,7 @@ export function FlowEditor({
               variant="ghost"
               size="xs"
               onClick={distributeVertically}
-              className="text-[10px] px-1.5 h-6"
+              className="text-xs px-2 h-6"
               title="Distribute Vertically"
             >
               Distribute Y
@@ -1412,7 +1412,7 @@ export function FlowEditor({
           </div>
         )}
 
-        <div className="flex items-center gap-1 border-l pl-2">
+        <div className="flex items-center gap-2 border-l pl-2">
           {selectedNodeIds.length > 0 && (
             <Button
               size="sm"
@@ -1454,14 +1454,14 @@ export function FlowEditor({
 
         {progress && (
           <div className="flex min-w-40 items-center gap-2">
-            <Spinner className="size-3.5" />
+            <Spinner className="size-4" />
             <div className="h-1 w-24 overflow-hidden rounded-full bg-muted">
               <div
                 className="h-full bg-primary transition-[width] duration-200"
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <span className="text-[11px] tabular-nums text-muted-foreground">
+            <span className="text-xs tabular-nums text-muted-foreground">
               {progress.done}/{progress.total}
               {runningId && nodesById.get(runningId)
                 ? ` · ${nodesById.get(runningId)!.label}`
@@ -1470,8 +1470,8 @@ export function FlowEditor({
           </div>
         )}
 
-        <div className="ml-auto flex items-center gap-1">
-          <span className="mr-2 text-[11px] text-muted-foreground">
+        <div className="ml-auto flex items-center gap-2">
+          <span className="mr-2 text-xs text-muted-foreground">
             {saveState === "saving"
               ? "Saving…"
               : saveState === "error"
@@ -1502,7 +1502,7 @@ export function FlowEditor({
       {runError && (
         <div
           role="alert"
-          className="flex shrink-0 items-start gap-2 border-b border-destructive/40 bg-destructive/10 px-3 py-2"
+          className="flex shrink-0 items-start gap-2 border-b border-destructive/40 bg-destructive/10 px-4 py-2"
         >
           <IconAlertTriangle className="mt-px size-4 shrink-0 text-destructive" />
           <p className="min-w-0 flex-1 text-xs break-words whitespace-pre-wrap text-destructive">
@@ -1662,14 +1662,14 @@ export function FlowEditor({
                     type="button"
                     aria-label="Delete connection"
                     title="Delete connection"
-                    className="absolute flex size-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-background text-muted-foreground shadow-sm hover:border-destructive hover:text-destructive"
+                    className="absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-background text-muted-foreground shadow-sm hover:border-destructive hover:text-destructive"
                     style={{ left: point.x, top: point.y }}
                     onPointerDown={(e) => e.stopPropagation()}
                     onPointerEnter={() => setHoverEdge(edge.id)}
                     onPointerLeave={() => setHoverEdge((h) => (h === edge.id ? null : h))}
                     onClick={() => removeEdge(edge.id)}
                   >
-                    <IconTrash className="size-3" />
+                    <IconTrash className="size-4" />
                   </button>
                 );
               })}
@@ -1743,7 +1743,7 @@ export function FlowEditor({
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground">
                 <p className="text-sm">Empty canvas.</p>
                 <p className="text-xs">
-                  Press <kbd className="rounded border px-1">Tab</kbd> or “Add node” to drop your first
+                  Press <kbd className="rounded border px-2">Tab</kbd> or “Add node” to drop your first
                   ThingWorx service.
                 </p>
               </div>
@@ -1752,7 +1752,7 @@ export function FlowEditor({
             {/* Canvas controls, bottom-left like n8n */}
             <div
               data-canvas-ui
-              className="absolute bottom-3 left-3 flex items-center gap-0.5 rounded-lg border bg-background/95 p-1 shadow-sm"
+              className="absolute bottom-4 left-4 flex items-center gap-0 rounded-lg border bg-background/95 p-2 shadow-sm"
             >
               <Button
                 variant="ghost"
@@ -1767,7 +1767,7 @@ export function FlowEditor({
                 type="button"
                 onClick={resetZoom}
                 title="Reset zoom to 100%"
-                className="w-11 rounded px-1 text-center text-[11px] tabular-nums text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                className="w-12 rounded px-2 text-center text-xs tabular-nums text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
                 {Math.round(camera.z * 100)}%
               </button>
@@ -1798,7 +1798,7 @@ export function FlowEditor({
               >
                 <IconFocusCentered />
               </Button>
-              <span className="mx-0.5 h-4 w-px bg-border" />
+              <span className="mx-0 h-4 w-px bg-border" />
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -1819,9 +1819,9 @@ export function FlowEditor({
             />
 
             {/* Legend */}
-            <div className="pointer-events-none absolute right-4 bottom-3 flex items-center gap-3 rounded-md border bg-background/95 px-2 py-1 text-[10px] text-muted-foreground">
+            <div className="pointer-events-none absolute right-4 bottom-4 flex items-center gap-4 rounded-md border bg-background/95 px-2 py-2 text-xs text-muted-foreground">
               <span>Drag to select · Space/middle-drag to pan</span>
-              <Badge variant="outline" className="text-[9px]">
+              <Badge variant="outline" className="text-xs">
                 {graph.nodes.length} nodes · {graph.edges.length} wires
                 {selectedNodeIds.length > 1 ? ` · ${selectedNodeIds.length} selected` : ""}
               </Badge>

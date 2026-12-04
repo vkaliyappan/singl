@@ -63,19 +63,19 @@ export function McpCallLog() {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 px-3.5 py-2.5 text-left"
+        className="flex items-center gap-2 px-4 py-2 text-left"
       >
         <IconChevronRight
-          className={`size-3.5 transition-transform ${open ? "rotate-90" : ""}`}
+          className={`size-4 transition-transform ${open ? "rotate-90" : ""}`}
         />
         <span className="text-xs font-semibold">Call log</span>
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           Calls to MCP servers since the app started (last 500)
         </span>
       </button>
       {open && (
         <div className="border-t">
-          <div className="flex flex-wrap items-center gap-2 px-3 py-2">
+          <div className="flex flex-wrap items-center gap-2 px-4 py-2">
             <NativeSelect
               size="sm"
               value={server}
@@ -89,7 +89,7 @@ export function McpCallLog() {
                 </NativeSelectOption>
               ))}
             </NativeSelect>
-            <label className="flex items-center gap-1.5 text-[11px]">
+            <label className="flex items-center gap-2 text-xs">
               <Checkbox
                 checked={errorsOnly}
                 onCheckedChange={(c) => setErrorsOnly(c === true)}
@@ -120,7 +120,7 @@ export function McpCallLog() {
             </Button>
           </div>
           {rows.length === 0 ? (
-            <p className="px-3 pb-3 text-[11px] text-muted-foreground">
+            <p className="px-4 pb-4 text-xs text-muted-foreground">
               {entries.length === 0
                 ? "No calls yet."
                 : "No calls match the filter."}
@@ -128,10 +128,10 @@ export function McpCallLog() {
           ) : (
             <ul className="max-h-96 divide-y overflow-y-auto border-t">
               {rows.map((e) => (
-                <li key={e.id} className="px-3 py-1.5">
+                <li key={e.id} className="px-4 py-2">
                   <button
                     type="button"
-                    className="flex w-full items-center gap-2 text-left text-[11px]"
+                    className="flex w-full items-center gap-2 text-left text-xs"
                     aria-expanded={shown === e.id}
                     onClick={() => setShown(shown === e.id ? null : e.id)}
                   >
@@ -150,7 +150,7 @@ export function McpCallLog() {
                     </span>
                     <span
                       className={cn(
-                        "w-9 shrink-0 text-right",
+                        "w-10 shrink-0 text-right",
                         e.error
                           ? "text-destructive"
                           : "text-success",
@@ -160,13 +160,13 @@ export function McpCallLog() {
                     </span>
                   </button>
                   {shown === e.id && (
-                    <div className="mt-1 space-y-1">
+                    <div className="mt-2 space-y-2">
                       {e.error && (
-                        <p className="text-[11px] break-words text-destructive">
+                        <p className="text-xs break-words text-destructive">
                           {e.error}
                         </p>
                       )}
-                      <pre className="selectable max-h-40 overflow-auto rounded bg-muted/50 p-1.5 font-mono text-[10.5px] break-all whitespace-pre-wrap">
+                      <pre className="selectable max-h-40 overflow-auto rounded bg-muted/50 p-2 font-mono text-xs break-all whitespace-pre-wrap">
                         {e.args}
                       </pre>
                     </div>

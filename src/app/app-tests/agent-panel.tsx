@@ -51,10 +51,10 @@ export function AgentPanel({ suiteId, runningHere, cases }: { suiteId: string; r
   }
 
   return (
-    <div className="flex flex-col gap-1.5 border-b px-3 py-1.5 text-xs">
+    <div className="flex flex-col gap-2 border-b px-4 py-2 text-xs">
       <div className="flex items-center gap-2">
-        <button type="button" className="flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground rounded-sm focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none" onClick={() => setOpen(!open)}>
-          {open ? <IconChevronDown className="size-3.5" /> : <IconChevronRight className="size-3.5" />}
+        <button type="button" className="flex items-center gap-2 font-medium text-muted-foreground hover:text-foreground rounded-sm focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none" onClick={() => setOpen(!open)}>
+          {open ? <IconChevronDown className="size-4" /> : <IconChevronRight className="size-4" />}
           Instructions for the test agent
         </button>
         {!open && text.trim() && <span className="truncate text-muted-foreground">{text.trim().split("\n")[0]}</span>}
@@ -68,12 +68,12 @@ export function AgentPanel({ suiteId, runningHere, cases }: { suiteId: string; r
             setText(e.target.value)
             saveInstructions(suiteId, e.target.value)
           }}
-          className="w-full resize-y rounded-md border border-input bg-input/20 px-2 py-1 text-xs outline-none focus:border-ring dark:bg-input/30"
+          className="w-full resize-y rounded-md border border-input bg-input/20 px-2 py-2 text-xs outline-none focus:border-ring dark:bg-input/30"
         />
       )}
       {current && (
-        <div className="flex items-center gap-2 rounded-md border border-primary/40 bg-primary/5 px-2 py-1">
-          <IconMessage className="size-3.5 shrink-0 text-primary" />
+        <div className="flex items-center gap-2 rounded-md border border-primary/40 bg-primary/5 px-2 py-2">
+          <IconMessage className="size-4 shrink-0 text-primary" />
           <span className="shrink-0 font-medium">Guide &ldquo;{current.title}&rdquo;</span>
           <Input
             className="h-6 flex-1 text-xs"

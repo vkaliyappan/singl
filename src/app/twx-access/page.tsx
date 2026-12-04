@@ -63,7 +63,7 @@ export default function TwxAccessPage() {
   )
 
   return (
-    <div className="flex flex-col gap-5 p-8">
+    <div className="flex flex-col gap-6 p-8">
       <PageHeader
         title="Access & Mashups"
         description="Who can do what on an entity, and a quick look at any mashup."
@@ -78,7 +78,7 @@ export default function TwxAccessPage() {
         }
       />
       {error ? (
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{error}</p>
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{error}</p>
       ) : !current ? (
         <p className="text-xs text-muted-foreground">No ThingWorx environment is enabled. Add one in Settings.</p>
       ) : (

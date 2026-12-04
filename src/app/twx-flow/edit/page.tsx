@@ -18,7 +18,7 @@ type EditorEnv = { environment: string; twxBaseUrl: string; hasAppKey: boolean }
 function Message({ children }: { children: React.ReactNode }) {
   return (
     <div className="p-8">
-      <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{children}</p>
+      <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{children}</p>
     </div>
   )
 }

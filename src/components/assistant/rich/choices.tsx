@@ -71,9 +71,9 @@ export function ChoicesBlock({ source }: { source: string }) {
   };
 
   return (
-    <div className="my-2 rounded-md border bg-card p-2.5 text-xs">
-      {question && <div className="mb-1.5 text-[12px] font-medium">{question}</div>}
-      <div role={multi ? "group" : "radiogroup"} aria-label={question ?? "Choices"} className="flex flex-wrap gap-1.5">
+    <div className="my-2 rounded-md border bg-card p-2 text-xs">
+      {question && <div className="mb-2 text-xs font-medium">{question}</div>}
+      <div role={multi ? "group" : "radiogroup"} aria-label={question ?? "Choices"} className="flex flex-wrap gap-2">
         {options.map((o) => {
           const selected = done ? picked.includes(o.label) : draft.includes(o.label);
           return (
@@ -90,17 +90,17 @@ export function ChoicesBlock({ source }: { source: string }) {
                   : submit([o.label], o.value)
               }
               className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-left text-[12px] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed",
+                "inline-flex items-center gap-2 rounded-full border px-2 py-2 text-left text-xs transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed",
                 selected
                   ? "border-primary bg-primary/10 text-foreground"
                   : "bg-background hover:bg-muted disabled:opacity-50 disabled:hover:bg-background",
               )}
             >
-              {selected && <IconCheck className="size-3 shrink-0 text-primary" />}
+              {selected && <IconCheck className="size-4 shrink-0 text-primary" />}
               <span>
                 {o.label}
                 {o.description && (
-                  <span className="ml-1.5 text-[11px] text-muted-foreground">{o.description}</span>
+                  <span className="ml-2 text-xs text-muted-foreground">{o.description}</span>
                 )}
               </span>
             </button>
@@ -113,7 +113,7 @@ export function ChoicesBlock({ source }: { source: string }) {
             type="button"
             disabled={disabled || !draft.length}
             onClick={() => submit(draft, draft.join(", "))}
-            className="rounded-md bg-primary px-2.5 py-1 text-[11px] font-medium text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50"
+            className="rounded-md bg-primary px-2 py-2 text-xs font-medium text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50"
           >
             Send
           </button>

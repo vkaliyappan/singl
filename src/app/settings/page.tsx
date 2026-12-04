@@ -53,11 +53,11 @@ export default function SettingsPage() {
           }
         />
         {error ? (
-          <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{error}</p>
+          <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{error}</p>
         ) : data ? (
           <SettingsExplorer settings={data.settings} app={data.app} refresh={refresh} />
         ) : (
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             <Skeleton className="h-8 w-full" />
             <Skeleton className="h-48 w-full" />
           </div>

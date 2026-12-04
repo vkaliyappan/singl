@@ -80,7 +80,7 @@ function ToggleButton({
       onClick={onClick}
       title={title}
       className={cn(
-        "h-5 w-5 flex items-center justify-center rounded text-[10px] font-mono font-bold transition-colors",
+        "h-6 w-6 flex items-center justify-center rounded text-xs font-mono font-bold transition-colors",
         active
           ? "bg-accent text-accent-foreground"
           : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
@@ -167,9 +167,9 @@ export function SearchPanel({ onSearch, onResultClick }: SearchPanelProps) {
   return (
     <div className="flex flex-col h-full min-h-0">
       {/* Input row */}
-      <div className="shrink-0 px-2 pt-2 pb-1.5 border-b flex flex-col gap-1">
+      <div className="shrink-0 px-2 pt-2 pb-2 border-b flex flex-col gap-2">
         <div className="relative flex items-center">
-          <IconSearch className="absolute left-2 size-3 text-muted-foreground pointer-events-none" />
+          <IconSearch className="absolute left-2 size-4 text-muted-foreground pointer-events-none" />
           <Input
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
@@ -185,19 +185,19 @@ export function SearchPanel({ onSearch, onResultClick }: SearchPanelProps) {
               }
             }}
             placeholder="Search files…"
-            className="h-7 text-xs pl-6 pr-2 font-mono"
+            className="h-8 text-xs pl-6 pr-2 font-mono"
             autoFocus
           />
           {query && (
             <button
               onClick={() => { setQuery(""); setResults([]); setSearchedFor(null); }}
-              className="absolute right-1.5 text-muted-foreground hover:text-foreground"
+              className="absolute right-2 text-muted-foreground hover:text-foreground"
             >
-              <IconX className="size-3" />
+              <IconX className="size-4" />
             </button>
           )}
         </div>
-        <div className="flex items-center gap-1 px-0.5">
+        <div className="flex items-center gap-2 px-0">
           <ToggleButton active={caseSensitive} title="Match Case" onClick={() => handleOptionToggle("case")}>
             Aa
           </ToggleButton>
@@ -207,7 +207,7 @@ export function SearchPanel({ onSearch, onResultClick }: SearchPanelProps) {
           <ToggleButton active={useRegex} title="Use Regular Expression" onClick={() => handleOptionToggle("regex")}>
             .*
           </ToggleButton>
-          <div className="w-px h-3 bg-border mx-0.5" />
+          <div className="w-px h-4 bg-border mx-0" />
           <ToggleButton active={matchFilename} title="Match Filename" onClick={() => handleOptionToggle("filename")}>
             fn
           </ToggleButton>
@@ -217,25 +217,25 @@ export function SearchPanel({ onSearch, onResultClick }: SearchPanelProps) {
       {/* Results area */}
       <ScrollArea className="flex-1 min-h-0">
         {searching && (
-          <div className="flex items-center gap-2 px-3 py-3 text-xs text-muted-foreground">
-            <Spinner className="size-3.5" />
+          <div className="flex items-center gap-2 px-4 py-4 text-xs text-muted-foreground">
+            <Spinner className="size-4" />
             Searching…
           </div>
         )}
 
         {!searching && error && (
-          <p className="text-xs text-destructive px-3 py-2">{error}</p>
+          <p className="text-xs text-destructive px-4 py-2">{error}</p>
         )}
 
         {!searching && !error && searchedFor && results.length === 0 && (
-          <p className="text-xs text-muted-foreground px-3 py-3">
+          <p className="text-xs text-muted-foreground px-4 py-4">
             No results for &ldquo;{searchedFor}&rdquo;
           </p>
         )}
 
         {!searching && results.length > 0 && (
           <>
-            <div className="px-3 py-1 text-[10px] text-muted-foreground select-none border-b">
+            <div className="px-4 py-2 text-xs text-muted-foreground select-none border-b">
               {totalMatches} result{totalMatches !== 1 ? "s" : ""} in {results.length} file{results.length !== 1 ? "s" : ""}
             </div>
             {results.map((fileResult) => {
@@ -248,27 +248,27 @@ export function SearchPanel({ onSearch, onResultClick }: SearchPanelProps) {
                 <div key={fileResult.filePath}>
                   <button
                     onClick={() => toggleFile(fileResult.filePath)}
-                    className="flex w-full items-center gap-1.5 px-2 py-1 text-left hover:bg-accent/40 transition-colors"
+                    className="flex w-full items-center gap-2 px-2 py-2 text-left hover:bg-accent/40 transition-colors"
                   >
                     <IconChevronRight
                       className={cn(
-                        "size-3 shrink-0 text-muted-foreground/60 transition-transform duration-100",
+                        "size-4 shrink-0 text-muted-foreground/60 transition-transform duration-100",
                         !collapsed && "rotate-90"
                       )}
                     />
-                    <FileIcon name={fileName} className="size-3.5 shrink-0" />
+                    <FileIcon name={fileName} className="size-4 shrink-0" />
                     <span className="text-xs font-medium truncate flex-1 min-w-0">{fileName}</span>
                     {dir && (
-                      <span className="text-[10px] text-muted-foreground font-mono truncate max-w-[90px] shrink-0">
+                      <span className="text-xs text-muted-foreground font-mono truncate max-w-22 shrink-0">
                         {dir}
                       </span>
                     )}
                     {fileResult.filenameMatch && fileResult.matches.length === 0 ? (
-                      <span className="text-[10px] bg-muted text-muted-foreground rounded px-1 shrink-0 ml-1 italic">
+                      <span className="text-xs bg-muted text-muted-foreground rounded px-2 shrink-0 ml-2 italic">
                         name
                       </span>
                     ) : (
-                      <span className="text-[10px] bg-muted text-muted-foreground rounded px-1 shrink-0 ml-1">
+                      <span className="text-xs bg-muted text-muted-foreground rounded px-2 shrink-0 ml-2">
                         {fileResult.matches.length}
                       </span>
                     )}
@@ -277,9 +277,9 @@ export function SearchPanel({ onSearch, onResultClick }: SearchPanelProps) {
                   {!collapsed && fileResult.filenameMatch && fileResult.matches.length === 0 && (
                     <button
                       onClick={() => onResultClick(fileResult.filePath, 1, 1)}
-                      className="flex w-full items-center gap-1.5 py-[3px] pl-9 pr-2 text-left hover:bg-accent/60 transition-colors"
+                      className="flex w-full items-center gap-2 py-0 pl-10 pr-2 text-left hover:bg-accent/60 transition-colors"
                     >
-                      <span className="text-[11px] text-muted-foreground italic font-mono">— filename match</span>
+                      <span className="text-xs text-muted-foreground italic font-mono">— filename match</span>
                     </button>
                   )}
 
@@ -289,12 +289,12 @@ export function SearchPanel({ onSearch, onResultClick }: SearchPanelProps) {
                       onClick={() =>
                         onResultClick(fileResult.filePath, match.lineNumber, match.matchStart + 1)
                       }
-                      className="flex w-full items-start gap-1.5 py-[3px] pl-9 pr-2 text-left hover:bg-accent/60 transition-colors group"
+                      className="flex w-full items-start gap-2 py-0 pl-10 pr-2 text-left hover:bg-accent/60 transition-colors group"
                     >
-                      <span className="text-[10px] text-muted-foreground font-mono shrink-0 w-7 text-right leading-4">
+                      <span className="text-xs text-muted-foreground font-mono shrink-0 w-8 text-right leading-4">
                         {match.lineNumber}
                       </span>
-                      <span className="text-[11px] text-muted-foreground group-hover:text-foreground truncate font-mono leading-4">
+                      <span className="text-xs text-muted-foreground group-hover:text-foreground truncate font-mono leading-4">
                         <HighlightedLine
                           content={match.lineContent}
                           matchStart={match.matchStart}

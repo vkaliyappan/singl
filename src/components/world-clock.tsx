@@ -491,7 +491,7 @@ function ClockRow({
       ref={setNodeRef}
       style={style}
       className={cn(
-        "group/row relative flex flex-col gap-1.5 rounded-xl px-4 py-2.5 transition-colors hover:bg-muted/50",
+        "group/row relative flex flex-col gap-2 rounded-xl px-4 py-2 transition-colors hover:bg-muted/50",
         isDragging && "bg-card shadow-lg ring-1 ring-border",
       )}
     >
@@ -499,16 +499,16 @@ function ClockRow({
         type="button"
         {...attributes}
         {...listeners}
-        className="absolute top-3 left-0.5 cursor-grab touch-none rounded p-0.5 text-muted-foreground/50 opacity-0 transition-opacity group-hover/row:opacity-100 hover:text-foreground focus-visible:opacity-100 active:cursor-grabbing"
+        className="absolute top-4 left-0 cursor-grab touch-none rounded p-0 text-muted-foreground/50 opacity-0 transition-opacity group-hover/row:opacity-100 hover:text-foreground focus-visible:opacity-100 active:cursor-grabbing"
         aria-label={`Reorder ${name}`}
       >
         <IconGripVertical size={13} />
       </button>
 
-      <div className="flex items-end justify-between gap-3">
-        <div className="flex min-w-0 flex-col gap-0.5">
+      <div className="flex items-end justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-0">
           {editing ? (
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
               <input
                 type="text"
                 value={editingLabelValue}
@@ -519,38 +519,38 @@ function ClockRow({
                   if (e.key === "Enter") saveLabel(index)
                   if (e.key === "Escape") cancelEditing()
                 }}
-                className="h-6 w-32 rounded-md border bg-background px-1.5 text-sm font-medium focus:ring-1 focus:ring-primary focus:outline-none"
+                className="h-6 w-32 rounded-md border bg-background px-2 text-sm font-medium focus:ring-1 focus:ring-primary focus:outline-none"
               />
               <Button size="icon-xs" variant="ghost" onClick={() => saveLabel(index)} aria-label="Save label">
                 <IconCheck className="text-success" />
               </Button>
             </div>
           ) : (
-            <div className="flex min-w-0 items-center gap-1">
+            <div className="flex min-w-0 items-center gap-2">
               <span className="truncate text-sm font-medium text-foreground">{name}</span>
               <div className="flex shrink-0 items-center opacity-0 transition-opacity group-hover/row:opacity-100 focus-within:opacity-100">
                 <Button
                   size="icon-xs"
                   variant="ghost"
-                  className="size-5 text-muted-foreground"
+                  className="size-6 text-muted-foreground"
                   onClick={startEditing}
                   aria-label={`Rename ${name}`}
                 >
-                  <IconPencil className="size-3" />
+                  <IconPencil className="size-4" />
                 </Button>
                 <Button
                   size="icon-xs"
                   variant="ghost"
-                  className="size-5 text-muted-foreground hover:text-destructive"
+                  className="size-6 text-muted-foreground hover:text-destructive"
                   onClick={() => removeClock(index)}
                   aria-label={`Remove ${name}`}
                 >
-                  <IconX className="size-3" />
+                  <IconX className="size-4" />
                 </Button>
               </div>
             </div>
           )}
-          <div className="flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
+          <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
             <span className={cn("shrink-0", isLocal && "font-medium text-primary")}>
               {isLocal ? "Local" : formatOffset(diff)}
             </span>
@@ -567,24 +567,24 @@ function ClockRow({
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5" title={`${solar.label} in ${city} · ${getUtcOffset(clock.zone, effectiveDate)}`}>
+        <div className="flex shrink-0 items-center gap-2" title={`${solar.label} in ${city} · ${getUtcOffset(clock.zone, effectiveDate)}`}>
           <solar.Icon size={14} className={solar.className} aria-label={solar.label} />
-          <span className="font-mono text-xl leading-none font-semibold tracking-tight tabular-nums text-foreground">
+          <span className="font-mono text-2xl leading-none font-semibold tracking-tight tabular-nums text-foreground">
             {time.hm}
             {showSeconds && <span className="text-sm font-medium text-muted-foreground/70">:{time.s}</span>}
           </span>
-          {time.period && <span className="text-[11px] font-medium text-muted-foreground">{time.period}</span>}
+          {time.period && <span className="text-xs font-medium text-muted-foreground">{time.period}</span>}
         </div>
       </div>
 
       {/* The zone's day laid over the local day; drag to scrub */}
       <div
-        className="relative -my-1 cursor-ew-resize touch-none py-1"
+        className="relative -my-2 cursor-ew-resize touch-none py-2"
         onPointerDown={onScrubPointer}
         onPointerMove={onScrubPointer}
         aria-hidden
       >
-        <div className="relative h-1.5 overflow-hidden rounded-full bg-muted">
+        <div className="relative h-2 overflow-hidden rounded-full bg-muted">
           {segments
             .filter((s) => s.band !== "night")
             .map((s) => (
@@ -805,10 +805,10 @@ export function WorldClock() {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border bg-card/90 shadow-sm backdrop-blur-md">
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 py-2.5 pr-2.5 pl-4">
+      <div className="flex items-center justify-between gap-2 py-2 pr-2 pl-4">
         <span className="text-sm font-semibold tracking-tight text-foreground">World clock</span>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           <Combobox<string>
             key={comboboxKey}
             onValueChange={(v) => {
@@ -817,7 +817,7 @@ export function WorldClock() {
             onInputValueChange={(v) => setInputQuery(v)}
             filter={null}
           >
-            <ComboboxPrimitive.Trigger render={<Button variant="ghost" size="sm" className="h-7 gap-1 px-2 text-xs" />}>
+            <ComboboxPrimitive.Trigger render={<Button variant="ghost" size="sm" className="h-8 gap-2 px-2 text-xs" />}>
               <IconPlus size={14} />
               Add
             </ComboboxPrimitive.Trigger>
@@ -826,16 +826,16 @@ export function WorldClock() {
               <ComboboxList className="max-h-72">
                 {matchingCities.length > 0 && (
                   <ComboboxGroup>
-                    <ComboboxLabel className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+                    <ComboboxLabel className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                       Cities
                     </ComboboxLabel>
                     {matchingCities.map(({ city, index }) => (
-                      <ComboboxItem key={index} value={`city:${index}`} className="flex items-center justify-between py-1.5 text-xs">
+                      <ComboboxItem key={index} value={`city:${index}`} className="flex items-center justify-between py-2 text-xs">
                         <div className="flex flex-col">
                           <span className="font-medium text-foreground">{city.name}</span>
-                          <span className="text-[10px] text-muted-foreground">{city.country}</span>
+                          <span className="text-xs text-muted-foreground">{city.country}</span>
                         </div>
-                        <span className="ml-2 shrink-0 font-mono text-[10px] text-muted-foreground">
+                        <span className="ml-2 shrink-0 font-mono text-xs text-muted-foreground">
                           {getUtcOffset(city.zone, now)}
                         </span>
                       </ComboboxItem>
@@ -847,16 +847,16 @@ export function WorldClock() {
                 )}
                 {availablePopularZones.length > 0 && (
                   <ComboboxGroup>
-                    <ComboboxLabel className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+                    <ComboboxLabel className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                       Popular
                     </ComboboxLabel>
                     {availablePopularZones.map((p) => (
-                      <ComboboxItem key={p.zone} value={p.zone} className="flex items-center justify-between py-1.5 text-xs">
+                      <ComboboxItem key={p.zone} value={p.zone} className="flex items-center justify-between py-2 text-xs">
                         <div className="flex flex-col">
                           <span className="font-medium text-foreground">{p.city}</span>
-                          <span className="text-[10px] text-muted-foreground">{p.country}</span>
+                          <span className="text-xs text-muted-foreground">{p.country}</span>
                         </div>
-                        <span className="ml-2 shrink-0 font-mono text-[10px] text-muted-foreground">{p.code}</span>
+                        <span className="ml-2 shrink-0 font-mono text-xs text-muted-foreground">{p.code}</span>
                       </ComboboxItem>
                     ))}
                   </ComboboxGroup>
@@ -864,7 +864,7 @@ export function WorldClock() {
                 {availablePopularZones.length > 0 && availableOtherZones.length > 0 && <ComboboxSeparator />}
                 {availableOtherZones.length > 0 && (
                   <ComboboxGroup>
-                    <ComboboxLabel className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+                    <ComboboxLabel className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                       All timezones
                     </ComboboxLabel>
                     {availableOtherZones.slice(0, 40).map((zone) => (
@@ -882,7 +882,7 @@ export function WorldClock() {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="size-7 text-muted-foreground"
+            className="size-8 text-muted-foreground"
             onClick={() => openClockWidget().catch(() => toast.error("Couldn't open the desktop widget"))}
             aria-label="Pop out as desktop widget"
             title="Pop out as desktop widget"
@@ -892,7 +892,7 @@ export function WorldClock() {
 
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={<Button variant="ghost" size="icon-sm" className="size-7 text-muted-foreground" aria-label="World clock options" />}
+              render={<Button variant="ghost" size="icon-sm" className="size-8 text-muted-foreground" aria-label="World clock options" />}
             >
               <IconDots size={15} />
             </DropdownMenuTrigger>
@@ -929,9 +929,9 @@ export function WorldClock() {
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent className="w-56">
                   {PRESETS.map((preset) => (
-                    <DropdownMenuItem key={preset.id} onClick={() => loadPreset(preset)} className="flex flex-col items-start gap-0.5">
+                    <DropdownMenuItem key={preset.id} onClick={() => loadPreset(preset)} className="flex flex-col items-start gap-0">
                       <span className="font-medium text-foreground">{preset.name}</span>
-                      <span className="text-[10px] text-muted-foreground">{preset.description}</span>
+                      <span className="text-xs text-muted-foreground">{preset.description}</span>
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuSubContent>
@@ -949,15 +949,15 @@ export function WorldClock() {
           ))}
         </div>
       ) : config.clocks.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 px-6 pt-4 pb-8 text-center">
+        <div className="flex flex-col items-center gap-4 px-6 pt-4 pb-8 text-center">
           <div className="flex size-10 items-center justify-center rounded-xl bg-muted text-muted-foreground">
             <IconWorld size={22} />
           </div>
-          <div className="flex max-w-xs flex-col gap-1">
+          <div className="flex max-w-xs flex-col gap-2">
             <p className="text-sm font-medium text-foreground">No clocks yet</p>
             <p className="text-xs text-muted-foreground">Add a city to compare times and see when working hours overlap.</p>
           </div>
-          <Button size="sm" variant="outline" onClick={() => loadPreset(PRESETS[0])} className="gap-1.5 text-xs">
+          <Button size="sm" variant="outline" onClick={() => loadPreset(PRESETS[0])} className="gap-2 text-xs">
             <IconSparkles size={13} className="text-primary" />
             Load tech hubs
           </Button>
@@ -965,7 +965,7 @@ export function WorldClock() {
       ) : (
         <>
           {/* Hour axis, aligned with the day bars */}
-          <div className="relative mx-4 h-3.5 text-[10px] text-muted-foreground tabular-nums" aria-hidden>
+          <div className="relative mx-4 h-4 text-xs text-muted-foreground tabular-nums" aria-hidden>
             {[0, 6, 12, 18].map((h) => (
               <span key={h} className="absolute -translate-x-1/2 first:translate-x-0" style={{ left: `${(h / 24) * 100}%` }}>
                 {formatLocalMinute(h * 60, config.hour12).replace(/:00/, "")}
@@ -975,7 +975,7 @@ export function WorldClock() {
 
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
             <SortableContext items={clockItemIds} strategy={verticalListSortingStrategy}>
-              <div className="flex flex-col px-0 pb-1">
+              <div className="flex flex-col px-0 pb-2">
                 {config.clocks.map((clock, index) => (
                   <ClockRow
                     key={clockItemIds[index]}
@@ -1006,7 +1006,7 @@ export function WorldClock() {
           </DndContext>
 
           {/* Footer: scrub state (keyboard slider) + best overlap */}
-          <div className="flex min-h-10 items-center justify-between gap-2 border-t bg-muted/20 py-1.5 pr-2 pl-4 text-[11px] text-muted-foreground">
+          <div className="flex min-h-10 items-center justify-between gap-2 border-t bg-muted/20 py-2 pr-2 pl-4 text-xs text-muted-foreground">
             <div
               role="slider"
               tabIndex={0}
@@ -1016,23 +1016,23 @@ export function WorldClock() {
               aria-valuenow={scrubberMinutes}
               aria-valuetext={scrubLabel}
               onKeyDown={onScrubKey}
-              className="flex min-w-0 items-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex min-w-0 items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
               title="Drag a bar or use the arrow keys to look at another time"
             >
               <span
-                className={cn("size-1.5 shrink-0 rounded-full", scrubbing ? "bg-primary" : "bg-success")}
+                className={cn("size-2 shrink-0 rounded-full", scrubbing ? "bg-primary" : "bg-success")}
                 aria-hidden
               />
               <span className={cn("truncate", scrubbing && "font-medium text-foreground")}>{scrubLabel}</span>
               {!scrubbing && <span className="hidden truncate sm:inline">· drag a bar to look ahead</span>}
             </div>
 
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="flex shrink-0 items-center gap-2">
               {overlap && !scrubbing && (
                 <button
                   type="button"
                   onClick={() => overlap.count > 0 && scrubToLocalMinute(overlap.start)}
-                  className="truncate rounded-md px-1.5 py-0.5 hover:bg-muted hover:text-foreground"
+                  className="truncate rounded-md px-2 py-0 hover:bg-muted hover:text-foreground"
                   title="Show the start of this window"
                 >
                   {overlap.count === 0
@@ -1044,7 +1044,7 @@ export function WorldClock() {
                 <Button
                   variant="ghost"
                   size="xs"
-                  className="h-6 gap-1 px-1.5 text-[11px] text-primary hover:bg-primary/10"
+                  className="h-6 gap-2 px-2 text-xs text-primary hover:bg-primary/10"
                   onClick={() => setScrubberMinutes(0)}
                 >
                   <IconArrowBackUp size={12} />

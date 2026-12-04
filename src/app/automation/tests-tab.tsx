@@ -38,7 +38,7 @@ function ResultsGrid({ run }: { run: SuiteRun }) {
         key: `env:${env}`,
         label: env,
         kind: "text",
-        width: 260,
+        width: 256,
         truncate: false,
         value: (c) => {
           const r = cell(c.id, env)
@@ -49,19 +49,19 @@ function ResultsGrid({ run }: { run: SuiteRun }) {
           if (!r) return <span className="text-muted-foreground">—</span>
           return (
             <div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <PassIcon passed={r.passed} />
                 <span className="text-muted-foreground">{seconds(r.durationMs)}</span>
               </div>
-              {r.error && <p className="mt-1 max-w-xs break-words text-destructive">{r.error}</p>}
+              {r.error && <p className="mt-2 max-w-xs break-words text-destructive">{r.error}</p>}
               {r.checks
                 .filter((k) => !k.passed)
                 .map((k, i) => (
-                  <p key={i} className="mt-1 max-w-xs break-words text-destructive">
+                  <p key={i} className="mt-2 max-w-xs break-words text-destructive">
                     {k.label}: expected {k.expected}, got {k.actual}
                   </p>
                 ))}
-              {r.passed && r.checks.length > 1 && <p className="mt-1 text-muted-foreground">{r.checks.length} checks</p>}
+              {r.passed && r.checks.length > 1 && <p className="mt-2 text-muted-foreground">{r.checks.length} checks</p>}
             </div>
           )
         },
@@ -235,7 +235,7 @@ export function TestsTab({ envs }: { envs: string[] }) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[14rem_1fr]">
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-2">
         <Button variant="outline" size="sm" onClick={() => open({ ...newSuite(), envs })}>
           <IconPlus /> New suite
         </Button>
@@ -245,26 +245,26 @@ export function TestsTab({ envs }: { envs: string[] }) {
             type="button"
             onClick={() => open(s)}
             className={cn(
-              "rounded-md px-2 py-1.5 text-left text-xs hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none",
+              "rounded-md px-2 py-2 text-left text-xs hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none",
               draft?.id === s.id && "bg-muted font-medium",
             )}
           >
             <span className="block truncate">{s.name}</span>
-            <span className="text-[11px] text-muted-foreground">{s.cases.length} cases</span>
+            <span className="text-xs text-muted-foreground">{s.cases.length} cases</span>
           </button>
         ))}
-        {suites.length === 0 && <p className="px-2 py-1 text-xs text-muted-foreground">No suites yet.</p>}
+        {suites.length === 0 && <p className="px-2 py-2 text-xs text-muted-foreground">No suites yet.</p>}
       </div>
 
       {!draft ? (
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">
           Pick a suite, or create one. A suite is a list of service calls with assertions, run on one or more
           environments. Services really execute, so choose read-only ones.
         </p>
       ) : (
         <div className="flex min-w-0 flex-col gap-4">
           <ErrorNote message={error} />
-          <div className="flex flex-col gap-3 rounded-xl border bg-card p-3">
+          <div className="flex flex-col gap-4 rounded-xl border bg-card p-4">
             <div className="grid gap-2 sm:grid-cols-2">
               <Field label="Suite name">
                 <Input value={draft.name} onChange={(e) => edit({ ...draft, name: e.target.value })} />
@@ -273,8 +273,8 @@ export function TestsTab({ envs }: { envs: string[] }) {
                 <Input value={draft.description} onChange={(e) => edit({ ...draft, description: e.target.value })} />
               </Field>
             </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-medium text-muted-foreground">Run on environments</span>
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-medium text-muted-foreground">Run on environments</span>
               <EnvPicker
                 envs={envs}
                 value={runEnvs}
@@ -315,7 +315,7 @@ export function TestsTab({ envs }: { envs: string[] }) {
           {run && <ResultsGrid run={run} />}
 
           {history.length > 0 && (
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
               <h3 className="text-xs font-medium">History (last 50)</h3>
               <RunHistory id="automation-suite-runs" rows={history} onOpen={openRun} />
             </div>

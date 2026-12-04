@@ -69,7 +69,7 @@ export function MemorySettings() {
 
   return (
     <Card className="gap-0 py-0">
-      <CardHeader className="border-b px-3.5 py-2.5">
+      <CardHeader className="border-b px-4 py-2">
         <div className="flex items-center gap-2">
           <CardTitle className="text-xs font-semibold">Memory</CardTitle>
           <Button
@@ -79,24 +79,24 @@ export function MemorySettings() {
             aria-label="Reload memories"
             onClick={load}
           >
-            <IconRefresh className="size-3.5" />
+            <IconRefresh className="size-4" />
           </Button>
         </div>
-        <CardDescription className="text-[11px]">
+        <CardDescription className="text-xs">
           Facts the assistant chose to remember across chats: your corrections
           and preferences, and things about your servers it found. Every chat
           reads all of them. Fix or remove any that are wrong.
         </CardDescription>
       </CardHeader>
       <CardContent className="p-0 text-xs">
-        {error && <p className="p-3.5 text-destructive">{error}</p>}
+        {error && <p className="p-4 text-destructive">{error}</p>}
         {items?.length === 0 && (
-          <p className="p-3.5 text-muted-foreground">Nothing remembered yet.</p>
+          <p className="p-4 text-muted-foreground">Nothing remembered yet.</p>
         )}
         {items && items.length > 0 && (
           <ul className="max-h-96 divide-y overflow-y-auto">
             {items.map((m) => (
-              <li key={m.id} className="flex items-start gap-2 px-3.5 py-2">
+              <li key={m.id} className="flex items-start gap-2 px-4 py-2">
                 {editing === m.id ? (
                   <>
                     <Textarea
@@ -114,7 +114,7 @@ export function MemorySettings() {
                       disabled={!draft.trim()}
                       onClick={() => void save(m.id)}
                     >
-                      <IconCheck className="size-3.5" />
+                      <IconCheck className="size-4" />
                     </Button>
                     <Button
                       size="icon-sm"
@@ -122,7 +122,7 @@ export function MemorySettings() {
                       aria-label="Cancel edit"
                       onClick={() => setEditing(null)}
                     >
-                      <IconX className="size-3.5" />
+                      <IconX className="size-4" />
                     </Button>
                   </>
                 ) : (
@@ -131,7 +131,7 @@ export function MemorySettings() {
                       <p className="whitespace-pre-wrap break-words">
                         {m.text}
                       </p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         {dateFmt.format(new Date(m.updatedAt * 1000))}
                       </p>
                     </div>
@@ -144,7 +144,7 @@ export function MemorySettings() {
                         setDraft(m.text);
                       }}
                     >
-                      <IconEdit className="size-3.5" />
+                      <IconEdit className="size-4" />
                     </Button>
                     <Button
                       size="icon-sm"
@@ -153,7 +153,7 @@ export function MemorySettings() {
                       aria-label="Delete memory"
                       onClick={() => void remove(m.id)}
                     >
-                      <IconTrash className="size-3.5" />
+                      <IconTrash className="size-4" />
                     </Button>
                   </>
                 )}

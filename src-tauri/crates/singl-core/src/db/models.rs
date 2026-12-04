@@ -23,6 +23,7 @@ pub struct AppSettings {
   pub workspace_root: String,
   pub updated_at: Option<i64>,
   pub update_dir: String,
+  pub azure_wiki_url: String,
 }
 
 #[derive(Debug, Clone, FromRow, Serialize)]

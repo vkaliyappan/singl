@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react"
 import { Toaster } from "@/components/ui/sonner"
 import { UpdateNotifier } from "@/components/update-notifier"
+import { ExternalLinks } from "@/components/external-links"
 
 type Theme = "dark" | "light" | "system"
 type ResolvedTheme = "dark" | "light"
@@ -95,6 +96,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       {children}
       <Toaster position="bottom-right" richColors closeButton />
       <UpdateNotifier />
+      <ExternalLinks />
     </ThemeContext.Provider>
   )
 }

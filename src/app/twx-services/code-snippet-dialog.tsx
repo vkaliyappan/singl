@@ -20,7 +20,7 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center gap-2 h-full text-muted-foreground text-xs">
-      <Spinner className="size-3.5" />
+      <Spinner className="size-4" />
       Loading snippet…
     </div>
   ),
@@ -122,13 +122,13 @@ let result = ${entityType}["${entityName}"].${serviceName}(params);`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl sm:max-w-2xl h-[540px] flex flex-col gap-3 p-5">
+      <DialogContent className="max-w-2xl sm:max-w-2xl h-136 flex flex-col gap-4 p-6">
         <DialogHeader className="shrink-0">
           <div className="flex items-center justify-between gap-2 mr-6">
             <DialogTitle className="flex items-center gap-2 text-base font-semibold">
-              <IconCode className="size-5 text-primary" />
+              <IconCode className="size-6 text-primary" />
               Code Snippets
-              <Badge variant="outline" className="text-[11px] font-mono font-normal">
+              <Badge variant="outline" className="text-xs font-mono font-normal">
                 {entityName} / {serviceName}
               </Badge>
             </DialogTitle>
@@ -136,16 +136,16 @@ let result = ${entityType}["${entityName}"].${serviceName}(params);`;
               size="sm"
               variant="outline"
               onClick={handleCopy}
-              className="h-8 gap-1.5 text-xs font-medium"
+              className="h-8 gap-2 text-xs font-medium"
             >
               {copied ? (
                 <>
-                  <IconCheck className="size-3.5 text-success" />
+                  <IconCheck className="size-4 text-success" />
                   Copied
                 </>
               ) : (
                 <>
-                  <IconCopy className="size-3.5" />
+                  <IconCopy className="size-4" />
                   Copy Code
                 </>
               )}
@@ -158,14 +158,14 @@ let result = ${entityType}["${entityName}"].${serviceName}(params);`;
           onValueChange={(v) => setActiveTab(v as typeof activeTab)}
           className="flex flex-col flex-1 min-h-0 overflow-hidden"
         >
-          <TabsList className="grid grid-cols-4 h-9 p-1 shrink-0 bg-muted/60">
+          <TabsList className="grid grid-cols-4 h-10 p-2 shrink-0 bg-muted/60">
             <TabsTrigger value="curl" className="text-xs">cURL</TabsTrigger>
             <TabsTrigger value="fetch" className="text-xs">TypeScript Fetch</TabsTrigger>
             <TabsTrigger value="twx-js" className="text-xs">TWX Script</TabsTrigger>
             <TabsTrigger value="cli" className="text-xs">Singl CLI</TabsTrigger>
           </TabsList>
 
-          <div className="flex-1 min-h-0 mt-3 border rounded-lg overflow-hidden bg-background">
+          <div className="flex-1 min-h-0 mt-4 border rounded-lg overflow-hidden bg-background">
             <TabsContent value="curl" className="h-full m-0 p-0">
               <MonacoEditor
                 className="min-w-0"

@@ -99,7 +99,7 @@ export function CellValue({ value }: { value: unknown }) {
   if (typeof value === "object") {
     const s = JSON.stringify(value);
     return (
-      <span className="font-mono text-[10.5px]" title={s}>
+      <span className="font-mono text-xs" title={s}>
         {s.length > 60 ? s.slice(0, 60) + "…" : s}
       </span>
     );
@@ -111,7 +111,7 @@ export function MiniBadge({ children, className }: { children: ReactNode; classN
   return (
     <span
       className={cn(
-        "rounded bg-background/60 px-1 text-[9px] leading-4 font-normal tracking-wide text-muted-foreground uppercase",
+        "rounded bg-background/60 px-2 text-xs leading-4 font-normal tracking-wide text-muted-foreground uppercase",
         className
       )}
     >
@@ -144,7 +144,7 @@ export function InfoTableView({
         ...c,
         // Nested values are searchable as JSON; the type tag stays in the header.
         header: (
-          <span className="inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-2">
             {f.name}
             {f.baseType && <MiniBadge>{f.baseType}</MiniBadge>}
           </span>
@@ -185,7 +185,7 @@ export function InfoTableView({
   };
 
   const btn =
-    "inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] text-muted-foreground hover:bg-muted hover:text-foreground";
+    "inline-flex items-center gap-2 rounded px-2 py-0 text-xs text-muted-foreground hover:bg-muted hover:text-foreground";
 
   return (
     <DataGrid
@@ -197,12 +197,12 @@ export function InfoTableView({
       csvName="table"
       searchPlaceholder="Search…"
       toolbarExtra={
-        <span className="flex items-center gap-1">
+        <span className="flex items-center gap-2">
           {table.rows.length > MAX_ROWS && (
-            <span className="text-[10.5px] text-muted-foreground">first {MAX_ROWS} of {table.rows.length}</span>
+            <span className="text-xs text-muted-foreground">first {MAX_ROWS} of {table.rows.length}</span>
           )}
           <button type="button" className={btn} onClick={copyTsv} aria-label="Copy table as TSV">
-            <IconCopy className="size-3" />
+            <IconCopy className="size-4" />
             {copied ? "Copied" : "Copy TSV"}
           </button>
           <button
@@ -214,7 +214,7 @@ export function InfoTableView({
               router.push("/json-table");
             }}
           >
-            <IconTableExport className="size-3" />
+            <IconTableExport className="size-4" />
             Open in JSON to Table
           </button>
         </span>

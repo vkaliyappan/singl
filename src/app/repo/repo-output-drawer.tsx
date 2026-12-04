@@ -119,7 +119,7 @@ export function RepoOutputDrawer({
       {/* Top resize bar (when console is open) */}
       {isOpen && (
         <div
-          className="absolute -top-1 inset-x-0 h-2 cursor-row-resize z-20 group flex items-center justify-center hover:bg-primary/20 transition-colors"
+          className="absolute -top-2 inset-x-0 h-2 cursor-row-resize z-20 group flex items-center justify-center hover:bg-primary/20 transition-colors"
           onMouseDown={handleDragStart}
           title="Drag to resize console"
         >
@@ -128,7 +128,7 @@ export function RepoOutputDrawer({
       )}
 
       {/* Summary / Header Bar */}
-      <div className="flex items-center justify-between px-3 py-1.5 border-b border-border/50 select-none bg-muted/20">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-border/50 select-none bg-muted/20">
         <div
           onClick={onToggleOpen}
           role="button"
@@ -138,7 +138,7 @@ export function RepoOutputDrawer({
         >
           <div
             className={cn(
-              "flex size-5 items-center justify-center rounded text-xs font-mono transition-colors",
+              "flex size-6 items-center justify-center rounded text-xs font-mono transition-colors",
               isRunning
                 ? "bg-primary/20 text-primary animate-pulse"
                 : status === "error"
@@ -148,7 +148,7 @@ export function RepoOutputDrawer({
                 : "bg-muted text-muted-foreground"
             )}
           >
-            <IconTerminal2 className="size-3" />
+            <IconTerminal2 className="size-4" />
           </div>
 
           <span className="text-xs font-medium text-foreground truncate">
@@ -158,7 +158,7 @@ export function RepoOutputDrawer({
           {isRunning && (
             <Badge
               variant="outline"
-              className="bg-primary/10 text-primary border-primary/20 text-[10px] animate-pulse h-4 px-1.5"
+              className="bg-primary/10 text-primary border-primary/20 text-xs animate-pulse h-4 px-2"
             >
               {runningLabel}
             </Badge>
@@ -167,7 +167,7 @@ export function RepoOutputDrawer({
           {status === "done" && (
             <Badge
               variant="outline"
-              className="bg-success/10 text-success border-success/20 text-[10px] h-4 px-1.5"
+              className="bg-success/10 text-success border-success/20 text-xs h-4 px-2"
             >
               Done
             </Badge>
@@ -176,15 +176,15 @@ export function RepoOutputDrawer({
           {status === "error" && (
             <Badge
               variant="outline"
-              className="bg-destructive/10 text-destructive border-destructive/20 text-[10px] h-4 px-1.5"
+              className="bg-destructive/10 text-destructive border-destructive/20 text-xs h-4 px-2"
             >
               Failed
             </Badge>
           )}
 
           {errorCount > 0 && (
-            <Badge variant="destructive" className="text-[10px] gap-1 px-1.5 py-0 h-4">
-              <IconAlertCircle className="size-2.5" />
+            <Badge variant="destructive" className="text-xs gap-2 px-2 py-0 h-4">
+              <IconAlertCircle className="size-4" />
               {errorCount} {errorCount === 1 ? "error" : "errors"}
             </Badge>
           )}
@@ -192,28 +192,28 @@ export function RepoOutputDrawer({
           {warningCount > 0 && (
             <Badge
               variant="outline"
-              className="bg-warning/10 text-warning border-warning/30 text-[10px] gap-1 px-1.5 py-0 h-4"
+              className="bg-warning/10 text-warning border-warning/30 text-xs gap-2 px-2 py-0 h-4"
             >
-              <IconAlertTriangle className="size-2.5" />
+              <IconAlertTriangle className="size-4" />
               {warningCount} {warningCount === 1 ? "warn" : "warns"}
             </Badge>
           )}
 
-          <span className="text-[10px] text-muted-foreground ml-auto pr-2 hidden sm:inline font-mono">
+          <span className="text-xs text-muted-foreground ml-auto pr-2 hidden sm:inline font-mono">
             {messages.length} lines
           </span>
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {(warningCount > 0 || errorCount > 0) && (
             <Button
               size="xs"
               variant={onlyErrors ? "secondary" : "ghost"}
               onClick={() => setOnlyErrors((v) => !v)}
-              className="h-6 text-[11px] px-2 gap-1 text-muted-foreground hover:text-foreground"
+              className="h-6 text-xs px-2 gap-2 text-muted-foreground hover:text-foreground"
             >
-              <IconAlertTriangle className="size-3" />
+              <IconAlertTriangle className="size-4" />
               {onlyErrors ? "Show All" : "Issues Only"}
             </Button>
           )}
@@ -225,7 +225,7 @@ export function RepoOutputDrawer({
             title="Copy logs"
             className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
           >
-            {copied ? <IconCheck className="size-3 text-success" /> : <IconCopy className="size-3" />}
+            {copied ? <IconCheck className="size-4 text-success" /> : <IconCopy className="size-4" />}
           </Button>
 
           <Button
@@ -236,7 +236,7 @@ export function RepoOutputDrawer({
             title="Clear console"
             className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground disabled:opacity-30"
           >
-            <IconX className="size-3" />
+            <IconX className="size-4" />
           </Button>
 
           <Button
@@ -246,7 +246,7 @@ export function RepoOutputDrawer({
             title={isOpen ? "Collapse console" : "Expand console"}
             className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
           >
-            {isOpen ? <IconChevronDown className="size-3.5" /> : <IconChevronUp className="size-3.5" />}
+            {isOpen ? <IconChevronDown className="size-4" /> : <IconChevronUp className="size-4" />}
           </Button>
         </div>
       </div>
@@ -256,7 +256,7 @@ export function RepoOutputDrawer({
         <div
           ref={scrollRef}
           style={{ height: `${drawerHeight}px` }}
-          className="overflow-y-auto bg-muted/20 dark:bg-black/50 p-2.5 space-y-0.5 font-mono text-[11px] leading-relaxed select-text"
+          className="overflow-y-auto bg-muted/20 dark:bg-black/50 p-2 space-y-0 font-mono text-xs leading-6 select-text"
         >
           {filteredMessages.map((msg, i) => {
             const isWarn = msg.startsWith("[WARN]");
@@ -271,7 +271,7 @@ export function RepoOutputDrawer({
               <div
                 key={i}
                 className={cn(
-                  "flex items-start gap-2 rounded px-1.5 py-0.5 transition-colors",
+                  "flex items-start gap-2 rounded px-2 py-0 transition-colors",
                   isError
                     ? "bg-destructive/10 text-destructive font-medium"
                     : isWarn
@@ -281,7 +281,7 @@ export function RepoOutputDrawer({
                     : "text-muted-foreground hover:bg-accent/40"
                 )}
               >
-                <span className="text-[10px] text-muted-foreground/40 select-none shrink-0 w-6 text-right font-mono">
+                <span className="text-xs text-muted-foreground/40 select-none shrink-0 w-6 text-right font-mono">
                   {i + 1}
                 </span>
                 <span className="break-all whitespace-pre-wrap flex-1">{msg}</span>
@@ -289,8 +289,8 @@ export function RepoOutputDrawer({
             );
           })}
           {status === "done" && (
-            <div className="text-success font-medium px-1.5 pt-1 text-[11px] flex items-center gap-1">
-              <IconCheck className="size-3" /> Operation completed successfully.
+            <div className="text-success font-medium px-2 pt-2 text-xs flex items-center gap-2">
+              <IconCheck className="size-4" /> Operation completed successfully.
             </div>
           )}
         </div>

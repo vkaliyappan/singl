@@ -113,7 +113,7 @@ export function OutputDrawer({
       {/* Top resize bar (when console is open) */}
       {isOpen && (
         <div
-          className="absolute -top-1 inset-x-0 h-2 cursor-row-resize z-20 group flex items-center justify-center hover:bg-primary/20 transition-colors"
+          className="absolute -top-2 inset-x-0 h-2 cursor-row-resize z-20 group flex items-center justify-center hover:bg-primary/20 transition-colors"
           onMouseDown={handleDragStart}
           title="Drag to resize console"
         >
@@ -126,7 +126,7 @@ export function OutputDrawer({
           onClick={onToggleOpen}
           role="button"
           tabIndex={0}
-          className="flex items-center gap-2.5 cursor-pointer group flex-1 min-w-0"
+          className="flex items-center gap-2 cursor-pointer group flex-1 min-w-0"
         >
           <div
             className={cn(
@@ -140,7 +140,7 @@ export function OutputDrawer({
                 : "bg-muted text-muted-foreground"
             )}
           >
-            <IconTerminal2 className="size-3.5" />
+            <IconTerminal2 className="size-4" />
           </div>
 
           <span className="text-xs font-semibold text-foreground tracking-tight truncate">
@@ -150,7 +150,7 @@ export function OutputDrawer({
           {isRunning && (
             <Badge
               variant="outline"
-              className="bg-primary/10 text-primary border-primary/20 text-[10px] animate-pulse"
+              className="bg-primary/10 text-primary border-primary/20 text-xs animate-pulse"
             >
               {status === "exporting" ? "Exporting..." : "Extracting..."}
             </Badge>
@@ -159,7 +159,7 @@ export function OutputDrawer({
           {status === "done" && (
             <Badge
               variant="outline"
-              className="bg-success/10 text-success border-success/20 text-[10px]"
+              className="bg-success/10 text-success border-success/20 text-xs"
             >
               Complete
             </Badge>
@@ -168,15 +168,15 @@ export function OutputDrawer({
           {status === "error" && (
             <Badge
               variant="outline"
-              className="bg-destructive/10 text-destructive border-destructive/20 text-[10px]"
+              className="bg-destructive/10 text-destructive border-destructive/20 text-xs"
             >
               Failed
             </Badge>
           )}
 
           {errorCount > 0 && (
-            <Badge variant="destructive" className="text-[10px] gap-1 px-1.5 py-0 h-4">
-              <IconAlertCircle className="size-2.5" />
+            <Badge variant="destructive" className="text-xs gap-2 px-2 py-0 h-4">
+              <IconAlertCircle className="size-4" />
               {errorCount}
             </Badge>
           )}
@@ -184,28 +184,28 @@ export function OutputDrawer({
           {warningCount > 0 && (
             <Badge
               variant="outline"
-              className="bg-warning/10 text-warning border-warning/30 text-[10px] gap-1 px-1.5 py-0 h-4"
+              className="bg-warning/10 text-warning border-warning/30 text-xs gap-2 px-2 py-0 h-4"
             >
-              <IconAlertTriangle className="size-2.5" />
+              <IconAlertTriangle className="size-4" />
               {warningCount}
             </Badge>
           )}
 
-          <span className="text-[11px] text-muted-foreground ml-auto pr-2 hidden sm:inline">
+          <span className="text-xs text-muted-foreground ml-auto pr-2 hidden sm:inline">
             {messages.length} lines
           </span>
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {(warningCount > 0 || errorCount > 0) && (
             <Button
               size="xs"
               variant={onlyErrors ? "secondary" : "ghost"}
               onClick={() => setOnlyErrors((v) => !v)}
-              className="h-6 text-[11px] px-2 gap-1 text-muted-foreground hover:text-foreground"
+              className="h-6 text-xs px-2 gap-2 text-muted-foreground hover:text-foreground"
             >
-              <IconAlertTriangle className="size-3" />
+              <IconAlertTriangle className="size-4" />
               {onlyErrors ? "Show All" : "Issues Only"}
             </Button>
           )}
@@ -217,7 +217,7 @@ export function OutputDrawer({
             title="Copy logs"
             className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
           >
-            {copied ? <IconCheck className="size-3 text-success" /> : <IconCopy className="size-3" />}
+            {copied ? <IconCheck className="size-4 text-success" /> : <IconCopy className="size-4" />}
           </Button>
 
           <Button
@@ -228,7 +228,7 @@ export function OutputDrawer({
             title="Clear logs"
             className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground disabled:opacity-30"
           >
-            <IconX className="size-3" />
+            <IconX className="size-4" />
           </Button>
 
           <Button
@@ -238,7 +238,7 @@ export function OutputDrawer({
             title={isOpen ? "Collapse console" : "Expand console"}
             className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
           >
-            {isOpen ? <IconChevronDown className="size-3.5" /> : <IconChevronUp className="size-3.5" />}
+            {isOpen ? <IconChevronDown className="size-4" /> : <IconChevronUp className="size-4" />}
           </Button>
         </div>
       </div>
@@ -248,7 +248,7 @@ export function OutputDrawer({
         <div
           ref={scrollRef}
           style={{ height: `${drawerHeight}px` }}
-          className="overflow-y-auto bg-muted/30 dark:bg-black/40 p-3 space-y-1 font-mono text-[11.5px] leading-relaxed select-text"
+          className="overflow-y-auto bg-muted/30 dark:bg-black/40 p-4 space-y-2 font-mono text-xs leading-6 select-text"
         >
           {filteredMessages.map((msg, i) => {
             const isWarn = msg.startsWith("[WARN]");
@@ -262,7 +262,7 @@ export function OutputDrawer({
               <div
                 key={i}
                 className={cn(
-                  "flex items-start gap-2 rounded px-1.5 py-0.5 transition-colors",
+                  "flex items-start gap-2 rounded px-2 py-0 transition-colors",
                   isError
                     ? "bg-destructive/10 text-destructive font-medium"
                     : isWarn
@@ -272,7 +272,7 @@ export function OutputDrawer({
                     : "text-muted-foreground hover:bg-accent/40"
                 )}
               >
-                <span className="text-[10px] text-muted-foreground/50 select-none shrink-0 w-6 text-right">
+                <span className="text-xs text-muted-foreground/50 select-none shrink-0 w-6 text-right">
                   {i + 1}
                 </span>
                 <span className="break-all whitespace-pre-wrap flex-1">{msg}</span>
@@ -280,7 +280,7 @@ export function OutputDrawer({
             );
           })}
           {status === "done" && (
-            <div className="text-success font-semibold px-1.5 pt-1 text-xs">
+            <div className="text-success font-semibold px-2 pt-2 text-xs">
               Process finished successfully.
             </div>
           )}

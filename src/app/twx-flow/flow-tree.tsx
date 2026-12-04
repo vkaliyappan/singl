@@ -256,16 +256,16 @@ export function FlowTree({
         model={model}
         header={
           <div className="select-none">
-            <div className="flex items-center justify-between gap-2 px-3 py-1.5">
+            <div className="flex items-center justify-between gap-2 px-4 py-2">
               <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 Library
               </span>
-              <div className="flex items-center gap-0.5">
+              <div className="flex items-center gap-0">
                 <Button variant="ghost" size="icon-sm" onClick={expandAll} title="Expand All" aria-label="Expand all">
-                  <IconFoldDown className="size-3.5" />
+                  <IconFoldDown className="size-4" />
                 </Button>
                 <Button variant="ghost" size="icon-sm" onClick={collapseAll} title="Collapse All" aria-label="Collapse all">
-                  <IconFoldUp className="size-3.5" />
+                  <IconFoldUp className="size-4" />
                 </Button>
                 <Button
                   variant="ghost"
@@ -274,12 +274,12 @@ export function FlowTree({
                   title="New folder"
                   aria-label="New folder"
                 >
-                  <IconFolderPlus className="size-3.5" />
+                  <IconFolderPlus className="size-4" />
                 </Button>
               </div>
             </div>
             {roots.length === 0 && (
-              <p className="px-4 pb-2 text-xs leading-relaxed text-muted-foreground">
+              <p className="px-4 pb-2 text-xs leading-6 text-muted-foreground">
                 No folders yet. Create one, then drag flows onto it to nest them.
               </p>
             )}

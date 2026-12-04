@@ -81,7 +81,8 @@ export function parseTwxHref(href: string): TwxRef | null {
 
 /** react-markdown strips unknown protocols; keep twx: links. */
 export function urlTransform(url: string): string {
-  return /^(twx|mention):/i.test(url) ? url : defaultUrlTransform(url);
+  // file: links are kept; the chat opens local files in the app (never the browser).
+  return /^(twx|mention|file):/i.test(url) ? url : defaultUrlTransform(url);
 }
 
 const ICONS: Record<string, Icon> = {
@@ -120,30 +121,30 @@ export function EntityChip({ href, children }: { href: string; children: ReactNo
   };
 
   return (
-    <span className="group mx-0.5 inline-flex items-center gap-0.5 rounded-full border bg-muted/60 align-baseline text-[11.5px] leading-5 text-foreground hover:bg-muted">
+    <span className="group mx-0 inline-flex items-center gap-0 rounded-full border bg-muted/60 align-baseline text-xs leading-6 text-foreground hover:bg-muted">
       <button
         type="button"
         title={`Type: ${ref.type} · Entity: ${ref.entity}${ref.service ? ` · Service: ${ref.service}` : ""}`}
         onClick={() => router.push(primary)}
-        className="inline-flex items-center gap-1 rounded-full py-px pr-1.5 pl-1.5 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
+        className="inline-flex items-center gap-2 rounded-full py-px pr-2 pl-2 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
       >
-        <Ico className="size-3 shrink-0 text-muted-foreground" />
+        <Ico className="size-4 shrink-0 text-muted-foreground" />
         <span>{children}</span>
         {ref.service && (
           <>
-            <IconBolt className="size-3 shrink-0 text-warning" />
+            <IconBolt className="size-4 shrink-0 text-warning" />
             <span className="text-muted-foreground">{ref.service}</span>
           </>
         )}
       </button>
       <button type="button" title="Open in Entities" aria-label="Open in Entities" className={btn} onClick={() => router.push(entityUrl)}>
-        <IconBox className="size-3" />
+        <IconBox className="size-4" />
       </button>
       <button type="button" title="Open in Services" aria-label="Open in Services" className={btn} onClick={() => router.push(serviceUrl)}>
-        <IconBolt className="size-3" />
+        <IconBolt className="size-4" />
       </button>
-      <button type="button" title="Copy name" aria-label="Copy name" className={`${btn} mr-0.5`} onClick={copy}>
-        {copied ? <IconCheck className="size-3" /> : <IconCopy className="size-3" />}
+      <button type="button" title="Copy name" aria-label="Copy name" className={`${btn} mr-0`} onClick={copy}>
+        {copied ? <IconCheck className="size-4" /> : <IconCopy className="size-4" />}
       </button>
     </span>
   );

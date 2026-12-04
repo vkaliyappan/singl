@@ -97,7 +97,7 @@ export function ProviderIcon({
   provider?: string;
   className?: string;
 }) {
-  const cls = cn("size-3.5 shrink-0", className);
+  const cls = cn("size-4 shrink-0", className);
   switch (provider) {
     case "anthropic":
     case "claude":
@@ -244,7 +244,7 @@ export function ModelPicker({
             ? (current.note ?? "Not available")
             : `${current?.title ?? choice.provider} · ${choice.model || "default model"}`
         }
-        className="flex h-8 max-w-56 min-w-0 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-foreground/75 transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50 data-[popup-open]:bg-foreground/5"
+        className="flex h-8 max-w-56 min-w-0 items-center gap-2 rounded-full px-2 text-sm font-medium text-foreground/75 transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50 data-[popup-open]:bg-foreground/5"
       >
         <ProviderIcon provider={choice.provider} className="size-4" />
         <span className="truncate">{label}</span>
@@ -255,7 +255,7 @@ export function ModelPicker({
         )}
         {current && !current.available && (
           <span
-            className="size-1.5 shrink-0 rounded-full bg-warning"
+            className="size-2 shrink-0 rounded-full bg-warning"
             aria-hidden
           />
         )}
@@ -268,11 +268,11 @@ export function ModelPicker({
         <div
           role="listbox"
           aria-label="Providers"
-          className="w-40 shrink-0 border-r p-1"
+          className="w-40 shrink-0 border-r p-2"
         >
           {(["api", "cli"] as const).map((kind) => (
-            <div key={kind} className="mb-1">
-              <p className="px-2 pt-1 pb-0.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+            <div key={kind} className="mb-2">
+              <p className="px-2 pt-2 pb-0 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                 {kind === "api" ? "API" : "Agent CLIs"}
               </p>
               {providers
@@ -289,7 +289,7 @@ export function ModelPicker({
                       setQuery("");
                     }}
                     className={cn(
-                      "flex h-7 w-full items-center gap-1.5 rounded-md px-2 text-left text-xs hover:bg-accent",
+                      "flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-xs hover:bg-accent",
                       p.id === shown && "bg-accent",
                       !p.available && "text-muted-foreground",
                     )}
@@ -300,16 +300,16 @@ export function ModelPicker({
                     />
                     <span className="min-w-0 flex-1 truncate">{p.title}</span>
                     {p.id === choice.provider && (
-                      <IconCheck className="size-3 shrink-0" />
+                      <IconCheck className="size-4 shrink-0" />
                     )}
                   </button>
                 ))}
             </div>
           ))}
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-1 p-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 p-2">
           {browsing && !browsing.available && (
-            <p className="m-1 rounded-md bg-warning/10 p-2 text-[11px] text-warning">
+            <p className="m-2 rounded-md bg-warning/10 p-2 text-xs text-warning">
               {browsing.note ?? "Not available."}
             </p>
           )}
@@ -331,7 +331,7 @@ export function ModelPicker({
                   );
               }
             }}
-            className="h-7"
+            className="h-8"
           />
           <div
             role="listbox"
@@ -356,7 +356,7 @@ export function ModelPicker({
               </ModelRow>
             ))}
             {filtered.length > MAX_SHOWN && (
-              <p className="px-2 py-1 text-[10px] text-muted-foreground">
+              <p className="px-2 py-2 text-xs text-muted-foreground">
                 {filtered.length - MAX_SHOWN} more — keep typing.
               </p>
             )}
@@ -369,14 +369,14 @@ export function ModelPicker({
           {current &&
             current.efforts.length > 0 &&
             shown === choice.provider && (
-              <div className="border-t px-1 pt-1.5 pb-0.5">
-                <p className="px-1 pb-1 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+              <div className="border-t px-2 pt-2 pb-0">
+                <p className="px-2 pb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                   Effort
                 </p>
                 <div
                   role="radiogroup"
                   aria-label="Reasoning effort"
-                  className="flex flex-wrap gap-1"
+                  className="flex flex-wrap gap-2"
                 >
                   {["", ...current.efforts].map((e) => (
                     <button
@@ -386,7 +386,7 @@ export function ModelPicker({
                       aria-checked={(choice.effort ?? "") === e}
                       onClick={() => onChange({ ...choice, effort: e })}
                       className={cn(
-                        "h-6 rounded-full border px-2 text-[11px] transition-colors hover:bg-accent",
+                        "h-6 rounded-full border px-2 text-xs transition-colors hover:bg-accent",
                         (choice.effort ?? "") === e &&
                           "border-primary/50 bg-primary/10 text-foreground",
                       )}
@@ -418,10 +418,10 @@ function ModelRow({
       role="option"
       aria-selected={active}
       onClick={onClick}
-      className="flex min-h-7 w-full items-center gap-2 rounded-md px-2 py-1 text-left text-xs hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+      className="flex min-h-8 w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
     >
       {children}
-      {active && <IconCheck className="size-3.5 shrink-0" />}
+      {active && <IconCheck className="size-4 shrink-0" />}
     </button>
   );
 }

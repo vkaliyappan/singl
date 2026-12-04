@@ -70,7 +70,7 @@ function family(t: string): string {
 
 export function TypeBadge({ type }: { type: string }) {
   if (!type) return null;
-  return <span className={cn("rounded px-1 font-mono text-[10px] leading-4", family(type))}>{type}</span>;
+  return <span className={cn("rounded px-2 font-mono text-xs leading-4", family(type))}>{type}</span>;
 }
 
 const FIELD_COLUMNS: GridColumn<ShapeField & { n: number }>[] = [
@@ -86,7 +86,7 @@ const FIELD_COLUMNS: GridColumn<ShapeField & { n: number }>[] = [
         {f.primaryKey && (
           <span
             title="Primary key"
-            className="ml-1 rounded bg-warning/15 px-1 font-sans text-[9px] text-warning"
+            className="ml-2 rounded bg-warning/15 px-2 font-sans text-xs text-warning"
           >
             PK
           </span>
@@ -119,7 +119,7 @@ export function DataShapeView({ value }: { value: unknown }) {
   if (fields)
     return (
       <div className="rounded-md border bg-card">
-        <div className="border-b px-2 py-1 text-[10.5px] text-muted-foreground">{fields.length} fields</div>
+        <div className="border-b px-2 py-2 text-xs text-muted-foreground">{fields.length} fields</div>
         <FieldsTable fields={fields} />
       </div>
     );
@@ -129,7 +129,7 @@ export function DataShapeView({ value }: { value: unknown }) {
     <div className="space-y-2">
       {Object.entries(map).map(([name, f]) => (
         <div key={name} className="rounded-md border bg-card">
-          <div className="border-b px-2 py-1 text-[10.5px]">
+          <div className="border-b px-2 py-2 text-xs">
             <span className="font-mono font-medium">{name}</span>{" "}
             <span className="text-muted-foreground">{f.length ? `${f.length} fields` : "no fields (not readable)"}</span>
           </div>

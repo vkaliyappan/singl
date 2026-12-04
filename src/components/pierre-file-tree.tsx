@@ -229,16 +229,16 @@ export function AppFileTreeHeader({
 }) {
   return (
     <div className="select-none">
-      <div className="flex items-center justify-between gap-2 px-2.5 py-1">
-        <div className="flex items-center gap-1.5 min-w-0">
-          {icon ?? <IconChevronRight className="size-3 shrink-0 text-muted-foreground rotate-90" />}
-          <span className="text-[11px] font-semibold text-foreground uppercase tracking-wider truncate">
+      <div className="flex items-center justify-between gap-2 px-2 py-2">
+        <div className="flex items-center gap-2 min-w-0">
+          {icon ?? <IconChevronRight className="size-4 shrink-0 text-muted-foreground rotate-90" />}
+          <span className="text-xs font-semibold text-foreground uppercase tracking-wider truncate">
             {title}
           </span>
         </div>
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {count != null && (
-            <span className="text-[10px] text-muted-foreground font-mono mr-1">{count}</span>
+            <span className="text-xs text-muted-foreground font-mono mr-2">{count}</span>
           )}
           {onExpandAll && (
             <button
@@ -246,7 +246,7 @@ export function AppFileTreeHeader({
               title="Expand All"
               className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
-              <IconFoldDown className="size-3.5" />
+              <IconFoldDown className="size-4" />
             </button>
           )}
           {onCollapseAll && (
@@ -255,7 +255,7 @@ export function AppFileTreeHeader({
               title="Collapse All"
               className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
-              <IconFoldUp className="size-3.5" />
+              <IconFoldUp className="size-4" />
             </button>
           )}
         </div>
@@ -268,7 +268,7 @@ export function AppFileTreeHeader({
 /** Popover shell for `renderContextMenu`. */
 export function AppFileTreeMenu({ children }: { children: ReactNode }) {
   return (
-    <div className="min-w-44 rounded-md border bg-popover p-1 text-popover-foreground shadow-md">
+    <div className="min-w-44 rounded-md border bg-popover p-2 text-popover-foreground shadow-md">
       {children}
     </div>
   );
@@ -293,8 +293,8 @@ export function AppFileTreeMenuItem({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-xs cursor-pointer",
-        "[&_svg]:size-3.5 [&_svg]:shrink-0 disabled:pointer-events-none disabled:opacity-50",
+        "flex w-full items-center gap-2 rounded-sm px-2 py-2 text-left text-xs cursor-pointer",
+        "[&_svg]:size-4 [&_svg]:shrink-0 disabled:pointer-events-none disabled:opacity-50",
         destructive
           ? "text-destructive hover:bg-destructive/10 [&_svg]:text-destructive"
           : "hover:bg-accent hover:text-accent-foreground [&_svg]:text-muted-foreground"
@@ -307,7 +307,7 @@ export function AppFileTreeMenuItem({
 }
 
 export function AppFileTreeMenuSeparator() {
-  return <div className="-mx-1 my-1 h-px bg-border" />;
+  return <div className="-mx-2 my-2 h-px bg-border" />;
 }
 
 /** The tree itself; fills its container and scrolls on its own. */

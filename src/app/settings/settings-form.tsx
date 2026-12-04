@@ -7,10 +7,12 @@
 // ported: the desktop app has neither.
 
 import { AiSettings } from "./ai-settings"
+import { WcEnvironmentsCard } from "../wc-api/env-manager"
 import { createContext, useActionState, useContext, useEffect, useState, useTransition } from "react"
 import { getVersion } from "@tauri-apps/api/app"
 import {
   IconServer,
+  IconApi,
   IconKey,
   IconFolders,
   IconDatabaseImport,
@@ -23,6 +25,7 @@ import {
   IconLoader2,
   IconFolder,
   IconShield,
+  IconBook,
   IconInfoCircle,
   IconHome,
   IconRefresh,
@@ -36,6 +39,7 @@ import {
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { moduleEnabled } from "@/lib/modules"
 import { Input } from "@/components/ui/input"
 import { PathInput } from "@/components/path-input"
 import { Label } from "@/components/ui/label"
@@ -59,6 +63,7 @@ import {
   saveEnvironment,
   saveProject,
   setAzurePatToken,
+  setAzureWikiUrl,
   setBundleDirs,
   setComparePaths,
   setEnvironmentEnabled,
@@ -108,7 +113,7 @@ const field = (formData: FormData, name: string) => ((formData.get(name) as stri
 
 function SaveStatus({ state, saved }: { state: ActionState; saved: string }) {
   return (
-    <div className="text-[10px]">
+    <div className="text-xs">
       {state.error && <span className="font-medium text-destructive">{state.error}</span>}
       {state.success && <span className="font-medium text-success">{state.info ?? saved}</span>}
     </div>
@@ -117,10 +122,10 @@ function SaveStatus({ state, saved }: { state: ActionState; saved: string }) {
 
 function SubmitButton({ pending, label, pendingLabel = "Saving…" }: { pending: boolean; label: string; pendingLabel?: string }) {
   return (
-    <Button type="submit" size="lg" disabled={pending} className="px-3">
+    <Button type="submit" size="lg" disabled={pending} className="px-4">
       {pending ? (
         <>
-          <IconLoader2 className="mr-1 size-3 animate-spin" />
+          <IconLoader2 className="mr-2 size-4 animate-spin" />
           {pendingLabel}
         </>
       ) : (
@@ -135,9 +140,9 @@ function SecretToggle({ shown, onToggle }: { shown: boolean; onToggle: () => voi
     <button
       type="button"
       onClick={onToggle}
-      className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-[10px] text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+      className="inline-flex cursor-pointer items-center gap-2 rounded-sm text-xs text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
     >
-      {shown ? <IconEyeOff className="size-3" /> : <IconEye className="size-3" />}
+      {shown ? <IconEyeOff className="size-4" /> : <IconEye className="size-4" />}
       {shown ? "Hide" : "Show"}
     </button>
   )
@@ -145,11 +150,11 @@ function SecretToggle({ shown, onToggle }: { shown: boolean; onToggle: () => voi
 
 function StatusBadge({ ok, okLabel, missingLabel }: { ok: boolean; okLabel: string; missingLabel: string }) {
   return ok ? (
-    <Badge variant="success" className="h-4 py-0 text-[10px] font-normal">
+    <Badge variant="success" className="h-4 py-0 text-xs font-normal">
       {okLabel}
     </Badge>
   ) : (
-    <Badge variant="warning" className="h-4 py-0 text-[10px] font-normal">
+    <Badge variant="warning" className="h-4 py-0 text-xs font-normal">
       {missingLabel}
     </Badge>
   )
@@ -189,31 +194,31 @@ function ProjectDialog({
           <DialogTitle className="text-sm font-semibold">{isEditing ? "Edit Project Mapping" : "Add Project Mapping"}</DialogTitle>
           <DialogDescription className="text-xs">
             Configure how ThingWorx entities for this project map to local folders in{" "}
-            <code className="font-mono text-[11px] font-semibold">{environment}</code>.
+            <code className="font-mono text-xs font-semibold">{environment}</code>.
           </DialogDescription>
         </DialogHeader>
 
         {/* Keyed so reopening for another project starts from its values. */}
-        <form key={project?.id ?? "new"} action={action} className="space-y-3 pt-1">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
+        <form key={project?.id ?? "new"} action={action} className="space-y-4 pt-2">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
               <Label className="text-xs font-medium">TWX Project Name</Label>
               <Input name="projectName" defaultValue={project?.projectName ?? ""} placeholder="ThingWorxProjectName" required className="h-8 text-xs" />
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               <Label className="text-xs font-medium">Alias (Output Folder)</Label>
               <Input name="alias" defaultValue={project?.alias ?? ""} placeholder="optional alias" className="h-8 text-xs" />
             </div>
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-2">
             <Label className="text-xs font-medium">
-              Folder Name <span className="text-[10px] text-muted-foreground">(Optional override)</span>
+              Folder Name <span className="text-xs text-muted-foreground">(Optional override)</span>
             </Label>
             <Input name="folderName" defaultValue={project?.folderName ?? ""} placeholder="e.g. custom_folder" className="h-8 font-mono text-xs" />
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-2">
             <Label className="text-xs font-medium">Export Types</Label>
             <Input
               name="exports"
@@ -221,7 +226,7 @@ function ProjectDialog({
               placeholder="all, or Things, Mashups"
               className="h-8 font-mono text-xs"
             />
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Comma-separated list (e.g. <code className="font-mono">Things, Mashups</code>) or <code className="font-mono">all</code>.
             </p>
           </div>
@@ -271,7 +276,7 @@ function EnvironmentsPanel({ settings, generation }: { settings: EnvSetting[]; g
     <div className="grid items-start gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
       <div className="flex flex-col gap-2 lg:sticky lg:top-0">
         <div className="relative">
-          <IconSearch className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -279,8 +284,8 @@ function EnvironmentsPanel({ settings, generation }: { settings: EnvSetting[]; g
             className="h-8 pl-8 text-xs"
           />
         </div>
-        <div className="flex flex-col gap-1" role="listbox" aria-label="Environments">
-          {visible.length === 0 && <p className="px-2 py-3 text-center text-[11px] text-muted-foreground">No matches.</p>}
+        <div className="flex flex-col gap-2" role="listbox" aria-label="Environments">
+          {visible.length === 0 && <p className="px-2 py-4 text-center text-xs text-muted-foreground">No matches.</p>}
           {visible.map((s) => {
             const active = s.environment === current?.environment
             return (
@@ -291,22 +296,22 @@ function EnvironmentsPanel({ settings, generation }: { settings: EnvSetting[]; g
                 aria-selected={active}
                 onClick={() => setSelected(s.environment)}
                 className={cn(
-                  "flex cursor-pointer flex-col gap-0.5 rounded-lg border px-2.5 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none",
+                  "flex cursor-pointer flex-col gap-0 rounded-lg border px-2 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none",
                   active ? "border-primary/40 bg-primary/5 shadow-xs" : "border-transparent hover:bg-muted"
                 )}
               >
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-2">
                   <span
                     className={cn(
-                      "size-1.5 shrink-0 rounded-full",
+                      "size-2 shrink-0 rounded-full",
                       !s.enabled ? "bg-muted-foreground/40" : s.hasAppKey ? "bg-success" : "bg-warning"
                     )}
                     title={!s.enabled ? "Disabled" : s.hasAppKey ? "App key configured" : "App key missing"}
                   />
                   <span className={cn("truncate font-mono text-xs font-semibold", !s.enabled && "text-muted-foreground")}>{s.environment}</span>
-                  <span className="ml-auto rounded-full bg-muted px-1.5 text-[10px] text-muted-foreground tabular-nums">{s.projects.length}</span>
+                  <span className="ml-auto rounded-full bg-muted px-2 text-xs text-muted-foreground tabular-nums">{s.projects.length}</span>
                 </span>
-                <span className="truncate pl-3 text-[10px] text-muted-foreground">{s.twxBaseUrl ? hostOf(s.twxBaseUrl) : "No URL set"}</span>
+                <span className="truncate pl-4 text-xs text-muted-foreground">{s.twxBaseUrl ? hostOf(s.twxBaseUrl) : "No URL set"}</span>
               </button>
             )
           })}
@@ -374,48 +379,48 @@ function EnvironmentDetail({ setting, projectQuery }: { setting: EnvSetting; pro
   return (
     <div className="flex min-w-0 flex-col gap-4">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-2">
           <div className="rounded-lg bg-primary/10 p-2 text-primary">
             <IconServer className="size-4" />
           </div>
-          <div className="flex min-w-0 flex-col gap-0.5">
+          <div className="flex min-w-0 flex-col gap-0">
             <div className="flex items-center gap-2">
               <span className="font-mono text-sm font-semibold">{setting.environment}</span>
               <StatusBadge ok={setting.hasAppKey} okLabel="AppKey Configured" missingLabel="Key Missing" />
             </div>
-            <span className="truncate text-[11px] text-muted-foreground">{setting.twxBaseUrl ? hostOf(setting.twxBaseUrl) : "No base URL set"}</span>
+            <span className="truncate text-xs text-muted-foreground">{setting.twxBaseUrl ? hostOf(setting.twxBaseUrl) : "No base URL set"}</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1">
-          {enabledError && <span className="text-[10px] font-medium text-destructive">{enabledError}</span>}
-          <label className="flex items-center gap-1.5 px-1.5 text-[11px] text-muted-foreground">
+        <div className="flex items-center gap-2">
+          {enabledError && <span className="text-xs font-medium text-destructive">{enabledError}</span>}
+          <label className="flex items-center gap-2 px-2 text-xs text-muted-foreground">
             <Switch checked={enabled} disabled={enabledPending} onCheckedChange={toggleEnabled} aria-label={`Enable ${setting.environment}`} />
             {enabled ? "Enabled" : "Disabled"}
           </label>
           <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground" onClick={() => setShowCloneDialog(true)}>
-            <IconCopy className="size-3" />
-            <span className="text-[11px]">Clone</span>
+            <IconCopy className="size-4" />
+            <span className="text-xs">Clone</span>
           </Button>
           <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive" onClick={() => setShowDeleteDialog(true)}>
-            <IconTrash className="size-3" />
-            <span className="text-[11px]">Delete</span>
+            <IconTrash className="size-4" />
+            <span className="text-xs">Delete</span>
           </Button>
         </div>
       </div>
 
       {/* Connection */}
       <Card className="gap-0 border-border/60 py-0 shadow-xs">
-        <div className="flex items-center gap-1.5 border-b border-border/40 px-3.5 py-2 text-xs font-medium">
-          <IconPlugConnected className="size-3.5 text-muted-foreground" />
+        <div className="flex items-center gap-2 border-b border-border/40 px-4 py-2 text-xs font-medium">
+          <IconPlugConnected className="size-4 text-muted-foreground" />
           Connection
         </div>
-        <CardContent className="p-3.5">
-          <form action={saveAction} className="flex flex-col gap-2.5">
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div className="space-y-1">
-                <Label className="text-[11px] font-medium">TWX Base URL</Label>
+        <CardContent className="p-4">
+          <form action={saveAction} className="flex flex-col gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label className="text-xs font-medium">TWX Base URL</Label>
                 <Input
                   name="twxBaseUrl"
                   defaultValue={setting.twxBaseUrl}
@@ -424,9 +429,9 @@ function EnvironmentDetail({ setting, projectQuery }: { setting: EnvSetting; pro
                   className="h-8 font-mono text-xs"
                 />
               </div>
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label className="text-[11px] font-medium">TWX App Key</Label>
+                  <Label className="text-xs font-medium">TWX App Key</Label>
                   <SecretToggle shown={showAppKey} onToggle={() => setShowAppKey(!showAppKey)} />
                 </div>
                 <Input
@@ -448,40 +453,40 @@ function EnvironmentDetail({ setting, projectQuery }: { setting: EnvSetting; pro
 
       {/* Projects */}
       <Card className="gap-0 overflow-hidden border-border/60 py-0 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2 border-b border-border/40 px-3.5 py-2">
-          <span className="flex items-center gap-1.5 text-xs font-medium">
-            <IconFolders className="size-3.5 text-muted-foreground" />
+        <div className="flex flex-wrap items-center gap-2 border-b border-border/40 px-4 py-2">
+          <span className="flex items-center gap-2 text-xs font-medium">
+            <IconFolders className="size-4 text-muted-foreground" />
             Projects
-            <Badge variant="outline" className="h-4 py-0 text-[10px]">
+            <Badge variant="outline" className="h-4 py-0 text-xs">
               {pf ? `${projects.length} / ${setting.projects.length}` : setting.projects.length}
             </Badge>
           </span>
           <div className="relative ml-auto w-full sm:w-52">
-            <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-3 -translate-y-1/2 text-muted-foreground" />
+            <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={projectFilter}
               onChange={(e) => setProjectFilter(e.target.value)}
               placeholder="Filter projects"
-              className="h-7 pl-6 text-xs"
+              className="h-8 pl-6 text-xs"
             />
           </div>
-          <Button variant="outline" size="sm" className="text-[11px]" onClick={() => openProject(null)}>
-            <IconPlus className="size-3" />
+          <Button variant="outline" size="sm" className="text-xs" onClick={() => openProject(null)}>
+            <IconPlus className="size-4" />
             Add Project
           </Button>
         </div>
 
         {setting.projects.length === 0 ? (
-          <div className="py-6 text-center text-[11px] text-muted-foreground">No projects configured for this environment yet.</div>
+          <div className="py-6 text-center text-xs text-muted-foreground">No projects configured for this environment yet.</div>
         ) : projects.length === 0 ? (
-          <div className="py-6 text-center text-[11px] text-muted-foreground">No projects match “{projectFilter}”.</div>
+          <div className="py-6 text-center text-xs text-muted-foreground">No projects match “{projectFilter}”.</div>
         ) : (
           <table className="w-full text-xs">
-            <thead className="bg-muted/30 text-[10px] tracking-wide text-muted-foreground uppercase">
+            <thead className="bg-muted/30 text-xs tracking-wide text-muted-foreground uppercase">
               <tr>
-                <th className="px-3.5 py-1.5 text-left font-medium">Project</th>
-                <th className="px-2 py-1.5 text-left font-medium">Alias / Folder</th>
-                <th className="px-2 py-1.5 text-left font-medium">Exports</th>
+                <th className="px-4 py-2 text-left font-medium">Project</th>
+                <th className="px-2 py-2 text-left font-medium">Alias / Folder</th>
+                <th className="px-2 py-2 text-left font-medium">Exports</th>
                 <th className="w-16" />
               </tr>
             </thead>
@@ -504,8 +509,8 @@ function EnvironmentDetail({ setting, projectQuery }: { setting: EnvSetting; pro
               key is not copied.
             </DialogDescription>
           </DialogHeader>
-          <form action={cloneAction} className="space-y-3 pt-1">
-            <div className="space-y-1">
+          <form action={cloneAction} className="space-y-4 pt-2">
+            <div className="space-y-2">
               <Label className="text-xs font-medium">New Environment Name</Label>
               <Input name="newEnvironment" placeholder="e.g. staging-2" required autoFocus className="h-8 text-xs" />
             </div>
@@ -555,23 +560,23 @@ function ProjectRow({ project, onEdit }: { project: ProjectConfig; onEdit: () =>
 
   return (
     <tr className="group hover:bg-muted/30">
-      <td className="px-3.5 py-1.5">
+      <td className="px-4 py-2">
         <button type="button" onClick={onEdit} className="cursor-pointer rounded-sm text-left font-semibold hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none">
           {project.projectName}
         </button>
-        {state.error && <p className="text-[10px] text-destructive">{state.error}</p>}
+        {state.error && <p className="text-xs text-destructive">{state.error}</p>}
       </td>
-      <td className="px-2 py-1.5 font-mono text-[11px] text-muted-foreground">
+      <td className="px-2 py-2 font-mono text-xs text-muted-foreground">
         {alias || "—"}
-        {project.folderName && <span className="ml-1 text-[10px]">→ {project.folderName}</span>}
+        {project.folderName && <span className="ml-2 text-xs">→ {project.folderName}</span>}
       </td>
-      <td className="max-w-40 truncate px-2 py-1.5 font-mono text-[11px] text-muted-foreground" title={project.exports.join(", ")}>
+      <td className="max-w-40 truncate px-2 py-2 font-mono text-xs text-muted-foreground" title={project.exports.join(", ")}>
         {project.exports.join(", ")}
       </td>
-      <td className="px-2 py-1">
-        <div className="flex items-center justify-end gap-0.5">
+      <td className="px-2 py-2">
+        <div className="flex items-center justify-end gap-0">
           <Button variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-foreground" onClick={onEdit} aria-label="Edit project">
-            <IconEdit className="size-3" />
+            <IconEdit className="size-4" />
           </Button>
           <form action={deleteAction}>
             <Button
@@ -582,7 +587,7 @@ function ProjectRow({ project, onEdit }: { project: ProjectConfig; onEdit: () =>
               className="text-muted-foreground hover:text-destructive"
               aria-label="Delete project"
             >
-              <IconTrash className="size-3" />
+              <IconTrash className="size-4" />
             </Button>
           </form>
         </div>
@@ -607,18 +612,18 @@ function NewEnvironmentDialog({ open, onOpenChange }: { open: boolean; onOpenCha
           <DialogDescription className="text-xs">Add a new environment connection profile (e.g. dev, qa, staging, prod).</DialogDescription>
         </DialogHeader>
 
-        <form action={action} className="space-y-3 pt-1">
-          <div className="space-y-1">
+        <form action={action} className="space-y-4 pt-2">
+          <div className="space-y-2">
             <Label className="text-xs font-medium">Environment Identifier</Label>
             <Input name="environment" placeholder="e.g. dev, staging, prod" required autoFocus className="h-8 text-xs" />
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-2">
             <Label className="text-xs font-medium">TWX Base URL</Label>
             <Input name="twxBaseUrl" placeholder="https://your-thingworx-host/Thingworx" className="h-8 font-mono text-xs" />
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-2">
             <Label className="text-xs font-medium">TWX App Key</Label>
             <Input
               name="twxAppKey"
@@ -660,7 +665,7 @@ function AzurePatCard({ hasAzurePatToken }: { hasAzurePatToken: boolean }) {
 
   return (
     <Card className="gap-0 border-border/60 py-0 shadow-xs">
-      <CardHeader className="border-b border-border/40 px-3.5 py-2.5">
+      <CardHeader className="border-b border-border/40 px-4 py-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <IconShield className="size-4 text-primary" />
@@ -668,16 +673,16 @@ function AzurePatCard({ hasAzurePatToken }: { hasAzurePatToken: boolean }) {
           </div>
           <StatusBadge ok={hasAzurePatToken} okLabel="Token Active" missingLabel="No Token Set" />
         </div>
-        <CardDescription className="text-[11px] text-muted-foreground">
+        <CardDescription className="text-xs text-muted-foreground">
           Required for authenticated Git operations against Azure DevOps repositories. Stored in this app&apos;s local database.
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-3 p-3.5">
-        <form action={action} className="space-y-2.5">
-          <div className="space-y-1">
+      <CardContent className="space-y-4 p-4">
+        <form action={action} className="space-y-2">
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-[11px] font-medium">Azure PAT Token</Label>
+              <Label className="text-xs font-medium">Azure PAT Token</Label>
               <SecretToggle shown={showAzureToken} onToggle={() => setShowAzureToken(!showAzureToken)} />
             </div>
             <Input
@@ -689,16 +694,16 @@ function AzurePatCard({ hasAzurePatToken }: { hasAzurePatToken: boolean }) {
             />
           </div>
 
-          <div className="flex items-start gap-2 rounded-md border bg-muted/20 p-2 text-[11px] text-muted-foreground">
-            <IconInfoCircle className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+          <div className="flex items-start gap-2 rounded-md border bg-muted/20 p-2 text-xs text-muted-foreground">
+            <IconInfoCircle className="mt-0 size-4 shrink-0 text-muted-foreground" />
             <div>
               <span>Ensure your token has </span>
-              <code className="rounded bg-muted px-1 py-0.5 font-mono text-[10px]">Code (Read & Write)</code>
+              <code className="rounded bg-muted px-2 py-0 font-mono text-xs">Code (Read & Write)</code>
               <span> permissions in Azure DevOps project settings.</span>
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center justify-between pt-2">
             <SaveStatus state={state} saved="Token saved successfully." />
             <div className="flex items-center gap-2">
               {hasAzurePatToken && (
@@ -707,6 +712,73 @@ function AzurePatCard({ hasAzurePatToken }: { hasAzurePatToken: boolean }) {
                 </Button>
               )}
               <SubmitButton pending={pending} label="Save Token" />
+            </div>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
+  )
+}
+
+function AzureWikiCard({ url, hasPat }: { url: string; hasPat: boolean }) {
+  const [state, action, pending] = useSettingsAction(async (formData) => {
+    if (formData.get("intent") === "remove") {
+      await setAzureWikiUrl("")
+      return "Wiki URL removed."
+    }
+    const next = field(formData, "azureWikiUrl")
+    if (!next) throw new Error("Enter the wiki's URL to save.")
+    await setAzureWikiUrl(next)
+  })
+
+  return (
+    <Card className="gap-0 border-border/60 py-0 shadow-xs">
+      <CardHeader className="border-b border-border/40 px-4 py-2">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <IconBook className="size-4 text-primary" />
+            <CardTitle className="text-xs font-semibold">Azure DevOps Wiki</CardTitle>
+          </div>
+          <StatusBadge ok={!!url} okLabel="Wiki Set" missingLabel="No Wiki Set" />
+        </div>
+        <CardDescription className="text-xs text-muted-foreground">
+          The wiki the Azure Wiki page edits. Uses the PAT above{hasPat ? "" : " (not set yet)"}; drafts are kept in the workspace folder.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent className="space-y-4 p-4">
+        <form action={action} className="space-y-2">
+          <div className="space-y-2">
+            <Label className="text-xs font-medium">Wiki URL</Label>
+            <Input
+              key={url}
+              name="azureWikiUrl"
+              defaultValue={url}
+              placeholder="https://dev.azure.com/{org}/{project}/_wiki/wikis/{wiki}"
+              className="h-8 font-mono text-xs"
+            />
+          </div>
+
+          <div className="flex items-start gap-2 rounded-md border bg-muted/20 p-2 text-xs text-muted-foreground">
+            <IconInfoCircle className="mt-0 size-4 shrink-0 text-muted-foreground" />
+            <div>
+              <span>Open the wiki in Azure DevOps and copy the address. The PAT needs </span>
+              <code className="rounded bg-muted px-2 py-0 font-mono text-xs">Wiki (Read & Write)</code>
+              <span> (and </span>
+              <code className="rounded bg-muted px-2 py-0 font-mono text-xs">Code (Read)</code>
+              <span> for attachments).</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-2">
+            <SaveStatus state={state} saved="Wiki URL saved." />
+            <div className="flex items-center gap-2">
+              {url && (
+                <Button type="submit" name="intent" value="remove" variant="outline" size="lg" disabled={pending} formNoValidate>
+                  Remove
+                </Button>
+              )}
+              <SubmitButton pending={pending} label="Save URL" />
             </div>
           </div>
         </form>
@@ -724,26 +796,29 @@ function PathMappings({ app }: { app: AppSettings }) {
   const [bundleState, bundleAction, bundlePending] = useSettingsAction((formData) =>
     setBundleDirs(field(formData, "bundleSrcDir"), field(formData, "bundleDestDir"))
   )
-  const [rootState, rootAction, rootPending] = useSettingsAction((formData) => setWorkspaceRoot(field(formData, "workspaceRoot")))
+  const [rootState, rootAction, rootPending] = useSettingsAction(async (formData) => {
+    const made = await setWorkspaceRoot(field(formData, "workspaceRoot"))
+    if (made.length) return `Workspace folder saved. Created ${made.join(", ")}.`
+  })
 
   return (
     <>
       {/* Workspace root: desktop-only, replaces singl-web's server working directory. */}
       <Card className="gap-0 border-border/60 py-0 shadow-xs">
-        <CardHeader className="border-b border-border/40 px-3.5 py-2.5">
+        <CardHeader className="border-b border-border/40 px-4 py-2">
           <div className="flex items-center gap-2">
             <IconHome className="size-4 text-primary" />
             <CardTitle className="text-xs font-semibold">Workspace Folder</CardTitle>
           </div>
-          <CardDescription className="text-[11px] text-muted-foreground">
+          <CardDescription className="text-xs text-muted-foreground">
             The folder that holds <code className="font-mono">repo/</code>, <code className="font-mono">bundles/</code>, <code className="font-mono">export/</code>, <code className="font-mono">backup/</code> and the ThingWorx
-            sources. Relative paths below resolve against it.
+            sources. Relative paths below resolve against it. Saving creates the folders this app&apos;s modules use.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-3 p-3.5">
-          <form action={rootAction} className="space-y-2.5">
-            <div className="space-y-1">
-              <Label className="text-[11px] font-medium">Workspace Root</Label>
+        <CardContent className="space-y-4 p-4">
+          <form action={rootAction} className="space-y-2">
+            <div className="space-y-2">
+              <Label className="text-xs font-medium">Workspace Root</Label>
               <PathInput
                 directory
                 dialogTitle="Choose the workspace folder"
@@ -752,7 +827,7 @@ function PathMappings({ app }: { app: AppSettings }) {
                 placeholder="C:\path\to\workspace"
               />
             </div>
-            <div className="flex items-center justify-between pt-1">
+            <div className="flex items-center justify-between pt-2">
               <SaveStatus state={rootState} saved="Workspace folder saved." />
               <SubmitButton pending={rootPending} label="Save Workspace" />
             </div>
@@ -761,22 +836,23 @@ function PathMappings({ app }: { app: AppSettings }) {
       </Card>
 
       {/* Compare Paths */}
+      {moduleEnabled("/compare") && (
       <Card className="gap-0 border-border/60 py-0 shadow-xs">
-        <CardHeader className="border-b border-border/40 px-3.5 py-2.5">
+        <CardHeader className="border-b border-border/40 px-4 py-2">
           <div className="flex items-center gap-2">
             <IconFolders className="size-4 text-primary" />
             <CardTitle className="text-xs font-semibold">Entity Compare Path Mappings</CardTitle>
           </div>
-          <CardDescription className="text-[11px] text-muted-foreground">
+          <CardDescription className="text-xs text-muted-foreground">
             Controls how ThingWorx entity paths map to repository paths when comparing.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="space-y-3 p-3.5">
-          <form action={compareAction} className="space-y-2.5">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="space-y-1">
-                <Label className="text-[11px] font-medium">TWX Root Prefix</Label>
+        <CardContent className="space-y-4 p-4">
+          <form action={compareAction} className="space-y-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label className="text-xs font-medium">TWX Root Prefix</Label>
                 <Input
                   key={app.twxRootPrefix}
                   name="twxRootPrefix"
@@ -784,13 +860,13 @@ function PathMappings({ app }: { app: AppSettings }) {
                   placeholder="WindchillClients/Thingworx"
                   className="h-8 font-mono text-xs"
                 />
-                <p className="text-[10px] leading-tight text-muted-foreground">
+                <p className="text-xs leading-tight text-muted-foreground">
                   Path under <code className="font-mono">twx-entities/&#123;env&#125;/</code> used as root.
                 </p>
               </div>
 
-              <div className="space-y-1">
-                <Label className="text-[11px] font-medium">Repo Root Subpath</Label>
+              <div className="space-y-2">
+                <Label className="text-xs font-medium">Repo Root Subpath</Label>
                 <Input
                   key={app.repoRootSubpath}
                   name="repoRootSubpath"
@@ -798,11 +874,11 @@ function PathMappings({ app }: { app: AppSettings }) {
                   placeholder="(repo root)"
                   className="h-8 font-mono text-xs"
                 />
-                <p className="text-[10px] leading-tight text-muted-foreground">Subfolder inside cloned repo that mirrors the TWX root above.</p>
+                <p className="text-xs leading-tight text-muted-foreground">Subfolder inside cloned repo that mirrors the TWX root above.</p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-1">
+            <div className="flex items-center justify-between pt-2">
               <SaveStatus state={compareState} saved="Compare paths saved." />
               <SubmitButton pending={comparePending} label="Save Compare Paths" />
             </div>
@@ -810,21 +886,24 @@ function PathMappings({ app }: { app: AppSettings }) {
         </CardContent>
       </Card>
 
+      )}
+
       {/* Bundle Paths */}
+      {moduleEnabled("/deploy") && (
       <Card className="gap-0 border-border/60 py-0 shadow-xs">
-        <CardHeader className="border-b border-border/40 px-3.5 py-2.5">
+        <CardHeader className="border-b border-border/40 px-4 py-2">
           <div className="flex items-center gap-2">
             <IconFolder className="size-4 text-primary" />
             <CardTitle className="text-xs font-semibold">Deployment Bundle Directories</CardTitle>
           </div>
-          <CardDescription className="text-[11px] text-muted-foreground">Default source and output directories used by the deploy bundler.</CardDescription>
+          <CardDescription className="text-xs text-muted-foreground">Default source and output directories used by the deploy bundler.</CardDescription>
         </CardHeader>
 
-        <CardContent className="space-y-3 p-3.5">
-          <form action={bundleAction} className="space-y-2.5">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="space-y-1">
-                <Label className="text-[11px] font-medium">Bundle Source Directory</Label>
+        <CardContent className="space-y-4 p-4">
+          <form action={bundleAction} className="space-y-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label className="text-xs font-medium">Bundle Source Directory</Label>
                 <PathInput
                   directory
                   baseDir={app.workspaceRoot}
@@ -833,11 +912,11 @@ function PathMappings({ app }: { app: AppSettings }) {
                   defaultValue={app.bundleSrcDir}
                   placeholder="./WindchillClients/Thingworx"
                 />
-                <p className="text-[10px] leading-tight text-muted-foreground">Folder containing unpacked project workspaces.</p>
+                <p className="text-xs leading-tight text-muted-foreground">Folder containing unpacked project workspaces.</p>
               </div>
 
-              <div className="space-y-1">
-                <Label className="text-[11px] font-medium">Bundle Destination Directory</Label>
+              <div className="space-y-2">
+                <Label className="text-xs font-medium">Bundle Destination Directory</Label>
                 <PathInput
                   directory
                   baseDir={app.workspaceRoot}
@@ -846,17 +925,18 @@ function PathMappings({ app }: { app: AppSettings }) {
                   defaultValue={app.bundleDestDir}
                   placeholder="./bundles"
                 />
-                <p className="text-[10px] leading-tight text-muted-foreground">Target directory where packaged release ZIPs are created.</p>
+                <p className="text-xs leading-tight text-muted-foreground">Target directory where packaged release ZIPs are created.</p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-1">
+            <div className="flex items-center justify-between pt-2">
               <SaveStatus state={bundleState} saved="Bundle paths saved." />
               <SubmitButton pending={bundlePending} label="Save Bundle Paths" />
             </div>
           </form>
         </CardContent>
       </Card>
+      )}
     </>
   )
 }
@@ -894,20 +974,20 @@ function UpdatesCard({ app }: { app: AppSettings }) {
 
   return (
     <Card className="gap-0 border-border/60 py-0 shadow-xs">
-      <CardHeader className="border-b border-border/40 px-3.5 py-2.5">
+      <CardHeader className="border-b border-border/40 px-4 py-2">
         <div className="flex items-center gap-2">
           <IconRefresh className="size-4 text-primary" />
           <CardTitle className="text-xs font-semibold">App Updates</CardTitle>
         </div>
-        <CardDescription className="text-[11px] text-muted-foreground">
+        <CardDescription className="text-xs text-muted-foreground">
           singl looks for <code className="font-mono">latest.json</code> and the installer in this folder. Run{" "}
           <code className="font-mono">pnpm release</code> to publish a new version there.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3 p-3.5">
-        <form action={dirAction} className="space-y-2.5">
-          <div className="space-y-1">
-            <Label className="text-[11px] font-medium">Update Folder</Label>
+      <CardContent className="space-y-4 p-4">
+        <form action={dirAction} className="space-y-2">
+          <div className="space-y-2">
+            <Label className="text-xs font-medium">Update Folder</Label>
             <PathInput
               directory
               dialogTitle="Choose the update folder"
@@ -916,14 +996,14 @@ function UpdatesCard({ app }: { app: AppSettings }) {
               placeholder="\\server\share\singl"
             />
           </div>
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center justify-between pt-2">
             <SaveStatus state={dirState} saved="Update folder saved." />
             <SubmitButton pending={dirPending} label="Save Folder" />
           </div>
         </form>
 
-        <div className="flex items-center justify-between gap-3 border-t border-border/40 pt-3">
-          <div className="min-w-0 text-[11px]">
+        <div className="flex items-center justify-between gap-4 border-t border-border/40 pt-4">
+          <div className="min-w-0 text-xs">
             <p className="text-muted-foreground">
               Installed version <span className="font-mono text-foreground">{version || "…"}</span>
             </p>
@@ -938,12 +1018,12 @@ function UpdatesCard({ app }: { app: AppSettings }) {
           </div>
           <div className="flex shrink-0 gap-2">
             <Button type="button" variant="outline" size="sm" onClick={check} disabled={checking || installing}>
-              {checking && <IconLoader2 className="size-3.5 animate-spin" />}
+              {checking && <IconLoader2 className="size-4 animate-spin" />}
               Check for Updates
             </Button>
             {result.update && (
               <Button type="button" size="sm" onClick={install} disabled={installing}>
-                {installing && <IconLoader2 className="size-3.5 animate-spin" />}
+                {installing && <IconLoader2 className="size-4 animate-spin" />}
                 Install &amp; Restart
               </Button>
             )}
@@ -969,19 +1049,19 @@ function ImportCard() {
 
   return (
     <Card className="gap-0 border-border/60 py-0 shadow-xs">
-      <CardHeader className="border-b border-border/40 px-3.5 py-2.5">
+      <CardHeader className="border-b border-border/40 px-4 py-2">
         <div className="flex items-center gap-2">
           <IconDatabaseImport className="size-4 text-primary" />
           <CardTitle className="text-xs font-semibold">Import from singl-web</CardTitle>
         </div>
-        <CardDescription className="text-[11px] text-muted-foreground">
+        <CardDescription className="text-xs text-muted-foreground">
           Copy everything from singl-web&apos;s <code className="font-mono">local.db</code> — environments, projects, credentials and paths —
           into this app. This replaces the current database; the old file is kept next to it as a backup.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3 p-3.5">
-        <div className="space-y-1">
-          <Label className="text-[11px] font-medium">Path to local.db</Label>
+      <CardContent className="space-y-4 p-4">
+        <div className="space-y-2">
+          <Label className="text-xs font-medium">Path to local.db</Label>
           <PathInput
             value={source}
             onChange={(e) => setSource(e.target.value)}
@@ -991,12 +1071,12 @@ function ImportCard() {
             placeholder="C:\path\to\singl-web\local.db"
           />
         </div>
-        <div className="flex items-center justify-between pt-1">
+        <div className="flex items-center justify-between pt-2">
           <SaveStatus state={state} saved="Imported." />
           <Button size="lg" disabled={pending || !source.trim()} onClick={() => setConfirmOpen(true)}>
             {pending ? (
               <>
-                <IconLoader2 className="mr-1 size-3 animate-spin" />
+                <IconLoader2 className="mr-2 size-4 animate-spin" />
                 Importing…
               </>
             ) : (
@@ -1049,15 +1129,15 @@ function PreferenceRow({
   onCheckedChange: (on: boolean) => void
 }) {
   return (
-    <label className="flex cursor-pointer items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
-      <div className="flex min-w-0 gap-2.5">
-        <Icon className="mt-0.5 size-4 shrink-0 stroke-[1.75] text-muted-foreground" />
+    <label className="flex cursor-pointer items-start justify-between gap-4 py-4 first:pt-0 last:pb-0">
+      <div className="flex min-w-0 gap-2">
+        <Icon className="mt-0 size-4 shrink-0 stroke-[1.75] text-muted-foreground" />
         <div className="min-w-0">
           <p className="text-xs font-medium">{title}</p>
-          <p className="text-[11px] text-muted-foreground">{description}</p>
+          <p className="text-xs text-muted-foreground">{description}</p>
         </div>
       </div>
-      <Switch className="mt-0.5" checked={checked} disabled={disabled} onCheckedChange={onCheckedChange} aria-label={title} />
+      <Switch className="mt-0" checked={checked} disabled={disabled} onCheckedChange={onCheckedChange} aria-label={title} />
     </label>
   )
 }
@@ -1106,16 +1186,16 @@ function AppPreferencesCard() {
   }
 
   return (
-    <div className="flex flex-col gap-3.5">
+    <div className="flex flex-col gap-4">
     <Card className="gap-0 border-border/60 py-0 shadow-xs">
-      <CardHeader className="border-b border-border/40 px-3.5 py-2.5">
+      <CardHeader className="border-b border-border/40 px-4 py-2">
         <div className="flex items-center gap-2">
           <IconAdjustments className="size-4 text-primary" />
           <CardTitle className="text-xs font-semibold">Startup</CardTitle>
         </div>
-        <CardDescription className="text-[11px] text-muted-foreground">How singl behaves when it starts.</CardDescription>
+        <CardDescription className="text-xs text-muted-foreground">How singl behaves when it starts.</CardDescription>
       </CardHeader>
-      <CardContent className="divide-y divide-border/40 p-3.5">
+      <CardContent className="divide-y divide-border/40 p-4">
         <PreferenceRow
           icon={IconPower}
           title="Launch singl at sign-in"
@@ -1154,18 +1234,18 @@ function TrayCard({
 }) {
   return (
     <Card className="gap-0 border-border/60 py-0 shadow-xs">
-      <CardHeader className="border-b border-border/40 px-3.5 py-2.5">
+      <CardHeader className="border-b border-border/40 px-4 py-2">
         <div className="flex items-center gap-2">
           <IconLayoutBottombarCollapse className="size-4 text-primary" />
           <CardTitle className="text-xs font-semibold">System Tray</CardTitle>
         </div>
-        <CardDescription className="text-[11px] text-muted-foreground">
+        <CardDescription className="text-xs text-muted-foreground">
           Minimized windows leave the taskbar and wait in the tray. Click the tray icon to bring singl back; right-click it for the
           clock widget or to quit.
           {error && <span className="block text-destructive">{error}</span>}
         </CardDescription>
       </CardHeader>
-      <CardContent className="divide-y divide-border/40 p-3.5">
+      <CardContent className="divide-y divide-border/40 p-4">
         <PreferenceRow
           icon={IconAdjustments}
           title="Minimize singl to tray"
@@ -1194,6 +1274,13 @@ const SECTIONS = [
     title: "ThingWorx Environments",
     description: "Connection credentials and project mappings per environment.",
     icon: IconServer,
+  },
+  {
+    id: "windchill",
+    label: "Windchill",
+    title: "Windchill Environments",
+    description: "Servers for the Windchill REST API workbench and its MCP server.",
+    icon: IconApi,
   },
   {
     id: "integrations",
@@ -1241,6 +1328,35 @@ const SECTIONS = [
 
 type SectionId = (typeof SECTIONS)[number]["id"]
 
+const TWX_PAGES = [
+  "/twx-entities",
+  "/twx-services",
+  "/twx-flow",
+  "/twx-migrate",
+  "/twx-logs",
+  "/twx-server",
+  "/twx-import",
+  "/twx-access",
+  "/twx-deps",
+  "/deploy",
+  "/automation",
+  "/app-tests",
+]
+const anyModule = (hrefs: string[]) => hrefs.some(moduleEnabled)
+
+/** Which Settings sections a build edition keeps: only those for modules it has. */
+const SECTION_MODULES: Partial<Record<SectionId, string[]>> = {
+  environments: TWX_PAGES,
+  windchill: ["/wc-api", "mcp:wc-mcp"],
+  integrations: ["/repo", "/repo2", "/azure-wiki"],
+  ai: ["/assistant", "/app-tests"],
+  data: TWX_PAGES,
+}
+const VISIBLE_SECTIONS = SECTIONS.filter((s) => {
+  const needs = SECTION_MODULES[s.id]
+  return !needs || anyModule(needs)
+})
+
 export function SettingsExplorer({
   settings,
   app,
@@ -1250,18 +1366,18 @@ export function SettingsExplorer({
   app: AppSettings
   refresh: () => Promise<void>
 }) {
-  const [section, setSection] = useState<SectionId>("environments")
+  const [section, setSection] = useState<SectionId>(VISIBLE_SECTIONS[0].id)
   const [newEnvOpen, setNewEnvOpen] = useState(false)
   const [generation, setGeneration] = useState(0)
-  const current = SECTIONS.find((s) => s.id === section)!
+  const current = VISIBLE_SECTIONS.find((s) => s.id === section) ?? VISIBLE_SECTIONS[0]
 
   return (
     <RefreshContext value={refresh}>
     <ResetContext value={() => setGeneration((g) => g + 1)}>
       <div className="grid items-start gap-6 md:grid-cols-[200px_minmax(0,1fr)]">
         {/* Section nav: a column on desktop, a scrolling row on narrow windows. */}
-        <nav aria-label="Settings sections" className="-mx-1 flex gap-1 overflow-x-auto px-1 md:sticky md:top-0 md:flex-col md:overflow-visible">
-          {SECTIONS.map(({ id, label, icon: Icon }) => {
+        <nav aria-label="Settings sections" className="-mx-2 flex gap-2 overflow-x-auto px-2 md:sticky md:top-0 md:flex-col md:overflow-visible">
+          {VISIBLE_SECTIONS.map(({ id, label, icon: Icon }) => {
             const active = id === section
             return (
               <button
@@ -1270,14 +1386,14 @@ export function SettingsExplorer({
                 onClick={() => setSection(id)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex shrink-0 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none",
+                  "flex shrink-0 cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none",
                   active ? "bg-card font-medium text-foreground shadow-xs ring-1 ring-border" : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
                 <Icon className={cn("size-4 stroke-[1.75]", active && "text-primary")} />
                 <span className="flex-1">{label}</span>
                 {id === "environments" && settings.length > 0 && (
-                  <span className="rounded-full bg-muted px-1.5 text-[10px] text-muted-foreground tabular-nums">{settings.length}</span>
+                  <span className="rounded-full bg-muted px-2 text-xs text-muted-foreground tabular-nums">{settings.length}</span>
                 )}
               </button>
             )
@@ -1285,14 +1401,14 @@ export function SettingsExplorer({
         </nav>
 
         <section className="flex min-w-0 flex-col gap-4">
-          <div className="flex items-end justify-between gap-4 border-b pb-3">
-            <div className="flex flex-col gap-0.5">
+          <div className="flex items-end justify-between gap-4 border-b pb-4">
+            <div className="flex flex-col gap-0">
               <h2 className="text-base font-semibold tracking-tight">{current.title}</h2>
               <p className="text-xs text-muted-foreground">{current.description}</p>
             </div>
             {section === "environments" && settings.length > 0 && (
               <Button onClick={() => setNewEnvOpen(true)}>
-                <IconPlus className="size-3.5" />
+                <IconPlus className="size-4" />
                 Add Environment
               </Button>
             )}
@@ -1300,11 +1416,11 @@ export function SettingsExplorer({
 
           {section === "environments" &&
             (settings.length === 0 ? (
-              <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed bg-muted/30 px-6 py-12 text-center">
-                <div className="flex size-11 items-center justify-center rounded-xl border bg-card shadow-xs">
-                  <IconServer className="size-5 stroke-[1.75] text-muted-foreground" />
+              <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed bg-muted/30 px-6 py-12 text-center">
+                <div className="flex size-12 items-center justify-center rounded-xl border bg-card shadow-xs">
+                  <IconServer className="size-6 stroke-[1.75] text-muted-foreground" />
                 </div>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-2">
                   <p className="text-sm font-medium">No environments yet</p>
                   <p className="max-w-sm text-xs text-muted-foreground">
                     Add a ThingWorx environment, or import your singl-web settings from{" "}
@@ -1315,7 +1431,7 @@ export function SettingsExplorer({
                   </p>
                 </div>
                 <Button onClick={() => setNewEnvOpen(true)}>
-                  <IconPlus className="size-3.5" />
+                  <IconPlus className="size-4" />
                   Add Environment
                 </Button>
               </div>
@@ -1323,10 +1439,17 @@ export function SettingsExplorer({
               <EnvironmentsPanel settings={settings} generation={generation} />
             ))}
 
-          {section === "integrations" && <AzurePatCard hasAzurePatToken={app.hasAzurePatToken} />}
+          {section === "windchill" && <WcEnvironmentsCard />}
+
+          {section === "integrations" && (
+            <>
+              <AzurePatCard hasAzurePatToken={app.hasAzurePatToken} />
+              {moduleEnabled("/azure-wiki") && <AzureWikiCard url={app.azureWikiUrl} hasPat={app.hasAzurePatToken} />}
+            </>
+          )}
 
           {section === "paths" && (
-            <div className="flex flex-col gap-3.5">
+            <div className="flex flex-col gap-4">
               <PathMappings key={generation} app={app} />
             </div>
           )}

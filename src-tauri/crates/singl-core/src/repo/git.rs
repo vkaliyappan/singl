@@ -270,6 +270,32 @@ pub async fn pull(
   )
 }
 
+/// Stages `files` (all changes when empty) and commits them with `message`, locally
+/// only: nothing is pushed. Returns `<short hash> <subject>` of the new commit.
+pub async fn commit(path: &Path, message: &str, files: &[String]) -> Result<String> {
+  ensure_repo(path)?;
+  let message = message.trim();
+  if message.is_empty() {
+    return Err(CoreError::Invalid("A commit message is required.".into()));
+  }
+  if files.is_empty() {
+    output(path, &["add", "-A"]).await?;
+  } else {
+    for f in files {
+      super::files::safe_join(path, f)?;
+    }
+    let mut args = vec!["add", "-A", "--"];
+    args.extend(files.iter().map(String::as_str));
+    output(path, &args).await?;
+  }
+  let staged = output(path, &["diff", "--cached", "--name-only"]).await?;
+  if staged.trim().is_empty() {
+    return Err(CoreError::Invalid("Nothing to commit: no changes are staged.".into()));
+  }
+  output(path, &["commit", "-m", message]).await?;
+  Ok(output(path, &["log", "-1", "--format=%h %s"]).await?.trim().to_string())
+}
+
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct ChangedFile {
   pub path: String,
@@ -360,6 +386,30 @@ pub async fn diff(path: &Path, file: &str) -> Result<FileDiff> {
 #[cfg(test)]
 mod tests {
   use super::*;
+
+  #[tokio::test]
+  async fn commits_locally() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path();
+    for args in [
+      &["init", "-q"][..],
+      &["config", "user.email", "t@example.com"],
+      &["config", "user.name", "T"],
+      &["config", "commit.gpgsign", "false"],
+    ] {
+      output(path, args).await.unwrap();
+    }
+    assert!(commit(path, "empty", &[]).await.unwrap_err().to_string().contains("Nothing to commit"));
+    std::fs::write(path.join("a.txt"), "a").unwrap();
+    std::fs::write(path.join("b.txt"), "b").unwrap();
+    assert!(commit(path, "  ", &[]).await.is_err());
+    let out = commit(path, "Add a", &["a.txt".into()]).await.unwrap();
+    assert!(out.ends_with(" Add a"), "{out}");
+    // Only a.txt went in; b.txt is still uncommitted.
+    let left = status(path).await.unwrap();
+    assert_eq!(left.iter().map(|f| f.path.as_str()).collect::<Vec<_>>(), vec!["b.txt"]);
+    assert!(commit(path, "x", &["../out.txt".into()]).await.is_err());
+  }
 
   #[test]
   fn slugs() {

@@ -99,11 +99,11 @@ export function ModelPicker({
         ? `No models found: ${problems.join("; ")}`
         : "The CLI listed no models — type one, or leave empty for its default.";
 
-  const size = compact ? "h-7 text-xs" : "";
+  const size = compact ? "h-8 text-xs" : "";
 
   return (
-    <div className={cn("flex flex-col gap-1", className)}>
-      <div className="flex items-center gap-1">
+    <div className={cn("flex flex-col gap-2", className)}>
+      <div className="flex items-center gap-2">
         <NativeSelect
           className={cn("min-w-0 flex-1", size)}
           value={showCustom ? CUSTOM : model}
@@ -150,10 +150,10 @@ export function ModelPicker({
           value={model}
           onChange={(e) => onChange(e.target.value)}
           placeholder="model name, as the CLI spells it"
-          className="h-7 text-xs"
+          className="h-8 text-xs"
         />
       )}
-      <p className="text-[10px] leading-tight text-muted-foreground">{hint}</p>
+      <p className="text-xs leading-tight text-muted-foreground">{hint}</p>
     </div>
   );
 }

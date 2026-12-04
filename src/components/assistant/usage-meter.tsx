@@ -105,7 +105,7 @@ export function UsageMeter({ chatId }: { chatId: string | null }) {
   return (
     <span
       title={title}
-      className="shrink-0 cursor-default rounded-md px-1.5 py-0.5 text-[10px] tabular-nums text-muted-foreground"
+      className="shrink-0 cursor-default rounded-md px-2 py-0 text-xs tabular-nums text-muted-foreground"
     >
       {tokens(data.input + data.cacheRead + data.cacheWrite)} in ·{" "}
       {tokens(data.output)} out · {costText(data)}
@@ -116,7 +116,7 @@ export function UsageMeter({ chatId }: { chatId: string | null }) {
 type ModelRow = UsageTotals & { provider: string; model: string };
 
 const MODEL_COLUMNS: GridColumn<ModelRow>[] = [
-  { key: "label", label: "Provider / model", kind: "text", width: 220, value: (m) => `${m.provider} / ${m.model || "default"}` },
+  { key: "label", label: "Provider / model", kind: "text", width: 224, value: (m) => `${m.provider} / ${m.model || "default"}` },
   { key: "input", label: "In", kind: "number", width: 80, render: (m) => tokens(m.input) },
   { key: "output", label: "Out", kind: "number", width: 80, render: (m) => tokens(m.output) },
   {
@@ -127,7 +127,7 @@ const MODEL_COLUMNS: GridColumn<ModelRow>[] = [
     value: (m) => m.cacheRead + m.cacheWrite,
     render: (m) => tokens(m.cacheRead + m.cacheWrite),
   },
-  { key: "cost", label: "Cost", kind: "number", width: 90, value: (m) => m.costUsd, render: (m) => costText(m) },
+  { key: "cost", label: "Cost", kind: "number", width: 88, value: (m) => m.costUsd, render: (m) => costText(m) },
 ];
 
 /** Everything the model read for a call: new input plus cache reads and writes. */
@@ -150,20 +150,20 @@ const CHAT_COLUMNS: GridColumn<ChatUsage>[] = [
     width: 240,
     value: (c) => c.title ?? "(deleted chat)",
   },
-  { key: "calls", label: "Calls", kind: "number", width: 70 },
+  { key: "calls", label: "Calls", kind: "number", width: 72 },
   { key: "read", label: "Read", kind: "number", width: 80, value: readOf, render: (c) => tokens(readOf(c)) },
-  { key: "output", label: "Out", kind: "number", width: 70, render: (c) => tokens(c.output) },
+  { key: "output", label: "Out", kind: "number", width: 72, render: (c) => tokens(c.output) },
   { key: "cost", label: "Cost", kind: "number", width: 80, value: (c) => c.costUsd, render: (c) => costText(c) },
-  { key: "lastAt", label: "Last used", kind: "number", width: 130, render: (c) => when(c.lastAt) },
+  { key: "lastAt", label: "Last used", kind: "number", width: 128, render: (c) => when(c.lastAt) },
 ];
 
 const CALL_COLUMNS: GridColumn<CallUsage & { n: number }>[] = [
-  { key: "n", label: "#", kind: "number", width: 50 },
-  { key: "createdAt", label: "Time", kind: "number", width: 130, render: (c) => when(c.createdAt) },
+  { key: "n", label: "#", kind: "number", width: 48 },
+  { key: "createdAt", label: "Time", kind: "number", width: 128, render: (c) => when(c.createdAt) },
   { key: "model", label: "Model", kind: "text", width: 160, value: (c) => c.model || c.provider },
   { key: "read", label: "Read", kind: "number", width: 80, value: readOf, render: (c) => tokens(readOf(c)) },
-  { key: "cacheWrite", label: "Cache write", kind: "number", width: 90, render: (c) => tokens(c.cacheWrite) },
-  { key: "output", label: "Out", kind: "number", width: 70, render: (c) => tokens(c.output) },
+  { key: "cacheWrite", label: "Cache write", kind: "number", width: 88, render: (c) => tokens(c.cacheWrite) },
+  { key: "output", label: "Out", kind: "number", width: 72, render: (c) => tokens(c.output) },
   {
     key: "cost",
     label: "Cost",
@@ -183,16 +183,16 @@ function ChatCalls({ chat, onClose }: { chat: ChatUsage; onClose: () => void }) 
   const rows = (data ?? []).map((c, i) => ({ ...c, n: i + 1 }));
   const bars = rows.map((c) => ({ n: c.n, read: readOf(c), cost: c.costUsd ?? 0 }));
   return (
-    <div className="space-y-2 rounded-md border p-2.5">
+    <div className="space-y-2 rounded-md border p-2">
       <div className="flex items-center gap-2">
         <p className="min-w-0 flex-1 truncate font-medium">
           {chat.title ?? "(deleted chat)"}
         </p>
-        <Button variant="ghost" size="sm" className="h-6 px-2 text-[11px]" onClick={onClose}>
+        <Button variant="ghost" size="sm" className="h-6 px-2 text-xs" onClick={onClose}>
           Close
         </Button>
       </div>
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         Tokens the model read for each message. Every message re-reads the
         whole chat so far, so the bars grow as a chat gets longer; a new chat
         starts small again.
@@ -205,9 +205,9 @@ function ChatCalls({ chat, onClose }: { chat: ChatUsage; onClose: () => void }) 
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={bars}>
                 <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
-                <XAxis dataKey="n" tick={{ fontSize: 10 }} stroke="var(--border)" />
+                <XAxis dataKey="n" tick={{ fontSize: 12 }} stroke="var(--border)" />
                 <YAxis
-                  tick={{ fontSize: 10 }}
+                  tick={{ fontSize: 12 }}
                   stroke="var(--border)"
                   width={40}
                   tickFormatter={(v: number) => tokens(v)}
@@ -222,7 +222,7 @@ function ChatCalls({ chat, onClose }: { chat: ChatUsage; onClose: () => void }) 
                   contentStyle={{
                     background: "var(--popover)",
                     border: "1px solid var(--border)",
-                    fontSize: 11,
+                    fontSize: 12,
                   }}
                 />
                 <Bar dataKey="read" fill="var(--primary)" radius={[2, 2, 0, 0]} />
@@ -260,16 +260,16 @@ export function UsageSettings() {
   }));
   return (
     <Card className="gap-0 py-0">
-      <CardHeader className="border-b px-3.5 py-2.5">
+      <CardHeader className="border-b px-4 py-2">
         <CardTitle className="text-xs font-semibold">Usage</CardTitle>
-        <CardDescription className="text-[11px]">
+        <CardDescription className="text-xs">
           Tokens and cost of the assistant over the last 30 days. Claude models
           (API and Claude Code) are priced from their tokens at Anthropic list
           prices; OpenRouter cost is what it reported. A + means some calls
           have no known price (Codex and other CLI agents report none).
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3 p-3.5 text-xs">
+      <CardContent className="space-y-4 p-4 text-xs">
         {error && <p className="text-destructive">{error}</p>}
         {data && data.total.calls === 0 && (
           <p className="text-muted-foreground">No usage recorded yet.</p>
@@ -286,9 +286,9 @@ export function UsageSettings() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={days}>
                   <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
-                  <XAxis dataKey="day" tick={{ fontSize: 10 }} stroke="var(--border)" />
+                  <XAxis dataKey="day" tick={{ fontSize: 12 }} stroke="var(--border)" />
                   <YAxis
-                    tick={{ fontSize: 10 }}
+                    tick={{ fontSize: 12 }}
                     stroke="var(--border)"
                     width={40}
                     tickFormatter={(v: number) => dollars(v)}
@@ -302,7 +302,7 @@ export function UsageSettings() {
                     contentStyle={{
                       background: "var(--popover)",
                       border: "1px solid var(--border)",
-                      fontSize: 11,
+                      fontSize: 12,
                     }}
                   />
                   <Bar dataKey="cost" fill="var(--primary)" radius={[2, 2, 0, 0]} />
@@ -319,9 +319,9 @@ export function UsageSettings() {
               csvName="assistant-usage"
               initialSort={{ key: "cost", dir: "desc" }}
             />
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <p className="font-medium">Costliest chats</p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Click a chat to see what each of its messages read and cost.
               </p>
               <DataGrid

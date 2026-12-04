@@ -15,7 +15,9 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { AssistantPanel } from "./panel";
+import { watchSignIns } from "./sign-in-card";
 import { useAssistantChat, type AssistantChat } from "./use-assistant-chat";
+import { moduleEnabled } from "@/lib/modules";
 
 /** The full-page assistant; the side panel stays hidden there. */
 export const ASSISTANT_ROUTE = "/assistant";
@@ -38,7 +40,11 @@ const RECT_KEY = "singl.assistant.rect";
 const listeners = new Set<() => void>();
 let openState: boolean | null = null;
 
+/** A build edition without the AI Assistant module never opens the panel. */
+const ASSISTANT_IN_BUILD = moduleEnabled(ASSISTANT_ROUTE);
+
 function readOpen() {
+  if (!ASSISTANT_IN_BUILD) return false;
   if (openState === null) {
     try {
       openState = localStorage.getItem(OPEN_KEY) === "1";
@@ -50,6 +56,7 @@ function readOpen() {
 }
 
 export function setAssistantOpen(open: boolean) {
+  if (!ASSISTANT_IN_BUILD) return;
   openState = open;
   // Something needs the assistant (a pin, an approval): bring a minimized window back.
   if (open && readWindowState() === "min") windowState = "normal";
@@ -124,14 +131,14 @@ function Drawer({ beside, children }: { beside: boolean; children: React.ReactNo
       className={
         beside
           ? "relative flex max-w-[85%] shrink-0 border-l bg-background"
-          : "absolute inset-y-0 right-0 z-40 flex max-w-[85%] border-l bg-background shadow-2xl duration-200 animate-in slide-in-from-right"
+          : "absolute inset-y-0 right-0 z-40 flex max-w-[85%] border-l bg-background shadow-[-16px_0_40px_-16px_rgb(0_0_0/0.18)] duration-200 animate-in slide-in-from-right"
       }
       style={{ width }}
     >
       <div
         aria-hidden
         title="Drag to resize"
-        className="absolute inset-y-0 left-0 z-50 w-1.5 -translate-x-1/2 cursor-ew-resize hover:bg-primary/30"
+        className="absolute inset-y-0 left-0 z-50 w-2 -translate-x-1/2 cursor-ew-resize hover:bg-primary/30"
         onPointerDown={onResizeStart}
       />
       <div className="min-w-0 flex-1">{children}</div>
@@ -283,14 +290,14 @@ function useBeside() {
 type Edges = { l?: boolean; r?: boolean; t?: boolean; b?: boolean };
 
 const HANDLES: { edges: Edges; className: string }[] = [
-  { edges: { l: true }, className: "left-0 top-3 bottom-3 w-1.5 cursor-ew-resize" },
-  { edges: { r: true }, className: "right-0 top-3 bottom-3 w-1.5 cursor-ew-resize" },
-  { edges: { t: true }, className: "top-0 left-3 right-3 h-1.5 cursor-ns-resize" },
-  { edges: { b: true }, className: "bottom-0 left-3 right-3 h-1.5 cursor-ns-resize" },
-  { edges: { l: true, t: true }, className: "left-0 top-0 size-3 cursor-nwse-resize" },
-  { edges: { r: true, t: true }, className: "right-0 top-0 size-3 cursor-nesw-resize" },
-  { edges: { l: true, b: true }, className: "left-0 bottom-0 size-3 cursor-nesw-resize" },
-  { edges: { r: true, b: true }, className: "right-0 bottom-0 size-3 cursor-nwse-resize" },
+  { edges: { l: true }, className: "left-0 top-4 bottom-4 w-2 cursor-ew-resize" },
+  { edges: { r: true }, className: "right-0 top-4 bottom-4 w-2 cursor-ew-resize" },
+  { edges: { t: true }, className: "top-0 left-4 right-4 h-2 cursor-ns-resize" },
+  { edges: { b: true }, className: "bottom-0 left-4 right-4 h-2 cursor-ns-resize" },
+  { edges: { l: true, t: true }, className: "left-0 top-0 size-4 cursor-nwse-resize" },
+  { edges: { r: true, t: true }, className: "right-0 top-0 size-4 cursor-nesw-resize" },
+  { edges: { l: true, b: true }, className: "left-0 bottom-0 size-4 cursor-nesw-resize" },
+  { edges: { r: true, b: true }, className: "right-0 bottom-0 size-4 cursor-nwse-resize" },
 ];
 
 /** The assistant as a window over the page: drag by the header, resize from any edge. */
@@ -400,6 +407,9 @@ export function AssistantDock({ children }: { children: React.ReactNode }) {
     onNeedPanel: () => setAssistantOpen(true),
     panelOpen: open || onPage,
   });
+
+  // Sign-in requests must open the panel even while it is closed.
+  useEffect(watchSignIns, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

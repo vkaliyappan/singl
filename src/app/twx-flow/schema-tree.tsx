@@ -169,14 +169,14 @@ function TreeRow({
     <div>
       <div
         className={cn(
-          "group/row flex items-center gap-1 rounded px-1 py-[3px] text-[11px] hover:bg-accent",
+          "group/row flex items-center gap-2 rounded px-2 py-0 text-xs hover:bg-accent",
           rowIndex !== null && selection!.selected.includes(rowIndex) && "bg-primary/10"
         )}
         style={{ paddingLeft: depth * 12 + 4 }}
       >
         {rowIndex !== null && (
           <Checkbox
-            className="size-3.5 shrink-0"
+            className="size-4 shrink-0"
             checked={selection!.selected.includes(rowIndex)}
             onCheckedChange={() => selection!.onChange(toggleIndex(selection!.selected, rowIndex))}
             aria-label={`Select row ${rowIndex}`}
@@ -184,7 +184,7 @@ function TreeRow({
         )}
         {isRowsArray && (
           <Checkbox
-            className="size-3.5 shrink-0"
+            className="size-4 shrink-0"
             checked={allSelected}
             indeterminate={selection!.selected.length > 0 && !allSelected}
             onCheckedChange={(checked) =>
@@ -203,13 +203,13 @@ function TreeRow({
             aria-label={expanded ? "Collapse" : "Expand"}
           >
             {expanded ? (
-              <IconChevronDown className="size-3" />
+              <IconChevronDown className="size-4" />
             ) : (
-              <IconChevronRight className="size-3" />
+              <IconChevronRight className="size-4" />
             )}
           </button>
         ) : (
-          <span className="w-3" />
+          <span className="w-4" />
         )}
 
         <div
@@ -217,9 +217,9 @@ function TreeRow({
           onClick={() => onInsert?.(dragged)}
           className="flex min-w-0 flex-1 cursor-grab items-baseline gap-2 active:cursor-grabbing"
         >
-          <IconGripVertical className="size-3 shrink-0 self-center text-muted-foreground/0 transition-colors group-hover/row:text-muted-foreground/70" />
+          <IconGripVertical className="size-4 shrink-0 self-center text-muted-foreground/0 transition-colors group-hover/row:text-muted-foreground/70" />
           <span className="shrink-0 font-mono text-foreground">{label}</span>
-          <span className="shrink-0 font-mono text-[9px] text-muted-foreground/70 uppercase">
+          <span className="shrink-0 font-mono text-xs text-muted-foreground/70 uppercase">
             {declaredType ?? typeOf(value)}
           </span>
           <span className="truncate font-mono text-muted-foreground">{preview(value)}</span>
@@ -233,9 +233,9 @@ function TreeRow({
             e.stopPropagation();
             navigator.clipboard?.writeText(`{{ ${dragged} }}`);
           }}
-          className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 transition-opacity group-hover/row:opacity-100 hover:text-foreground"
+          className="shrink-0 rounded p-0 text-muted-foreground opacity-0 transition-opacity group-hover/row:opacity-100 hover:text-foreground"
         >
-          <IconCopy className="size-3" />
+          <IconCopy className="size-4" />
         </button>
       </div>
 
@@ -256,7 +256,7 @@ function TreeRow({
           ))}
           {words.length > 0 && kept.length === 0 && (
             <p
-              className="px-1 py-0.5 text-[10px] text-muted-foreground"
+              className="px-2 py-0 text-xs text-muted-foreground"
               style={{ paddingLeft: (depth + 1) * 12 + 4 }}
             >
               nothing matches
@@ -264,20 +264,20 @@ function TreeRow({
           )}
           {hidden > 0 && (
             <div
-              className="flex items-center gap-2 px-1 py-0.5 text-[10px] text-muted-foreground"
+              className="flex items-center gap-2 px-2 py-0 text-xs text-muted-foreground"
               style={{ paddingLeft: (depth + 1) * 12 + 4 }}
             >
               <button
                 type="button"
                 onClick={() => setShown((n) => n + ARRAY_PAGE)}
-                className="rounded border px-1.5 py-0.5 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                className="rounded border px-2 py-0 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
                 Show {Math.min(ARRAY_PAGE, hidden)} more
               </button>
               <button
                 type="button"
                 onClick={() => setShown(kept.length)}
-                className="rounded border px-1.5 py-0.5 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                className="rounded border px-2 py-0 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
                 Show all {kept.length}
               </button>
@@ -329,34 +329,34 @@ export function SchemaTree({
   );
 
   return (
-    <div className={cn("flex min-h-0 flex-col gap-1", className)}>
+    <div className={cn("flex min-h-0 flex-col gap-2", className)}>
       {filterable && (
         // Sticky: the tree scrolls inside its parent, and a filter box that
         // scrolls away is worse than none.
-        <div className="sticky top-0 z-10 shrink-0 bg-background pb-1">
+        <div className="sticky top-0 z-10 shrink-0 bg-background pb-2">
           <div className="relative">
-            <IconSearch className="pointer-events-none absolute top-1/2 left-1.5 size-3 -translate-y-1/2 text-muted-foreground" />
+            <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Filter fields and values"
-              className="h-6 w-full rounded-md border border-input bg-input/20 pr-5 pl-6 font-mono text-[10px] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 dark:bg-input/30"
+              className="h-6 w-full rounded-md border border-input bg-input/20 pr-6 pl-6 font-mono text-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 dark:bg-input/30"
             />
             {filter !== "" && (
               <button
                 type="button"
                 onClick={() => setFilter("")}
                 aria-label="Clear filter"
-                className="absolute top-1/2 right-1.5 -translate-y-1/2 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
-                <IconX className="size-3" />
+                <IconX className="size-4" />
               </button>
             )}
           </div>
         </div>
       )}
 
-      <div className="min-h-0 flex-1 rounded-md border p-1">
+      <div className="min-h-0 flex-1 rounded-md border p-2">
         <TreeRow
           label={rootLabel}
           value={value}

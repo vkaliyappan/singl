@@ -27,6 +27,7 @@ export type AppSettings = {
   bundleDestDir: string
   workspaceRoot: string
   updateDir: string
+  azureWikiUrl: string
 }
 
 export type UpdateInfo = {
@@ -55,11 +56,14 @@ export const getSettings = () => invoke<AppSettings>("settings_get")
 export const listEnvironments = () => invoke<EnvSetting[]>("environments_list")
 
 export const setAzurePatToken = (token: string) => invoke<void>("settings_azure_pat_set", { token })
+/** The Azure DevOps wiki the Azure Wiki page edits; empty clears it. */
+export const setAzureWikiUrl = (url: string) => invoke<void>("settings_azure_wiki_url_set", { url })
 export const setComparePaths = (twxRootPrefix: string, repoRootSubpath: string) =>
   invoke<void>("settings_compare_paths_set", { twxRootPrefix, repoRootSubpath })
 export const setBundleDirs = (bundleSrcDir: string, bundleDestDir: string) =>
   invoke<void>("settings_bundle_dirs_set", { bundleSrcDir, bundleDestDir })
-export const setWorkspaceRoot = (root: string) => invoke<void>("workspace_root_set", { root })
+/** Saves the workspace folder and creates the folders this build's modules use; returns those it made. */
+export const setWorkspaceRoot = (root: string) => invoke<string[]>("workspace_root_set", { root })
 
 // src-tauri/src/commands/updater.rs
 export const setUpdateDir = (dir: string) => invoke<void>("update_dir_set", { dir })

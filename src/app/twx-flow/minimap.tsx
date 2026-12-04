@@ -106,14 +106,14 @@ export function Minimap({
       onPointerDown={(e) => e.stopPropagation()}
       className={cn(
         "absolute right-4 bottom-4 z-20 flex flex-col overflow-hidden rounded-lg border bg-background/95 shadow-lg transition-all duration-200",
-        collapsed ? "h-8 w-8 items-center justify-center p-0" : "p-1.5",
+        collapsed ? "h-8 w-8 items-center justify-center p-0" : "p-2",
         className
       )}
     >
-      <div className={cn("flex items-center justify-between", !collapsed && "px-1 pb-1")}>
+      <div className={cn("flex items-center justify-between", !collapsed && "px-2 pb-2")}>
         {!collapsed && (
-          <div className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground">
-            <IconMap className="size-3.5" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+            <IconMap className="size-4" />
             <span>Navigator</span>
           </div>
         )}
@@ -130,7 +130,7 @@ export function Minimap({
           }}
           title={collapsed ? "Expand Minimap" : "Collapse Minimap"}
         >
-          {collapsed ? <IconMap className="size-4" /> : <IconMinus className="size-3.5" />}
+          {collapsed ? <IconMap className="size-4" /> : <IconMinus className="size-4" />}
         </Button>
       </div>
 

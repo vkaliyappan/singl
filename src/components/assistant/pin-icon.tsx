@@ -2,6 +2,7 @@ import {
   IconAdjustmentsHorizontal,
   IconAlertTriangle,
   IconBinaryTree,
+  IconBook,
   IconBox,
   IconBraces,
   IconCode,
@@ -15,7 +16,7 @@ import {
 
 /** Icon for a pinned reference by kind. */
 export function PinIcon({ kind, className }: { kind: string; className?: string }) {
-  const cls = className ?? "size-3 shrink-0 text-muted-foreground";
+  const cls = className ?? "size-4 shrink-0 text-muted-foreground";
   switch (kind) {
     case "service":
       return <IconCode className={cls} />;
@@ -37,6 +38,8 @@ export function PinIcon({ kind, className }: { kind: string; className?: string 
       return <IconAlertTriangle className={cls} />;
     case "script":
       return <IconTerminal2 className={cls} />;
+    case "wiki-page":
+      return <IconBook className={cls} />;
     case "mcp-resource":
       return <IconPlugConnected className={cls} />;
     default:

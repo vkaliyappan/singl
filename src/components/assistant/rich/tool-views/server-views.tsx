@@ -26,7 +26,7 @@ const rowsOf = (v: unknown): Row[] | null => (Array.isArray(v) && v.every(isReco
 
 function Grid<T>({ id, columns, rows, maxHeight = 340 }: { id: string; columns: GridColumn<T>[]; rows: T[]; maxHeight?: number }) {
   return (
-    <div className="my-1">
+    <div className="my-2">
       <DataGrid id={`chat-${id}`} columns={columns} rows={rows} maxHeight={maxHeight} pageSize={25} searchable={rows.length > 10} csvName={id} />
     </div>
   );
@@ -40,11 +40,11 @@ function Pill({ tone, children }: { tone: "ok" | "bad" | "warn" | "info" | "mute
     info: "bg-info/15 text-info",
     muted: "bg-muted text-muted-foreground",
   }[tone];
-  return <span className={cn("inline-flex h-5 items-center rounded px-1.5 text-[10px] font-semibold whitespace-nowrap", t)}>{children}</span>;
+  return <span className={cn("inline-flex h-6 items-center rounded px-2 text-xs font-semibold whitespace-nowrap", t)}>{children}</span>;
 }
 
 function Caption({ children }: { children: ReactNode }) {
-  return <p className="mb-1 text-[11px] text-muted-foreground">{children}</p>;
+  return <p className="mb-2 text-xs text-muted-foreground">{children}</p>;
 }
 
 // ---- logs ----
@@ -64,11 +64,11 @@ export function asLogRows(v: unknown) {
 
 export function LogsView({ rows }: { rows: Row[] }) {
   const columns: GridColumn<Row>[] = [
-    { key: "timestamp", label: "Time", kind: "date", width: 120, render: (r) => <span className="font-mono text-[11px] whitespace-nowrap">{typeof r.timestamp === "number" ? time(r.timestamp) : str(r.timestamp)}</span> },
+    { key: "timestamp", label: "Time", kind: "date", width: 120, render: (r) => <span className="font-mono text-xs whitespace-nowrap">{typeof r.timestamp === "number" ? time(r.timestamp) : str(r.timestamp)}</span> },
     { key: "level", label: "Level", kind: "text", width: 80, render: (r) => <Pill tone={LEVEL_TONE[str(r.level)] ?? "muted"}>{str(r.level) || "?"}</Pill> },
-    { key: "message", label: "Message", kind: "text", width: 420, render: (r) => <span className="font-mono text-[11px]">{str(r.message).split("\n")[0]}</span> },
+    { key: "message", label: "Message", kind: "text", width: 416, render: (r) => <span className="font-mono text-xs">{str(r.message).split("\n")[0]}</span> },
     { key: "origin", label: "Origin", kind: "text", width: 160 },
-    { key: "user", label: "User", kind: "text", width: 100, hidden: true },
+    { key: "user", label: "User", kind: "text", width: 96, hidden: true },
   ];
   return (
     <>
@@ -117,9 +117,9 @@ export function StreamListView({ value }: { value: Row }) {
     (rowsOf(list) ?? []).map((r) => ({ name: str(r.name), description: str(r.description), kind: label, system: !!r.system }));
   const rows = [...kind(value.streams, "Stream"), ...kind(value.valueStreams, "Value stream")];
   const columns: GridColumn<(typeof rows)[number]>[] = [
-    { key: "name", label: "Name", kind: "text", width: 260 },
-    { key: "kind", label: "Kind", kind: "text", width: 110 },
-    { key: "description", label: "Description", kind: "text", width: 300 },
+    { key: "name", label: "Name", kind: "text", width: 256 },
+    { key: "kind", label: "Kind", kind: "text", width: 112 },
+    { key: "description", label: "Description", kind: "text", width: 304 },
     { key: "system", label: "System", kind: "boolean", width: 80 },
   ];
   return <Grid id="streams" columns={columns} rows={rows} />;
@@ -137,10 +137,10 @@ export function NamedListView({ rows, id }: { rows: Row[]; id: string }) {
 export function ConnectorsView({ rows }: { rows: Row[] }) {
   const columns: GridColumn<Row>[] = [
     { key: "name", label: "Name", kind: "text", width: 240 },
-    { key: "kind", label: "Type", kind: "text", width: 110 },
-    { key: "enabled", label: "Enabled", kind: "text", width: 90, value: (r) => (r.enabled === false ? "No" : r.enabled === true ? "Yes" : "?"), render: (r) => <Pill tone={r.enabled === false ? "warn" : "ok"}>{r.enabled === false ? "Off" : "On"}</Pill> },
-    { key: "baseUrl", label: "Endpoint", kind: "text", width: 300 },
-    { key: "authType", label: "Auth", kind: "text", width: 100 },
+    { key: "kind", label: "Type", kind: "text", width: 112 },
+    { key: "enabled", label: "Enabled", kind: "text", width: 88, value: (r) => (r.enabled === false ? "No" : r.enabled === true ? "Yes" : "?"), render: (r) => <Pill tone={r.enabled === false ? "warn" : "ok"}>{r.enabled === false ? "Off" : "On"}</Pill> },
+    { key: "baseUrl", label: "Endpoint", kind: "text", width: 304 },
+    { key: "authType", label: "Auth", kind: "text", width: 96 },
   ];
   return <Grid id="connectors" columns={columns} rows={rows} />;
 }
@@ -148,9 +148,9 @@ export function ConnectorsView({ rows }: { rows: Row[] }) {
 export function SubscriptionsView({ rows }: { rows: Row[] }) {
   const columns: GridColumn<Row>[] = [
     { key: "name", label: "Subscription", kind: "text", width: 240 },
-    { key: "enabled", label: "Enabled", kind: "text", width: 90, value: (r) => (r.enabled ? "Yes" : "No"), render: (r) => <Pill tone={r.enabled ? "ok" : "muted"}>{r.enabled ? "On" : "Off"}</Pill> },
-    { key: "owner", label: "Owner", kind: "text", width: 220 },
-    { key: "inherited", label: "Inherited", kind: "boolean", width: 90 },
+    { key: "enabled", label: "Enabled", kind: "text", width: 88, value: (r) => (r.enabled ? "Yes" : "No"), render: (r) => <Pill tone={r.enabled ? "ok" : "muted"}>{r.enabled ? "On" : "Off"}</Pill> },
+    { key: "owner", label: "Owner", kind: "text", width: 224 },
+    { key: "inherited", label: "Inherited", kind: "boolean", width: 88 },
     {
       key: "events",
       label: "Listens to",
@@ -166,8 +166,8 @@ export function SubscriptionsView({ rows }: { rows: Row[] }) {
 export function SchedulersView({ rows }: { rows: Row[] }) {
   const columns: GridColumn<Row>[] = [
     { key: "name", label: "Thing", kind: "text", width: 280 },
-    { key: "template", label: "Template", kind: "text", width: 100 },
-    { key: "enabled", label: "Enabled", kind: "text", width: 90, value: (r) => (r.enabled === null ? "?" : r.enabled ? "Yes" : "No"), render: (r) => (r.enabled === null ? <Pill tone="muted">?</Pill> : <Pill tone={r.enabled ? "ok" : "muted"}>{r.enabled ? "On" : "Off"}</Pill>) },
+    { key: "template", label: "Template", kind: "text", width: 96 },
+    { key: "enabled", label: "Enabled", kind: "text", width: 88, value: (r) => (r.enabled === null ? "?" : r.enabled ? "Yes" : "No"), render: (r) => (r.enabled === null ? <Pill tone="muted">?</Pill> : <Pill tone={r.enabled ? "ok" : "muted"}>{r.enabled ? "On" : "Off"}</Pill>) },
     { key: "schedule", label: "Schedule", kind: "text", width: 200, value: (r) => (r.schedule ? str(r.schedule) : typeof r.intervalMs === "number" ? `every ${formatDuration(r.intervalMs)}` : "") },
     { key: "event", label: "Event", kind: "text", width: 120 },
   ];
@@ -179,10 +179,10 @@ export function SchedulersView({ rows }: { rows: Row[] }) {
 function Tile({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "ok" | "bad" | "warn" }) {
   const border = tone === "bad" ? "border-destructive/50 bg-destructive/5" : tone === "warn" ? "border-warning/50 bg-warning/5" : tone === "ok" ? "border-success/40 bg-success/5" : "bg-background/50";
   return (
-    <div className={cn("min-w-0 rounded-md border px-2.5 py-1.5", border)}>
-      <div className="text-[10.5px] text-muted-foreground">{label}</div>
+    <div className={cn("min-w-0 rounded-md border px-2 py-2", border)}>
+      <div className="text-xs text-muted-foreground">{label}</div>
       <div className="truncate text-sm font-semibold">{value}</div>
-      {sub && <div className="truncate text-[10.5px] text-muted-foreground">{sub}</div>}
+      {sub && <div className="truncate text-xs text-muted-foreground">{sub}</div>}
     </div>
   );
 }
@@ -202,8 +202,8 @@ export function HealthView({ ping, health }: { ping: Row; health: Row }) {
   const queue = Math.max(Number(p.eventQueue) || 0, Number(p.streamQueue) || 0, Number(p.valueStreamQueue) || 0);
   const up = ping.ok === true;
   return (
-    <div className="my-1 flex flex-col gap-2">
-      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+    <div className="my-2 flex flex-col gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Tile label="Status" value={up ? "Up" : "Down"} sub={typeof ping.latencyMs === "number" ? `${ping.latencyMs} ms` : undefined} tone={up ? "ok" : "bad"} />
         <Tile label="Version" value={str(p.softwareVersion) || "-"} sub={str(p.build) || undefined} />
         <Tile label="Uptime" value={typeof p.uptimeMs === "number" ? formatDuration(p.uptimeMs) : "-"} />
@@ -220,10 +220,10 @@ export function HealthView({ ping, health }: { ping: Row; health: Row }) {
       {typeof ping.error === "string" && ping.error && <p className="text-xs text-destructive">{ping.error}</p>}
       {errors.length > 0 && <p className="text-xs text-warning">{errors.join("; ")}</p>}
       {subs.length > 0 && (
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-2">
           {subs.map((s) => (
-            <span key={str(s.name)} title={str(s.description)} className="inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10.5px]">
-              <span className={cn("size-1.5 rounded-full", s.running ? "bg-success" : "bg-destructive")} />
+            <span key={str(s.name)} title={str(s.description)} className="inline-flex items-center gap-2 rounded border px-2 py-0 text-xs">
+              <span className={cn("size-2 rounded-full", s.running ? "bg-success" : "bg-destructive")} />
               {str(s.name)}
             </span>
           ))}
@@ -244,9 +244,9 @@ export function PermissionsView({ value }: { value: Row }) {
     (rowsOf(value[section]) ?? []).map((r) => ({ section: { runTime: "Run time", designTime: "Design time", visibility: "Visibility" }[section], ...r })),
   );
   const columns: GridColumn<Row>[] = [
-    { key: "section", label: "Section", kind: "text", width: 100 },
+    { key: "section", label: "Section", kind: "text", width: 96 },
     { key: "resource", label: "Applies to", kind: "text", width: 160, value: (r) => (r.resource === "*" ? "Inherited" : str(r.resource)) },
-    { key: "action", label: "Action", kind: "text", width: 130 },
+    { key: "action", label: "Action", kind: "text", width: 128 },
     { key: "principal", label: "Principal", kind: "text", width: 200, value: (r) => `${str(r.principal)} (${str(r.kind)})` },
     { key: "permitted", label: "Access", kind: "text", width: 80, value: (r) => (r.permitted ? "Allow" : "Deny"), render: (r) => <Pill tone={r.permitted ? "ok" : "bad"}>{r.permitted ? "Allow" : "Deny"}</Pill> },
   ];
@@ -268,8 +268,8 @@ export function VerdictView({ value }: { value: Row }) {
   const allowed = value.allowed === true;
   const groups = Array.isArray(value.userGroups) ? value.userGroups.map(str) : [];
   return (
-    <div className={cn("my-1 flex flex-col gap-1 rounded-md border p-2.5", allowed ? "border-success/30 bg-success/10" : "border-destructive/30 bg-destructive/10")}>
-      <div className={cn("flex items-center gap-1.5 text-sm font-semibold", allowed ? "text-success" : "text-destructive")}>
+    <div className={cn("my-2 flex flex-col gap-2 rounded-md border p-2", allowed ? "border-success/30 bg-success/10" : "border-destructive/30 bg-destructive/10")}>
+      <div className={cn("flex items-center gap-2 text-sm font-semibold", allowed ? "text-success" : "text-destructive")}>
         {allowed ? <IconShieldCheck className="size-4" /> : <IconX className="size-4" />}
         {allowed ? "Allowed" : "Denied"}
         <span className="text-xs font-normal text-muted-foreground">
@@ -278,7 +278,7 @@ export function VerdictView({ value }: { value: Row }) {
         </span>
       </div>
       <p className="text-xs">{str(value.explanation)}</p>
-      {groups.length > 0 && <p className="text-[11px] text-muted-foreground">Groups: {groups.join(", ")}</p>}
+      {groups.length > 0 && <p className="text-xs text-muted-foreground">Groups: {groups.join(", ")}</p>}
     </div>
   );
 }
@@ -295,18 +295,18 @@ export function asImportItems(v: unknown) {
 export function ImportItemsView({ items, note }: { items: Row[]; note?: string }) {
   const count = (s: string) => items.filter((i) => i.status === s).length;
   return (
-    <div className="my-1 flex flex-col gap-1.5">
+    <div className="my-2 flex flex-col gap-2">
       <Caption>
         {note ? `${note} · ` : ""}
         {count("new")} new, {count("changed")} changed, {count("unchanged")} unchanged{count("error") ? `, ${count("error")} errors` : ""}
       </Caption>
       <div className="flex flex-col divide-y rounded-md border text-xs">
         {items.map((i) => (
-          <div key={str(i.path)} className="px-2.5 py-1.5">
+          <div key={str(i.path)} className="px-2 py-2">
             <div className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate font-medium" title={str(i.path)}>
                 {str(i.name) || str(i.path).split("/").pop()}
-                {i.type ? <span className="ml-1.5 font-normal text-muted-foreground">{str(i.type)}</span> : null}
+                {i.type ? <span className="ml-2 font-normal text-muted-foreground">{str(i.type)}</span> : null}
               </span>
               <Pill tone={IMPORT_TONE[str(i.status)] ?? "muted"}>{{ new: "New", changed: "Changed", unchanged: "Unchanged", error: "Error" }[str(i.status)] ?? str(i.status)}</Pill>
             </div>
@@ -322,14 +322,14 @@ export function ImportResultView({ env, result }: { env: string; result: Row }) 
   const results = rowsOf(result.results) ?? [];
   const failed = results.filter((r) => !r.ok).length;
   return (
-    <div className="my-1 flex flex-col gap-1.5">
+    <div className="my-2 flex flex-col gap-2">
       <Caption>
         {env ? `${env}: ` : ""}
         {results.length - failed} imported{failed ? `, ${failed} failed` : ""} · backed up {num(result.backedUp)} to {str(result.backupDir)}
       </Caption>
       <div className="flex flex-col divide-y rounded-md border text-xs">
         {results.map((r) => (
-          <div key={str(r.path)} className="flex items-start gap-2 px-2.5 py-1.5">
+          <div key={str(r.path)} className="flex items-start gap-2 px-2 py-2">
             <Pill tone={r.ok ? "ok" : "bad"}>{r.ok ? "Imported" : "Failed"}</Pill>
             <div className="min-w-0 flex-1">
               <p className="truncate">{str(r.path).split("/").pop()}</p>
@@ -371,10 +371,10 @@ export function DepGraphView({ graph }: { graph: DepGraph }) {
   const list = (title: string, items: [string, Set<string>][]) =>
     items.length > 0 && (
       <div className="min-w-0 flex-1">
-        <div className="mb-0.5 text-[11px] font-medium">
+        <div className="mb-0 text-xs font-medium">
           {title} <span className="text-muted-foreground">({items.length})</span>
         </div>
-        <ul className="max-h-40 overflow-auto text-[11px]">
+        <ul className="max-h-40 overflow-auto text-xs">
           {items.slice(0, 40).map(([n, kinds]) => (
             <li key={n} className="truncate" title={`${n} · ${[...kinds].join(", ")}`}>
               {n} <span className="text-muted-foreground">{[...kinds].slice(0, 4).join(", ")}</span>
@@ -384,13 +384,13 @@ export function DepGraphView({ graph }: { graph: DepGraph }) {
       </div>
     );
   return (
-    <div className="my-1 flex flex-col gap-1.5">
+    <div className="my-2 flex flex-col gap-2">
       <Caption>
         {centre ? `${centre.type}:${centre.name} · ` : ""}
         {graph.nodes.length} entities, {graph.edges.length} references{graph.truncated ? " (truncated)" : ""}
       </Caption>
       {source && <MermaidBlock source={source} />}
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-4">
         {list("Uses", uses)}
         {list("Used by", usedBy)}
       </div>
@@ -405,9 +405,9 @@ export function asDepNodes(v: unknown) {
 export function UnusedView({ value }: { value: Row }) {
   const rows = rowsOf(value.nodes) ?? [];
   const columns: GridColumn<Row>[] = [
-    { key: "name", label: "Entity", kind: "text", width: 300 },
-    { key: "type", label: "Type", kind: "text", width: 130 },
-    { key: "file", label: "File", kind: "text", width: 300, hidden: true },
+    { key: "name", label: "Entity", kind: "text", width: 304 },
+    { key: "type", label: "Type", kind: "text", width: 128 },
+    { key: "file", label: "File", kind: "text", width: 304, hidden: true },
   ];
   return (
     <>
@@ -431,9 +431,9 @@ export function CallersView({ value }: { value: Row }) {
     via: str(c.via),
   }));
   const columns: GridColumn<(typeof rows)[number]>[] = [
-    { key: "caller", label: "Caller", kind: "text", width: 300 },
+    { key: "caller", label: "Caller", kind: "text", width: 304 },
     { key: "fromMember", label: "From service", kind: "text", width: 160 },
-    { key: "kind", label: "Kind", kind: "text", width: 90 },
+    { key: "kind", label: "Kind", kind: "text", width: 88 },
     { key: "via", label: "Via", kind: "text", width: 200 },
   ];
   return (
@@ -457,8 +457,8 @@ export function SuiteRunView({ value }: { value: Row }) {
   const failed = rows.filter((r) => !r.passed).length;
   const columns: GridColumn<Row>[] = [
     { key: "passed", label: "Result", kind: "text", width: 80, value: (r) => (r.passed ? "Pass" : "Fail"), render: (r) => (r.passed ? <IconCheck className="size-4 text-success" aria-label="passed" /> : <IconX className="size-4 text-destructive" aria-label="failed" />) },
-    { key: "case", label: "Case", kind: "text", width: 220 },
-    { key: "env", label: "Env", kind: "text", width: 100 },
+    { key: "case", label: "Case", kind: "text", width: 224 },
+    { key: "env", label: "Env", kind: "text", width: 96 },
     { key: "durationMs", label: "Time", kind: "number", width: 80, render: (r) => (typeof r.durationMs === "number" ? (r.durationMs < 1000 ? `${r.durationMs} ms` : `${(r.durationMs / 1000).toFixed(1)} s`) : "") },
     {
       key: "detail",
@@ -499,16 +499,16 @@ export function DriftView({ value }: { value: Row }) {
     group("different", "Different", "text-destructive"),
   ];
   const stat = (label: string, n: unknown, tone = "") => (
-    <div className="min-w-24 rounded-md border bg-background/50 px-2.5 py-1.5">
+    <div className="min-w-24 rounded-md border bg-background/50 px-2 py-2">
       <div className={cn("text-base font-semibold", tone)}>{num(n)}</div>
-      <div className="text-[10.5px] text-muted-foreground">{label}</div>
+      <div className="text-xs text-muted-foreground">{label}</div>
     </div>
   );
   const warnings = Array.isArray(value.warnings) ? value.warnings.map(str) : [];
   return (
-    <div className="my-1 flex flex-col gap-2">
+    <div className="my-2 flex flex-col gap-2">
       <Caption>{str(value.summary)}</Caption>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {groups.map((g) => stat(g.title, g.count, g.tone))}
         {stat("Same", value.same, "text-success")}
         {Number(value.notCompared) > 0 && stat("Not compared", value.notCompared)}
@@ -517,10 +517,10 @@ export function DriftView({ value }: { value: Row }) {
         (g) =>
           g.count > 0 && (
             <details key={g.key} open={g.key === "different"} className="rounded-md border text-xs">
-              <summary className="cursor-pointer px-2.5 py-1.5 font-medium">
+              <summary className="cursor-pointer px-2 py-2 font-medium">
                 {g.title} <span className="text-muted-foreground">({g.count})</span>
               </summary>
-              <ul className="max-h-48 overflow-auto border-t px-2.5 py-1.5 text-[11px]">
+              <ul className="max-h-48 overflow-auto border-t px-2 py-2 text-xs">
                 {g.shown.map((n) => (
                   <li key={n} className="truncate" title={n}>
                     {n}
@@ -531,7 +531,7 @@ export function DriftView({ value }: { value: Row }) {
             </details>
           ),
       )}
-      {warnings.length > 0 && <p className="text-[11px] text-warning">{warnings.length} warnings, e.g. {warnings[0]}</p>}
+      {warnings.length > 0 && <p className="text-xs text-warning">{warnings.length} warnings, e.g. {warnings[0]}</p>}
     </div>
   );
 }
@@ -545,9 +545,9 @@ export function asUndoList(v: unknown) {
 
 export function UndoListView({ rows }: { rows: Row[] }) {
   const columns: GridColumn<Row>[] = [
-    { key: "createdAt", label: "When", kind: "date", width: 150, render: (r) => <span className="whitespace-nowrap">{typeof r.createdAt === "number" ? new Date(r.createdAt < 1e12 ? r.createdAt * 1000 : r.createdAt).toLocaleString() : ""}</span> },
+    { key: "createdAt", label: "When", kind: "date", width: 152, render: (r) => <span className="whitespace-nowrap">{typeof r.createdAt === "number" ? new Date(r.createdAt < 1e12 ? r.createdAt * 1000 : r.createdAt).toLocaleString() : ""}</span> },
     { key: "tool", label: "Tool", kind: "text", width: 160 },
-    { key: "paths", label: "Paths", kind: "text", width: 380, truncate: false, value: (r) => (Array.isArray(r.paths) ? r.paths.map(str).join("\n") : "") },
+    { key: "paths", label: "Paths", kind: "text", width: 384, truncate: false, value: (r) => (Array.isArray(r.paths) ? r.paths.map(str).join("\n") : "") },
     { key: "callId", label: "Call id", kind: "text", width: 160, hidden: true },
   ];
   return (

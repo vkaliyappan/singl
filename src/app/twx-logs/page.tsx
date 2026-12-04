@@ -262,7 +262,7 @@ export default function TwxLogsPage() {
         : ""
 
   return (
-    <div className="flex flex-col gap-5 p-8">
+    <div className="flex flex-col gap-6 p-8">
       <PageHeader
         title="ThingWorx logs"
         description="Search a server's logs, or tail them live."
@@ -356,7 +356,7 @@ export default function TwxLogsPage() {
       </form>
 
       {error && (
-        <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-3 text-xs text-destructive">
+        <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-4 text-xs text-destructive">
           {error}
         </p>
       )}

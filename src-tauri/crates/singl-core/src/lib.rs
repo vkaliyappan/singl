@@ -10,9 +10,12 @@ pub mod db;
 pub mod error;
 pub mod flow;
 pub mod jobs;
+pub mod modules;
 pub mod repo;
 pub mod twx;
 pub mod uitest;
+pub mod wc;
+pub mod wiki;
 pub mod workspace;
 
 pub use error::{CoreError, Result};

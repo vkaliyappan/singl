@@ -92,7 +92,7 @@ export function PropertyPanel({ value }: { value: unknown }) {
 
   const columns = useMemo<GridColumn<PropRow>[]>(
     () => [
-      { key: "name", label: "Name", kind: "text", width: 220, render: (r) => <span className="font-mono">{r.name}</span> },
+      { key: "name", label: "Name", kind: "text", width: 224, render: (r) => <span className="font-mono">{r.name}</span> },
       {
         key: "value",
         label: "Value",
@@ -106,28 +106,28 @@ export function PropertyPanel({ value }: { value: unknown }) {
         key: "type",
         label: "Type",
         kind: "text",
-        width: 100,
+        width: 96,
         value: (r) => r.baseType ?? inferType(r.value),
         render: (r) => (
-          <span className="text-[10px] text-muted-foreground uppercase">{r.baseType ?? inferType(r.value)}</span>
+          <span className="text-xs text-muted-foreground uppercase">{r.baseType ?? inferType(r.value)}</span>
         ),
       },
       {
         key: "quality",
         label: "Quality",
         kind: "text",
-        width: 90,
+        width: 88,
         hidden: !rows?.some((r) => r.quality),
         render: (r) =>
           r.quality ? (
-            <span className={cn("rounded px-1 text-[9.5px] leading-4", qualityClass(r.quality))}>{r.quality}</span>
+            <span className={cn("rounded px-2 text-xs leading-4", qualityClass(r.quality))}>{r.quality}</span>
           ) : null,
       },
       {
         key: "time",
         label: "Time",
         kind: "date",
-        width: 110,
+        width: 112,
         hidden: !rows?.some((r) => r.time !== undefined),
         render: (r) => {
           const ms = r.time === undefined ? NaN : typeof r.time === "number" ? r.time : Date.parse(r.time);

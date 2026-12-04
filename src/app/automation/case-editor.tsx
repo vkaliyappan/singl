@@ -54,7 +54,7 @@ const showValue = (v: unknown) => (typeof v === "string" ? v : v === undefined |
 function AssertionRow({ a, onChange, onRemove }: { a: Assertion; onChange: (a: Assertion) => void; onRemove: () => void }) {
   const num = (v: string) => Number(v) || 0
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-2">
       <NativeSelect value={a.type} onChange={(e) => onChange(blank[e.target.value as Assertion["type"]])}>
         {KINDS.map(([k, label]) => (
           <NativeSelectOption key={k} value={k}>
@@ -150,7 +150,7 @@ export function CaseEditor({
   const setAssertion = (i: number, a: Assertion) => onChange({ ...value, assertions: value.assertions.map((x, j) => (j === i ? a : x)) })
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border bg-card p-3">
+    <div className="flex flex-col gap-4 rounded-xl border bg-card p-4">
       <div className="flex items-end gap-2">
         <Field label="Case name" className="flex-1">
           <Input value={value.name} onChange={(e) => onChange({ ...value, name: e.target.value })} />
@@ -199,8 +199,8 @@ export function CaseEditor({
         />
         {inputError && <span className="text-destructive">{inputError}</span>}
       </Field>
-      <div className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-medium text-muted-foreground">Assertions (all must pass; none means “succeeds”)</span>
+      <div className="flex flex-col gap-2">
+        <span className="text-xs font-medium text-muted-foreground">Assertions (all must pass; none means “succeeds”)</span>
         {value.assertions.map((a, i) => (
           <AssertionRow
             key={i}
@@ -218,8 +218,8 @@ export function CaseEditor({
           <IconPlus /> Add assertion
         </Button>
       </div>
-      <div className="flex flex-col gap-1">
-        <span className="text-[11px] font-medium text-muted-foreground">Only on environments (none = all the suite runs on)</span>
+      <div className="flex flex-col gap-2">
+        <span className="text-xs font-medium text-muted-foreground">Only on environments (none = all the suite runs on)</span>
         <EnvPicker envs={envs} value={value.envs} onChange={(next) => onChange({ ...value, envs: next })} />
       </div>
     </div>

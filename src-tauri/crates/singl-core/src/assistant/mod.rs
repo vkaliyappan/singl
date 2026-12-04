@@ -18,9 +18,11 @@ pub mod files;
 pub mod mcp;
 pub mod memory;
 pub mod prompt;
+pub mod quick;
 pub mod providers;
 pub mod runner;
 pub mod settings;
+pub mod sign_in;
 pub mod skills;
 pub mod snapshots;
 pub mod store;
@@ -90,6 +92,10 @@ const SERVER_TOOLS: &[&str] = &[
   "automation_run_suite",
   // Saves locally, but the schedule later runs services or flows unattended.
   "automation_schedule_upsert",
+  // Change the Azure DevOps wiki.
+  "wiki_publish",
+  "wiki_move_page",
+  "wiki_delete_page",
 ];
 
 pub fn scope_of(tool: &str) -> ToolScope {
@@ -161,6 +167,8 @@ impl ToolOutcome {
 }
 const APPROVAL_TIMEOUT: Duration = Duration::from_secs(600);
 const UI_TIMEOUT: Duration = Duration::from_secs(30);
+/// Page actions can send a request and wait for its answer (a slow REST call, a service run).
+const UI_ACTION_TIMEOUT: Duration = Duration::from_secs(300);
 
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -285,7 +293,8 @@ impl Assistant {
     }
     let (request_id, rx) = self.ui.open();
     self.emit(AssistantEvent::UiRequest { request_id: request_id.clone(), action: action.into(), args });
-    match tokio::time::timeout(UI_TIMEOUT, rx).await {
+    let wait = if action == "action" { UI_ACTION_TIMEOUT } else { UI_TIMEOUT };
+    match tokio::time::timeout(wait, rx).await {
       Ok(Ok(Ok(value))) => Ok(value),
       Ok(Ok(Err(message))) => Err(CoreError::Invalid(message)),
       _ => {
@@ -322,12 +331,15 @@ impl Assistant {
       Some(chat) => self.turn_mode(Some(chat)),
       None => self.settings().await?.external_modes(),
     };
+    // Some tools ask every time, whatever the mode: the user decides each one.
+    let always_ask = tools::ALWAYS_ASK.contains(&name);
     match modes.for_tool(name) {
-      ApprovalMode::Auto => return Ok(true),
+      ApprovalMode::Auto if !always_ask => return Ok(true),
+      ApprovalMode::Auto => {}
       ApprovalMode::ReadOnly => {
         return Err(CoreError::Invalid(match scope_of(name) {
           ToolScope::Server => {
-            format!("{name} runs or changes things on the ThingWorx server, which is read-only for this message.")
+            format!("{name} runs or changes things on a server (ThingWorx or Azure DevOps), which is read-only for this message.")
           }
           ToolScope::Local => format!("{name} changes things, and this message is in read-only mode."),
         }));
@@ -335,7 +347,7 @@ impl Assistant {
       ApprovalMode::Ask => {}
     }
     let key = Self::allow_key(meta);
-    if self.allow_all.lock().unwrap_or_else(|e| e.into_inner()).contains(&key) {
+    if !always_ask && self.allow_all.lock().unwrap_or_else(|e| e.into_inner()).contains(&key) {
       return Ok(true);
     }
     if risk == Risk::Write && self.settings().await?.auto_approve_writes {
@@ -370,7 +382,7 @@ impl Assistant {
       self.emit(AssistantEvent::ApprovalResolved { request_id, approved: false });
       return Ok(false);
     };
-    if answer.approved && answer.always {
+    if answer.approved && answer.always && !always_ask {
       self.allow_all.lock().unwrap_or_else(|e| e.into_inner()).insert(key);
     }
     Ok(answer.approved)
@@ -409,6 +421,7 @@ impl Assistant {
         }
       }
     }
+    servers.retain(|s| crate::modules::mcp_command_in_build(&s.command));
     self.attach_sign_ins(&settings, &mut servers).await;
     for t in self.transient_mcp.lock().unwrap_or_else(|e| e.into_inner()).iter() {
       servers.retain(|s| s.name != t.name);
@@ -503,7 +516,11 @@ impl Assistant {
       self.tools.iter().filter(|t| external || !t.spec.external_only).map(|t| t.spec.clone()).collect();
     self.mcp_clients.sync_roots(&self.mcp_roots().await).await;
     match self.mcp_servers().await {
-      Ok(servers) => specs.extend(self.mcp_clients.tools(&servers).await),
+      Ok(servers) => {
+        specs.extend(self.mcp_clients.tools(&servers).await);
+        // Servers that want a sign-in get a tool that asks the user for it.
+        specs.extend(self.mcp_sign_in_specs(&servers).await);
+      }
       Err(e) => log_warn(&format!("assistant: MCP servers unavailable: {e}")),
     }
     // Outside clients only see the changes their modes allow.
@@ -650,6 +667,9 @@ impl Assistant {
 
   /// The risk of one call. `run_ui_action` takes the risk the page declared.
   fn risk_of(&self, name: &str, args: &Value, fallback: Risk) -> Risk {
+    if name == "wc_call" {
+      return tools::windchill::call_risk(args);
+    }
     if name == "run_ui_action" {
       let action = args.get("action").and_then(Value::as_str).unwrap_or_default();
       return self.context.get().actions.iter().find(|a| a.name == action).map(|a| a.risk).unwrap_or(Risk::Write);
@@ -728,6 +748,12 @@ impl Assistant {
       }
       return (tool.handler)(self.clone(), args, meta.clone()).await;
     }
+    if let Some(server) = name.strip_suffix(sign_in::MCP_SIGN_IN_SUFFIX) {
+      let servers = self.mcp_servers().await?;
+      if servers.iter().any(|s| s.name == server && !s.url.is_empty()) {
+        return self.mcp_sign_in_tool(server, &servers, meta).await;
+      }
+    }
     if name.contains("__") {
       let servers = self.mcp_servers().await?;
       let risk = self.mcp_clients.risk_for(&servers, name).await;
@@ -735,9 +761,41 @@ impl Assistant {
         return Err(CoreError::Invalid("The user declined this action.".into()));
       }
       let timeout = self.settings().await?.tool_timeout();
-      return self.mcp_clients.call_in(&servers, name, args, timeout, meta.chat_id.as_deref()).await;
+      let first = self.mcp_clients.call_in(&servers, name, args.clone(), timeout, meta.chat_id.as_deref()).await;
+      // An expired or missing OAuth sign-in: ask for it in the chat, then try once more.
+      let server = name.split("__").next().unwrap_or_default();
+      let http = servers.iter().any(|s| s.name == server && !s.url.is_empty());
+      if let Err(e) = &first {
+        let unauthorized = sign_in::is_auth_error(&e.to_string())
+          || self.mcp_servers_needing_sign_in(&servers).await.iter().any(|s| s == server);
+        if http && unauthorized {
+          let why = format!("{name} was turned away: {e}");
+          if self.mcp_ask_sign_in(server, meta.chat_id.clone(), &why).await {
+            let servers = self.mcp_servers().await?;
+            return self.mcp_clients.call_in(&servers, name, args, timeout, meta.chat_id.as_deref()).await;
+          }
+          return Err(CoreError::Invalid(format!("{e} (the user did not sign in to {server})")));
+        }
+      }
+      return first;
     }
     Err(CoreError::Invalid(format!("Unknown tool \"{name}\".")))
+  }
+
+  /// `<server>__sign_in`: shows the card, then reports the tools that opened up.
+  async fn mcp_sign_in_tool(self: &Arc<Self>, server: &str, servers: &[McpServerConfig], meta: &CallMeta) -> Result<String> {
+    let needs = self.mcp_servers_needing_sign_in(servers).await.iter().any(|s| s == server);
+    if needs && !self.mcp_ask_sign_in(server, meta.chat_id.clone(), "Its tools need you to sign in first.").await {
+      return Err(CoreError::Invalid(format!("The user did not sign in to {server}.")));
+    }
+    let servers = self.mcp_servers().await?;
+    let prefix = format!("{server}__");
+    let names: Vec<String> =
+      self.mcp_clients.tools(&servers).await.into_iter().filter(|t| t.name.starts_with(&prefix)).map(|t| t.name).collect();
+    if names.is_empty() {
+      return Err(CoreError::Invalid(format!("Signed in, but {server} still offers no tools. Check it under Settings → AI → MCP.")));
+    }
+    Ok(format!("Signed in to {server}. Its tools (call them with tools_call): {}", names.join(", ")))
   }
 
   // ---- turns ----------------------------------------------------------------
@@ -896,6 +954,8 @@ mod tests {
     assert!(!a.permit("x", &input, Risk::Write, &meta("c1")).await.unwrap());
     a.set_turn_mode("c1", Some(TurnModes::same(ApprovalMode::Auto)));
     assert!(a.permit("x", &input, Risk::Destructive, &meta("c1")).await.unwrap());
+    // A commit asks even in Auto; with no UI to ask, it is declined.
+    assert!(!a.permit("repo_commit", &input, Risk::Destructive, &meta("c1")).await.unwrap());
     // Local changes run, the server is read-only: a service call is refused and not offered.
     a.set_turn_mode("c1", Some(TurnModes { local: ApprovalMode::Auto, server: ApprovalMode::ReadOnly }));
     assert!(a.permit("entity_write", &input, Risk::Write, &meta("c1")).await.unwrap());

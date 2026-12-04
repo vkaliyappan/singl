@@ -221,7 +221,12 @@ pub async fn assistant_mcp_restart(state: State<'_, AppState>, name: String) -> 
 #[tauri::command]
 pub async fn assistant_mcp_profiles_get(state: State<'_, AppState>) -> IpcResult<Value> {
   let profiles = state.assistant.settings().await?.mcp_profiles;
-  Ok(serde_json::json!({ "profiles": profiles, "groups": singl_core::assistant::mcp::profiles::GROUPS }))
+  // Only groups that still have tools in this build (an edition drops some).
+  use singl_core::assistant::mcp::profiles::{GROUPS, group_of};
+  let tools = singl_core::assistant::tools::builtin();
+  let groups: Vec<&str> =
+    GROUPS.iter().copied().filter(|g| matches!(*g, "mcp" | "other") || tools.iter().any(|t| group_of(&t.spec.name) == *g)).collect();
+  Ok(serde_json::json!({ "profiles": profiles, "groups": groups }))
 }
 
 #[tauri::command]
@@ -312,6 +317,12 @@ pub async fn assistant_mcp_prompt_get(
   Ok(state.assistant.mcp_clients.get_prompt(&server, &name, arguments.unwrap_or_default()).await?)
 }
 
+/// Answers a `signInRequest` event: `ok` once the user signed in, false when they cancelled.
+#[tauri::command]
+pub fn assistant_sign_in_reply(state: State<'_, AppState>, request_id: String, ok: bool) -> bool {
+  state.assistant.sign_in_reply(&request_id, ok)
+}
+
 /// Answers an `elicitationRequest` event; `action` is `accept`, `decline` or `cancel`.
 #[tauri::command]
 pub fn assistant_mcp_elicit_reply(state: State<'_, AppState>, request_id: String, action: String, content: Option<Value>) -> bool {
@@ -348,4 +359,11 @@ pub async fn assistant_memory_update(
 #[tauri::command]
 pub async fn assistant_memory_delete(state: State<'_, AppState>, id: String) -> IpcResult<()> {
   Ok(singl_core::assistant::memory::delete(&state.assistant.pool().await, &id).await?)
+}
+
+// ---- Quick ask: one prompt to the default model, outside any chat ----------
+
+#[tauri::command]
+pub async fn assistant_quick(state: State<'_, AppState>, system: String, prompt: String) -> IpcResult<String> {
+  Ok(state.assistant.quick_text(&system, &prompt).await?)
 }

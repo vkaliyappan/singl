@@ -152,14 +152,14 @@ function buildSpec(raw: unknown): Spec | string {
   };
 }
 
-const tick = { fontSize: 10, fill: "var(--muted-foreground)" };
+const tick = { fontSize: 12, fill: "var(--muted-foreground)" };
 const tooltipStyle = {
   contentStyle: {
     background: "var(--popover)",
     color: "var(--foreground)",
     border: "1px solid var(--border)",
     borderRadius: 6,
-    fontSize: 11,
+    fontSize: 12,
     padding: "4px 8px",
   },
   itemStyle: { color: "var(--foreground)", padding: 0 },
@@ -234,7 +234,7 @@ function Plot({ s }: { s: Spec }) {
   const grid = <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />;
   const tip = <Tooltip formatter={fmt} {...tooltipStyle} />;
   const legend = s.ys.length > 1 && (
-    <Legend wrapperStyle={{ fontSize: 11 }} iconSize={8} />
+    <Legend wrapperStyle={{ fontSize: 12 }} iconSize={8} />
   );
   const stack = s.stacked ? "a" : undefined;
   const margin = { top: 4, right: 8, bottom: 0, left: 0 };
@@ -378,7 +378,7 @@ function Plot({ s }: { s: Spec }) {
       return (
         <PieChart>
           {tip}
-          <Legend wrapperStyle={{ fontSize: 11 }} iconSize={8} />
+          <Legend wrapperStyle={{ fontSize: 12 }} iconSize={8} />
           <Pie
             data={s.data.map((r) => ({ name: String(r[s.x]), value: Number(r[s.ys[0]]) || 0 }))}
             dataKey="value"
@@ -412,12 +412,12 @@ export function ChartBlock({ source }: { source: string }) {
 
   const s = parsed.value;
   return (
-    <div className="my-2 rounded-md border bg-card p-2.5 text-xs text-foreground">
+    <div className="my-2 rounded-md border bg-card p-2 text-xs text-foreground">
       {(s.title || s.description) && (
         <div className="mb-2">
-          {s.title && <div className="text-[13px] font-medium">{s.title}</div>}
+          {s.title && <div className="text-sm font-medium">{s.title}</div>}
           {s.description && (
-            <div className="text-[11px] text-muted-foreground">{s.description}</div>
+            <div className="text-xs text-muted-foreground">{s.description}</div>
           )}
         </div>
       )}

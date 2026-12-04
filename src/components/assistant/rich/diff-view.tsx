@@ -73,7 +73,7 @@ function FoldRow({ n, onClick }: { n: number; onClick: () => void }) {
         <button
           type="button"
           onClick={onClick}
-          className="w-full bg-muted/50 px-2 py-0.5 text-left text-[10.5px] text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="w-full bg-muted/50 px-2 py-0 text-left text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           ⋯ {n} unchanged lines
         </button>
@@ -83,7 +83,7 @@ function FoldRow({ n, onClick }: { n: number; onClick: () => void }) {
 }
 
 const Num = ({ v }: { v?: number }) => (
-  <td className="w-9 min-w-9 px-1 text-right text-muted-foreground/70 select-none">{v ?? ""}</td>
+  <td className="w-10 min-w-10 px-2 text-right text-muted-foreground/70 select-none">{v ?? ""}</td>
 );
 
 function Unified({ items, open, setOpen }: { items: Item[]; open: Set<number>; setOpen: SetOpen }) {
@@ -91,8 +91,8 @@ function Unified({ items, open, setOpen }: { items: Item[]; open: Set<number>; s
     <tr key={key} className={ROW_BG[r.kind]}>
       <Num v={r.o} />
       <Num v={r.n} />
-      <td className="w-3 text-center text-muted-foreground select-none">{MARK[r.kind]}</td>
-      <td className="pr-3 whitespace-pre">{r.text || " "}</td>
+      <td className="w-4 text-center text-muted-foreground select-none">{MARK[r.kind]}</td>
+      <td className="pr-4 whitespace-pre">{r.text || " "}</td>
     </tr>
   );
   return (
@@ -139,15 +139,15 @@ function Split({ items, open, setOpen }: { items: Item[]; open: Set<number>; set
   const cell = (r: Row | undefined, num?: number) => (
     <>
       <Num v={r ? num : undefined} />
-      <td className={cn("pr-3 whitespace-pre", r && ROW_BG[r.kind])}>{r ? r.text || " " : ""}</td>
+      <td className={cn("pr-4 whitespace-pre", r && ROW_BG[r.kind])}>{r ? r.text || " " : ""}</td>
     </>
   );
   return (
     <table className="w-full table-fixed border-collapse">
       <colgroup>
-        <col className="w-9" />
+        <col className="w-10" />
         <col />
-        <col className="w-9" />
+        <col className="w-10" />
         <col />
       </colgroup>
       <tbody>
@@ -218,13 +218,13 @@ export function DiffView({
 
   return (
     <div className="my-2 overflow-hidden rounded-md border bg-card text-xs">
-      <div className="flex items-center gap-2 border-b bg-muted/40 px-2 py-1">
-        <span className="min-w-0 flex-1 truncate font-mono text-[11px]" title={path}>
+      <div className="flex items-center gap-2 border-b bg-muted/40 px-2 py-2">
+        <span className="min-w-0 flex-1 truncate font-mono text-xs" title={path}>
           {path ?? "diff"}
         </span>
-        {label && <span className="rounded bg-muted px-1 text-[10px] text-muted-foreground">{label}</span>}
+        {label && <span className="rounded bg-muted px-2 text-xs text-muted-foreground">{label}</span>}
         {data && (
-          <span className="shrink-0 font-mono text-[10.5px]">
+          <span className="shrink-0 font-mono text-xs">
             <span className="text-success">+{data.add}</span>{" "}
             <span className="text-destructive">−{data.del}</span>
           </span>
@@ -235,7 +235,7 @@ export function DiffView({
             aria-pressed={split}
             onClick={() => setSplit((v) => !v)}
             className={cn(
-              "rounded px-1.5 py-0.5 text-[10.5px] text-muted-foreground hover:text-foreground",
+              "rounded px-2 py-0 text-xs text-muted-foreground hover:text-foreground",
               split && "bg-muted text-foreground",
             )}
           >
@@ -247,9 +247,9 @@ export function DiffView({
           aria-label="Copy modified text"
           title="Copy modified"
           onClick={copy}
-          className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+          className="rounded p-0 text-muted-foreground hover:text-foreground"
         >
-          {copied ? <IconCheck className="size-3.5" /> : <IconCopy className="size-3.5" />}
+          {copied ? <IconCheck className="size-4" /> : <IconCopy className="size-4" />}
         </button>
       </div>
       {same ? (
@@ -261,7 +261,7 @@ export function DiffView({
           {(modified.length / 1024).toFixed(0)} KB).
         </div>
       ) : (
-        <div className="overflow-auto font-mono text-[11px] leading-[1.45]" style={{ maxHeight }}>
+        <div className="overflow-auto font-mono text-xs leading-[1.45]" style={{ maxHeight }}>
           {split ? (
             <Split items={data.items} open={open} setOpen={setOpen} />
           ) : (
@@ -284,7 +284,7 @@ function patchClass(line: string): string {
 export function PatchView({ source }: { source: string }) {
   const lines = (source ?? "").replace(/\n$/, "").split("\n");
   return (
-    <div className="my-2 overflow-auto rounded-md border bg-card font-mono text-[11px] leading-[1.45]">
+    <div className="my-2 overflow-auto rounded-md border bg-card font-mono text-xs leading-[1.45]">
       {lines.map((l, i) => (
         <div key={i} className={cn("px-2 whitespace-pre", patchClass(l))}>
           {l || " "}

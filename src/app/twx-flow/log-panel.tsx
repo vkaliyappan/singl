@@ -30,13 +30,13 @@ const MIN_H = 160;
 
 /** Icon tile per node kind — the same vocabulary the cards on the board use. */
 function KindIcon({ node, state }: { node: FlowNode; state?: NodeRunState }) {
-  if (state?.status === "running") return <Spinner className="size-3.5" />;
+  if (state?.status === "running") return <Spinner className="size-4" />;
   // A lookup, not a call: the lint rule reads a called component as one built
   // during render. A graph may name a provider this build has never heard of,
   // so the kind's own icon backs the lookup up rather than rendering undefined.
   const Icon =
     node.kind === "agent" ? (AGENT_ICON[node.provider] ?? KIND_ICON.agent) : KIND_ICON[node.kind];
-  return <Icon className="size-3.5" />;
+  return <Icon className="size-4" />;
 }
 
 const STATUS_TEXT: Record<string, string> = {
@@ -238,7 +238,7 @@ export function LogPanel({
           role="separator"
           aria-orientation="horizontal"
           aria-label="Resize logs"
-          className="absolute inset-x-0 -top-1 z-10 h-2 cursor-ns-resize"
+          className="absolute inset-x-0 -top-2 z-10 h-2 cursor-ns-resize"
           onPointerDown={(e) => {
             e.preventDefault();
             drag.current = {
@@ -258,7 +258,7 @@ export function LogPanel({
         role="button"
         tabIndex={0}
         aria-expanded={open}
-        className="flex h-[34px] shrink-0 cursor-pointer items-center gap-2 px-3 select-none hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none focus-visible:ring-inset"
+        className="flex h-8 shrink-0 cursor-pointer items-center gap-2 px-4 select-none hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none focus-visible:ring-inset"
         onClick={() => onOpenChange(!open)}
         onKeyDown={(e) => {
           if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
@@ -268,19 +268,19 @@ export function LogPanel({
         }}
       >
         {open ? (
-          <IconChevronDown className="size-3.5 text-muted-foreground" />
+          <IconChevronDown className="size-4 text-muted-foreground" />
         ) : (
-          <IconChevronUp className="size-3.5 text-muted-foreground" />
+          <IconChevronUp className="size-4 text-muted-foreground" />
         )}
         <span className="text-xs font-semibold tracking-tight">Logs</span>
 
         {running ? (
-          <Spinner className="size-3" />
+          <Spinner className="size-4" />
         ) : ran ? (
           failed ? (
-            <IconAlertTriangle className="size-3 text-destructive" />
+            <IconAlertTriangle className="size-4 text-destructive" />
           ) : (
-            <IconCheck className="size-3 text-success" />
+            <IconCheck className="size-4 text-success" />
           )
         ) : null}
         <span
@@ -297,12 +297,12 @@ export function LogPanel({
         </span>
 
         {ran && (
-          <Badge variant="outline" className="text-[9px]">
+          <Badge variant="outline" className="text-xs">
             {rows.length} node{rows.length === 1 ? "" : "s"}
           </Badge>
         )}
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-2">
           <Button
             size="xs"
             variant="ghost"
@@ -323,7 +323,7 @@ export function LogPanel({
           {/* Executed nodes, in run order */}
           <div className="w-56 shrink-0 overflow-auto border-r">
             {rows.length === 0 ? (
-              <p className="p-3 text-xs text-muted-foreground">
+              <p className="p-4 text-xs text-muted-foreground">
                 Run the flow to see each node’s input and output here.
               </p>
             ) : (
@@ -335,18 +335,18 @@ export function LogPanel({
                   onDoubleClick={() => onOpenNode(node.id)}
                   title="Double-click to open the node"
                   className={cn(
-                    "flex w-full items-center gap-2 px-2.5 py-1.5 text-left hover:bg-accent/60",
+                    "flex w-full items-center gap-2 px-2 py-2 text-left hover:bg-accent/60",
                     selectedId === node.id && "bg-accent"
                   )}
                 >
-                  <span className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
+                  <span className="flex size-6 shrink-0 items-center justify-center text-muted-foreground">
                     <KindIcon node={node} state={state} />
                   </span>
                   <span className="min-w-0 flex-1 truncate text-xs">{node.label}</span>
-                  {node.disabled && <IconEyeOff className="size-3 shrink-0 text-muted-foreground" />}
+                  {node.disabled && <IconEyeOff className="size-4 shrink-0 text-muted-foreground" />}
                   <span
                     className={cn(
-                      "shrink-0 font-mono text-[9px] tabular-nums",
+                      "shrink-0 font-mono text-xs tabular-nums",
                       STATUS_TEXT[state?.status ?? ""] ?? "text-muted-foreground"
                     )}
                   >
@@ -360,19 +360,19 @@ export function LogPanel({
           {/* What the selected node saw, and what it produced */}
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             {!selected ? (
-              <p className="p-3 text-xs text-muted-foreground">
+              <p className="p-4 text-xs text-muted-foreground">
                 Select a node on the left.
               </p>
             ) : (
               <>
-                <div className="flex shrink-0 items-center gap-2 border-b px-3 py-1.5">
+                <div className="flex shrink-0 items-center gap-2 border-b px-4 py-2">
                   <span className="text-muted-foreground">
                     <KindIcon node={selected} state={selectedState} />
                   </span>
                   <span className="truncate text-xs font-semibold">{selected.label}</span>
                   <span
                     className={cn(
-                      "shrink-0 font-mono text-[10px]",
+                      "shrink-0 font-mono text-xs",
                       STATUS_TEXT[selectedState?.status ?? ""] ?? "text-muted-foreground"
                     )}
                   >
@@ -381,7 +381,7 @@ export function LogPanel({
 
                   {/* How the sent parameters are drawn — only the input pane has any */}
                   {pane === "input" && hasParamBody && (
-                    <div className="ml-auto flex items-center gap-0.5 rounded-md bg-muted p-0.5">
+                    <div className="ml-auto flex items-center gap-0 rounded-md bg-muted p-0">
                       {(["fields", "json"] as const).map((name) => (
                         <button
                           key={name}
@@ -389,7 +389,7 @@ export function LogPanel({
                           onClick={() => setParamView(name)}
                           title={`Show the sent parameters as ${name}`}
                           className={cn(
-                            "rounded-[5px] px-2 py-0.5 text-[10px] capitalize transition-colors",
+                            "rounded-[5px] px-2 py-0 text-xs capitalize transition-colors",
                             paramView === name
                               ? "bg-background text-foreground shadow-sm"
                               : "text-muted-foreground hover:text-foreground"
@@ -403,7 +403,7 @@ export function LogPanel({
 
                   <div
                     className={cn(
-                      "flex items-center gap-0.5 rounded-md bg-muted p-0.5",
+                      "flex items-center gap-0 rounded-md bg-muted p-0",
                       // The parameter toggle takes the spacer when it is there.
                       !(pane === "input" && hasParamBody) && "ml-auto"
                     )}
@@ -414,7 +414,7 @@ export function LogPanel({
                         type="button"
                         onClick={() => setPane(name)}
                         className={cn(
-                          "rounded-[5px] px-2 py-0.5 text-[10px] capitalize transition-colors",
+                          "rounded-[5px] px-2 py-0 text-xs capitalize transition-colors",
                           pane === name
                             ? "bg-background text-foreground shadow-sm"
                             : "text-muted-foreground hover:text-foreground"
@@ -429,7 +429,7 @@ export function LogPanel({
                   </Button>
                 </div>
 
-                <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 overflow-hidden p-3">
+                <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 overflow-hidden p-4">
                   {pane === "input" ? (
                     <>
                       {/* Values as they were actually sent — after expressions
@@ -463,8 +463,8 @@ export function LogPanel({
                           : "border-warning/40 bg-warning/5 text-warning"
                       )}
                     >
-                      <CopyButton text={selectedState.error} className="absolute top-1 right-1" />
-                      <pre className="overflow-auto p-2 pr-8 font-mono text-[10px] whitespace-pre-wrap">
+                      <CopyButton text={selectedState.error} className="absolute top-2 right-2" />
+                      <pre className="overflow-auto p-2 pr-8 font-mono text-xs whitespace-pre-wrap">
                         {selectedState.error}
                       </pre>
                     </div>
@@ -475,7 +475,7 @@ export function LogPanel({
                   ) : (
                     <>
                       {!!selectedState.logs?.length && (
-                        <pre className="max-h-24 shrink-0 overflow-auto rounded-md border bg-muted/40 p-2 font-mono text-[10px] whitespace-pre-wrap">
+                        <pre className="max-h-24 shrink-0 overflow-auto rounded-md border bg-muted/40 p-2 font-mono text-xs whitespace-pre-wrap">
                           {selectedState.logs.join("\n")}
                         </pre>
                       )}

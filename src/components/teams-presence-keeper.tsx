@@ -82,13 +82,13 @@ export function TeamsPresenceKeeper() {
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-4 rounded-xl border bg-card/80 px-4 py-2.5 backdrop-blur-xs transition-all shadow-xs shrink-0",
+        "flex items-center justify-between gap-4 rounded-xl border bg-card/80 px-4 py-2 backdrop-blur-xs transition-all shadow-xs shrink-0",
         running ? "border-success/30 bg-success/5" : "border-border"
       )}
     >
-      <div className="flex items-center gap-3.5 min-w-0">
+      <div className="flex items-center gap-4 min-w-0">
         <div
-          className="flex size-9 shrink-0 items-center justify-center rounded-xl shadow-xs"
+          className="flex size-10 shrink-0 items-center justify-center rounded-xl shadow-xs"
           style={{
             backgroundColor: running
               ? "color-mix(in oklch, var(--chart-1) 18%, transparent)"
@@ -99,20 +99,20 @@ export function TeamsPresenceKeeper() {
           <IconBrandTeams size={19} />
         </div>
 
-        <div className="flex min-w-0 flex-col gap-0.5">
+        <div className="flex min-w-0 flex-col gap-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-sm font-semibold leading-none text-foreground">Teams Presence Keeper</span>
             {loading ? (
-              <Badge variant="outline" className="text-[11px] px-2 py-0.5 font-medium">Checking…</Badge>
+              <Badge variant="outline" className="text-xs px-2 py-0 font-medium">Checking…</Badge>
             ) : unsupported ? (
-              <Badge variant="outline" className="text-[11px] px-2 py-0.5 font-medium">Windows only</Badge>
+              <Badge variant="outline" className="text-xs px-2 py-0 font-medium">Windows only</Badge>
             ) : running ? (
-              <Badge className="gap-1.5 bg-success/15 text-success border-success/20 text-[11px] px-2 py-0.5 font-semibold">
-                <span className="size-1.5 rounded-full bg-success animate-pulse" />
+              <Badge className="gap-2 bg-success/15 text-success border-success/20 text-xs px-2 py-0 font-semibold">
+                <span className="size-2 rounded-full bg-success animate-pulse" />
                 Active
               </Badge>
             ) : (
-              <Badge variant="secondary" className="text-[11px] px-2 py-0.5 font-medium">Stopped</Badge>
+              <Badge variant="secondary" className="text-xs px-2 py-0 font-medium">Stopped</Badge>
             )}
           </div>
           <p className="text-xs leading-normal text-muted-foreground truncate">
@@ -125,7 +125,7 @@ export function TeamsPresenceKeeper() {
 
       <div className="flex items-center gap-2 shrink-0">
         {error && (
-          <span className="flex items-center gap-1 text-xs text-destructive">
+          <span className="flex items-center gap-2 text-xs text-destructive">
             <IconAlertTriangle size={13} className="shrink-0" />
             {error}
           </span>
@@ -135,12 +135,12 @@ export function TeamsPresenceKeeper() {
           disabled={pending || loading || unsupported}
           variant={running ? "outline" : "default"}
           className={cn(
-            "h-8 shrink-0 gap-1.5 rounded-full px-4 text-xs font-semibold shadow-xs hover:shadow transition-all",
+            "h-8 shrink-0 gap-2 rounded-full px-4 text-xs font-semibold shadow-xs hover:shadow transition-all",
             running ? "hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30" : ""
           )}
         >
           {pending ? (
-            <Spinner className="size-3.5" />
+            <Spinner className="size-4" />
           ) : running ? (
             <IconPlayerStop size={14} />
           ) : (

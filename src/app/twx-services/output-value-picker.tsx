@@ -264,26 +264,26 @@ export function OutputValuePicker({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[92vw] max-w-5xl sm:max-w-5xl h-[82vh] flex flex-col gap-3 p-5 overflow-hidden">
+      <DialogContent className="w-[92vw] max-w-5xl sm:max-w-5xl h-[82vh] flex flex-col gap-4 p-6 overflow-hidden">
         <DialogHeader className="shrink-0 pb-2 border-b">
           <DialogTitle className="flex items-center gap-2 flex-wrap text-base font-semibold">
-            <IconArrowDown className="size-5 text-primary" />
+            <IconArrowDown className="size-6 text-primary" />
             <span>Insert from Output into</span>
             <Badge variant="default" className="font-mono text-xs font-medium">
               {targetParam.name}
             </Badge>
-            <Badge variant="outline" className="text-[11px] font-mono text-muted-foreground">
+            <Badge variant="outline" className="text-xs font-mono text-muted-foreground">
               {targetParam.baseType}
             </Badge>
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col gap-3 flex-1 min-h-0 overflow-hidden pt-1">
+        <div className="flex flex-col gap-4 flex-1 min-h-0 overflow-hidden pt-2">
           {sources.length === 0 && liveOutput === null && allPresetSources.length === 0 && presets.filter(p => p.output).length === 0 ? (
             <Empty className="h-full border border-dashed rounded-lg bg-muted/10">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <IconDatabase className="size-5 text-muted-foreground" />
+                  <IconDatabase className="size-6 text-muted-foreground" />
                 </EmptyMedia>
                 <EmptyTitle>No Output Available</EmptyTitle>
                 <EmptyDescription>
@@ -295,9 +295,9 @@ export function OutputValuePicker({
             <>
               {/* Preset filters */}
               {distinctThings.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 shrink-0 border rounded-lg p-2.5 bg-muted/20">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground mr-1">
-                    <IconFilter className="size-3.5" />
+                <div className="flex flex-wrap items-center gap-2 shrink-0 border rounded-lg p-2 bg-muted/20">
+                  <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mr-2">
+                    <IconFilter className="size-4" />
                     <span>Filter Sources:</span>
                   </div>
                   <Select value={filterThing} onValueChange={(v) => { if (v !== null) setFilterThing(v); }}>
@@ -325,16 +325,16 @@ export function OutputValuePicker({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-8 text-xs gap-1.5 px-3 ml-auto"
+                    className="h-8 text-xs gap-2 px-4 ml-auto"
                     onClick={() => setSortOrder((o) => (o === "newest" ? "oldest" : "newest"))}
                   >
                     {sortOrder === "newest" ? (
                       <>
-                        <IconSortDescending className="size-3.5" /> Newest First
+                        <IconSortDescending className="size-4" /> Newest First
                       </>
                     ) : (
                       <>
-                        <IconSortAscending className="size-3.5" /> Oldest First
+                        <IconSortAscending className="size-4" /> Oldest First
                       </>
                     )}
                   </Button>
@@ -351,7 +351,7 @@ export function OutputValuePicker({
               ) : (
                 <>
                   {/* Source selector */}
-                  <div className="flex items-center gap-2.5 shrink-0 px-1">
+                  <div className="flex items-center gap-2 shrink-0 px-2">
                     <Label className="text-xs font-semibold shrink-0 text-muted-foreground uppercase tracking-wide">
                       Select Source:
                     </Label>
@@ -362,7 +362,7 @@ export function OutputValuePicker({
                         setSelectedRows([]);
                       }}
                     >
-                      <SelectTrigger className="flex-1 h-9 text-xs">
+                      <SelectTrigger className="flex-1 h-10 text-xs">
                         <SelectValue>
                           {sources[parseInt(selectedSourceIdx)]?.label ?? ""}
                         </SelectValue>
@@ -374,14 +374,14 @@ export function OutputValuePicker({
                               <div className="flex flex-col text-left">
                                 <span className="font-medium text-xs">{s.label}</span>
                                 {!s.isLive && (s.entityName || s.serviceName || s.createdAt) && (
-                                  <span className="text-[10px] text-muted-foreground">
+                                  <span className="text-xs text-muted-foreground">
                                     {[s.entityName, s.serviceName].filter(Boolean).join(" / ")}
                                     {s.createdAt ? ` · ${new Date(s.createdAt).toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" })}` : ""}
                                   </span>
                                 )}
                               </div>
                               {s.outputType && (
-                                <Badge variant="secondary" className="text-[10px] shrink-0 font-mono">
+                                <Badge variant="secondary" className="text-xs shrink-0 font-mono">
                                   {s.outputType}
                                 </Badge>
                               )}
@@ -393,11 +393,11 @@ export function OutputValuePicker({
                   </div>
 
                   {/* Content area */}
-                  <div className="flex-1 min-h-0 overflow-hidden flex flex-col border rounded-lg p-3 bg-muted/10">
+                  <div className="flex-1 min-h-0 overflow-hidden flex flex-col border rounded-lg p-4 bg-muted/10">
                     {!isInfoTableSource ? (
                       // Scalar / JSON source
-                      <div className="flex flex-col gap-3 h-full justify-between">
-                        <pre className="text-xs font-mono bg-background border rounded-lg p-3 flex-1 overflow-auto whitespace-pre-wrap leading-relaxed">
+                      <div className="flex flex-col gap-4 h-full justify-between">
+                        <pre className="text-xs font-mono bg-background border rounded-lg p-4 flex-1 overflow-auto whitespace-pre-wrap leading-6">
                           {typeof parsedOutput === "object"
                             ? JSON.stringify(parsedOutput, null, 2)
                             : String(parsedOutput ?? "")}
@@ -414,7 +414,7 @@ export function OutputValuePicker({
                             Click any cell in the table below to insert its value into{" "}
                             <strong className="text-foreground">{targetParam.name}</strong>.
                           </p>
-                          <Badge variant="outline" className="text-[11px]">
+                          <Badge variant="outline" className="text-xs">
                             {rows.length} rows
                           </Badge>
                         </div>
@@ -452,7 +452,7 @@ export function OutputValuePicker({
                               onSelectedRowsChange={setSelectedRows}
                             />
                           </div>
-                          <div className="pt-3 shrink-0 flex items-center justify-between">
+                          <div className="pt-4 shrink-0 flex items-center justify-between">
                             <span className="text-xs text-muted-foreground">
                               {selectedRows.length} row
                               {selectedRows.length !== 1 ? "s" : ""} selected
@@ -470,7 +470,7 @@ export function OutputValuePicker({
 
                         <TabsContent
                           value="column"
-                          className="flex-1 overflow-auto m-0 p-3 bg-background border rounded-lg"
+                          className="flex-1 overflow-auto m-0 p-4 bg-background border rounded-lg"
                         >
                           <p className="text-xs text-muted-foreground mb-4">
                             Click a column to extract all its values into a JSON array:
@@ -481,7 +481,7 @@ export function OutputValuePicker({
                                 key={key}
                                 variant="outline"
                                 size="sm"
-                                className="h-9 justify-start text-xs font-mono truncate"
+                                className="h-10 justify-start text-xs font-mono truncate"
                                 onClick={() => handleColumnPick(key)}
                               >
                                 {key}

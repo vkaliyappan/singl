@@ -25,7 +25,7 @@ type Group = { key: string; title: string; items: DriftEntity[]; tone: string; d
 function DriftList({ id, items, onDiff }: { id: string; items: DriftEntity[]; onDiff?: (e: DriftEntity) => void }) {
   const columns: GridColumn<DriftEntity>[] = [
     { key: "name", label: "Entity", kind: "text", width: 320 },
-    { key: "entityType", label: "Type", kind: "text", width: 150 },
+    { key: "entityType", label: "Type", kind: "text", width: 152 },
     { key: "project", label: "Project", kind: "text", width: 200 },
     ...(onDiff
       ? [
@@ -67,24 +67,24 @@ function Groups({ report, onDiff }: { report: DriftReport; onDiff: (e: DriftEnti
     { key: "u", title: "Not compared", items: report.unchecked, tone: "text-muted-foreground" },
   ]
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <p className="text-xs text-muted-foreground">
         {report.envA} vs {report.envB} · {seconds(report.durationMs)} · {formatTime(report.startedAt)}
         {report.projects.length > 0 ? ` · ${report.projects.join(", ")}` : " · all projects"}
       </p>
       <div className="flex flex-wrap gap-2">
         {groups.filter((g) => g.key !== "u" || g.items.length > 0).map((g) => (
-          <div key={g.key} className="min-w-28 rounded-xl border bg-card px-3 py-2">
-            <div className={`text-lg font-semibold ${g.tone}`}>{g.items.length}</div>
-            <div className="text-[11px] text-muted-foreground">{g.title}</div>
+          <div key={g.key} className="min-w-28 rounded-xl border bg-card px-4 py-2">
+            <div className={`text-base font-semibold ${g.tone}`}>{g.items.length}</div>
+            <div className="text-xs text-muted-foreground">{g.title}</div>
           </div>
         ))}
       </div>
       {report.warnings.length > 0 && (
-        <details className="rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning">
+        <details className="rounded-lg bg-warning/10 px-4 py-2 text-xs text-warning">
           <summary className="cursor-pointer">{report.warnings.length} warnings</summary>
           {report.warnings.map((w, i) => (
-            <p key={i} className="mt-1 break-words">
+            <p key={i} className="mt-2 break-words">
               {w}
             </p>
           ))}
@@ -94,7 +94,7 @@ function Groups({ report, onDiff }: { report: DriftReport; onDiff: (e: DriftEnti
         (g) =>
           g.items.length > 0 && (
             <details key={g.key} open={g.key !== "s" && g.key !== "u"} className="rounded-xl border bg-card">
-              <summary className="cursor-pointer px-3 py-2 text-xs font-medium">
+              <summary className="cursor-pointer px-4 py-2 text-xs font-medium">
                 {g.title} <span className="text-muted-foreground">({g.items.length})</span>
               </summary>
               <DriftList id={`automation-drift-${g.key}`} items={g.items} onDiff={g.diff ? onDiff : undefined} />
@@ -222,11 +222,11 @@ export function DriftTab({ envs }: { envs: string[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 rounded-xl border bg-card p-3">
-        <div className="flex flex-wrap items-end gap-3">
+      <div className="flex flex-col gap-4 rounded-xl border bg-card p-4">
+        <div className="flex flex-wrap items-end gap-4">
           <Field label="Environment A">{envSelect(envA, setEnvA)}</Field>
           <Field label="Environment B">{envSelect(envB, setEnvB)}</Field>
-          <label className="flex items-center gap-1.5 pb-1.5 text-xs">
+          <label className="flex items-center gap-2 pb-2 text-xs">
             <Checkbox checked={compareXml} onCheckedChange={(on) => setCompareXml(!!on)} />
             Compare exported XML (slower)
           </label>
@@ -234,14 +234,14 @@ export function DriftTab({ envs }: { envs: string[] }) {
             {running ? <IconLoader2 className="animate-spin" /> : <IconGitCompare />} Run report
           </Button>
         </div>
-        <div className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-medium text-muted-foreground">
+        <div className="flex flex-col gap-2">
+          <span className="text-xs font-medium text-muted-foreground">
             Projects on {envA || "A"} ({projects.length === 0 ? "none selected = all projects" : `${projects.length} selected`})
           </span>
           <Input className="max-w-64" placeholder="Filter projects" value={filter} onChange={(e) => setFilter(e.target.value)} />
-          <div className="flex max-h-32 flex-wrap gap-x-4 gap-y-1 overflow-y-auto">
+          <div className="flex max-h-32 flex-wrap gap-x-4 gap-y-2 overflow-y-auto">
             {[...projects.filter((p) => !available.includes(p)), ...shown].map((p) => (
-              <label key={p} className="flex items-center gap-1.5 text-xs">
+              <label key={p} className="flex items-center gap-2 text-xs">
                 <Checkbox
                   checked={projects.includes(p)}
                   onCheckedChange={(on) => setProjects(on ? [...projects, p] : projects.filter((x) => x !== p))}
@@ -256,7 +256,7 @@ export function DriftTab({ envs }: { envs: string[] }) {
       <ErrorNote message={error} />
       {report && <Groups report={report} onDiff={openDiff} />}
       {history.length > 0 && (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-2">
           <h3 className="text-xs font-medium">Earlier reports</h3>
           <RunHistory id="automation-drift-runs" rows={history} onOpen={openRun} showName />
         </div>
@@ -265,7 +265,7 @@ export function DriftTab({ envs }: { envs: string[] }) {
         <DialogContent className="sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>
-              <span className="inline-flex items-center gap-1.5">{diff?.entity.name}: {report?.envA} <IconArrowRight className="size-3.5" /> {report?.envB}</span>
+              <span className="inline-flex items-center gap-2">{diff?.entity.name}: {report?.envA} <IconArrowRight className="size-4" /> {report?.envB}</span>
             </DialogTitle>
           </DialogHeader>
           {diff && <DiffView original={diff.a} modified={diff.b} path={`${diff.entity.name}.xml`} maxHeight="60vh" />}

@@ -133,7 +133,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, at)}
-      <mark className="bg-primary/15 text-foreground rounded-[2px] px-0.5">
+      <mark className="bg-primary/15 text-foreground rounded-[2px] px-0">
         {text.slice(at, at + q.length)}
       </mark>
       {text.slice(at + q.length)}
@@ -143,14 +143,14 @@ function Highlight({ text, query }: { text: string; query: string }) {
 
 function GroupLabel({ children, count }: { children: string; count?: number }) {
   return (
-    <div className="bg-background/95 sticky top-0 z-10 flex items-center gap-2 px-2 py-1.5">
-      <span className="text-muted-foreground text-[9px] font-medium tracking-wider uppercase">
+    <div className="bg-background/95 sticky top-0 z-10 flex items-center gap-2 px-2 py-2">
+      <span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
         {children}
       </span>
       {count !== undefined && (
-        <span className="text-muted-foreground/70 text-[9px] tabular-nums">{count}</span>
+        <span className="text-muted-foreground/70 text-xs tabular-nums">{count}</span>
       )}
-      <span className="bg-border ml-1 h-px flex-1" />
+      <span className="bg-border ml-2 h-px flex-1" />
     </div>
   );
 }
@@ -176,7 +176,7 @@ function CategoryRow({
     <button
       type="button"
       className={cn(
-        "flex w-full items-center gap-3 rounded-md px-2 py-2 text-left",
+        "flex w-full items-center gap-4 rounded-md px-2 py-2 text-left",
         activeRow && "bg-accent"
       )}
       {...rest}
@@ -193,12 +193,12 @@ function CategoryRow({
         <span className="block truncate text-xs font-medium">
           <Highlight text={title} query={query} />
         </span>
-        <span className="text-muted-foreground block text-[10px] leading-snug">{hint}</span>
+        <span className="text-muted-foreground block text-xs leading-snug">{hint}</span>
       </span>
       {drills && (
         <IconChevronRight
           className={cn(
-            "text-muted-foreground size-3.5 shrink-0",
+            "text-muted-foreground size-4 shrink-0",
             activeRow ? "opacity-100" : "opacity-40"
           )}
         />
@@ -519,12 +519,12 @@ export function NodePalette({
             window.localStorage.setItem(WIDTH_KEY, String(DEFAULT_WIDTH));
           }}
           className={cn(
-            "hover:bg-primary/40 focus-visible:bg-primary/60 absolute inset-y-0 -left-1 z-20 w-2 cursor-col-resize outline-none",
+            "hover:bg-primary/40 focus-visible:bg-primary/60 absolute inset-y-0 -left-2 z-20 w-2 cursor-col-resize outline-none",
             resizing && "bg-primary/60"
           )}
         />
 
-        <header className="flex items-start gap-2 px-3 pt-3 pb-2">
+        <header className="flex items-start gap-2 px-4 pt-4 pb-2">
           {level !== "root" && (
             <Button variant="ghost" size="icon-sm" aria-label="Back" onClick={back}>
               <IconArrowLeft />
@@ -553,13 +553,13 @@ export function NodePalette({
         </header>
 
         {connectFrom && level === "root" && (
-          <p className="text-muted-foreground mx-3 mb-2 truncate rounded-md border border-dashed px-2 py-1 text-[10px]">
+          <p className="text-muted-foreground mx-4 mb-2 truncate rounded-md border border-dashed px-2 py-2 text-xs">
             Connects after <span className="text-foreground font-medium">{connectFrom}</span>
           </p>
         )}
 
         {!env && level !== "root" && (
-          <div className="border-destructive/40 bg-destructive/10 text-destructive mx-3 mb-2 flex items-center gap-2 rounded-md border px-3 py-2 text-xs">
+          <div className="border-destructive/40 bg-destructive/10 text-destructive mx-4 mb-2 flex items-center gap-2 rounded-md border px-4 py-2 text-xs">
             <IconAlertTriangle className="size-4 shrink-0" />
             Select an environment first.
           </div>
@@ -567,9 +567,9 @@ export function NodePalette({
 
         {/* Search and the collection picker share one row; the picker only shows
             for groups that span more than one entity collection. */}
-        <div className="flex items-center gap-1.5 px-3 pb-2">
+        <div className="flex items-center gap-2 px-4 pb-2">
           <div className="relative flex-1">
-            <IconSearch className="text-muted-foreground absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2" />
+            <IconSearch className="text-muted-foreground absolute top-1/2 left-2 size-4 -translate-y-1/2" />
             <Input
               autoFocus
               key={level + (group?.key ?? "") + entityName}
@@ -601,8 +601,8 @@ export function NodePalette({
           )}
         </div>
 
-        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto border-t px-1.5 pb-2">
-          {error && <p className="text-destructive px-2 py-3 text-xs break-words">{error}</p>}
+        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto border-t px-2 pb-2">
+          {error && <p className="text-destructive px-2 py-4 text-xs break-words">{error}</p>}
 
           {level === "root" && (
             <>
@@ -660,9 +660,9 @@ export function NodePalette({
               {loading &&
                 entities.length === 0 &&
                 Array.from({ length: 8 }).map((_, i) => (
-                  <div key={i} className="flex items-center gap-2.5 px-2 py-1.5">
-                    <Skeleton className="size-7 shrink-0 rounded-md" />
-                    <Skeleton className="h-3 flex-1" style={{ maxWidth: `${70 - i * 4}%` }} />
+                  <div key={i} className="flex items-center gap-2 px-2 py-2">
+                    <Skeleton className="size-8 shrink-0 rounded-md" />
+                    <Skeleton className="h-4 flex-1" style={{ maxWidth: `${70 - i * 4}%` }} />
                   </div>
                 ))}
               {entities.map((e, i) => (
@@ -673,11 +673,11 @@ export function NodePalette({
                   onMouseMove={() => setActive(i)}
                   onClick={() => rows[i]?.()}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left",
+                    "flex w-full items-center gap-2 rounded-md px-2 py-2 text-left",
                     active === i && "bg-accent"
                   )}
                 >
-                  <span className="bg-muted text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-md text-[10px] font-semibold">
+                  <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold">
                     {monogram(e.name)}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -685,14 +685,14 @@ export function NodePalette({
                       <Highlight text={e.name} query={entityQuery} />
                     </span>
                     {e.description && (
-                      <span className="text-muted-foreground block truncate text-[10px]">
+                      <span className="text-muted-foreground block truncate text-xs">
                         {e.description}
                       </span>
                     )}
                   </span>
                   <IconChevronRight
                     className={cn(
-                      "text-muted-foreground size-3.5 shrink-0 opacity-0",
+                      "text-muted-foreground size-4 shrink-0 opacity-0",
                       active === i && "opacity-100"
                     )}
                   />
@@ -704,8 +704,8 @@ export function NodePalette({
           {level === "services" && (
             <>
               {loading && (
-                <div className="text-muted-foreground flex items-center gap-2 px-2 py-3 text-xs">
-                  <Spinner className="size-3.5" /> Loading services…
+                <div className="text-muted-foreground flex items-center gap-2 px-2 py-4 text-xs">
+                  <Spinner className="size-4" /> Loading services…
                 </div>
               )}
               {filteredServices.length > 0 && (
@@ -721,7 +721,7 @@ export function NodePalette({
                     onMouseMove={() => setActive(i)}
                     onClick={() => rows[i]?.()}
                     className={cn(
-                      "flex w-full flex-col gap-1 rounded-md px-2 py-1.5 text-left",
+                      "flex w-full flex-col gap-2 rounded-md px-2 py-2 text-left",
                       active === i && "bg-accent"
                     )}
                   >
@@ -729,7 +729,7 @@ export function NodePalette({
                       <span className="truncate">
                         <Highlight text={s.name} query={serviceQuery} />
                       </span>
-                      <Badge variant="outline" className="ml-auto shrink-0 text-[9px]">
+                      <Badge variant="outline" className="ml-auto shrink-0 text-xs">
                         {s.resultType.baseType}
                         {typeof shape === "string" && shape ? ` · ${shape}` : ""}
                       </Badge>
@@ -739,7 +739,7 @@ export function NodePalette({
                         {s.description}
                       </span>
                     )}
-                    <span className="text-muted-foreground/80 text-[10px]">
+                    <span className="text-muted-foreground/80 text-xs">
                       {s.parameterDefinitions.length} parameter
                       {s.parameterDefinitions.length === 1 ? "" : "s"}
                       {s.category ? ` · ${s.category}` : ""}
@@ -761,15 +761,15 @@ export function NodePalette({
           )}
         </div>
 
-        <footer className="text-muted-foreground flex items-center gap-3 border-t px-3 py-1.5 text-[10px]">
-          <span className="flex items-center gap-1">
+        <footer className="text-muted-foreground flex items-center gap-4 border-t px-4 py-2 text-xs">
+          <span className="flex items-center gap-2">
             <Kbd>↑</Kbd>
             <Kbd>↓</Kbd> navigate
           </span>
-          <span className="flex items-center gap-1">
+          <span className="flex items-center gap-2">
             <Kbd>↵</Kbd> {level === "services" ? "add" : "open"}
           </span>
-          <span className="ml-auto flex items-center gap-1">
+          <span className="ml-auto flex items-center gap-2">
             <Kbd>esc</Kbd> {level === "root" ? "close" : "back"}
           </span>
         </footer>

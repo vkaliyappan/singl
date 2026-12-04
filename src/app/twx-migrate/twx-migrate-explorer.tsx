@@ -533,15 +533,15 @@ export function TwxMigrateExplorer() {
   return (
     <div className="h-full flex flex-col overflow-hidden bg-background text-foreground">
       {/* ── TOP HEADER ── */}
-      <header className="px-5 py-3 border-b bg-card flex items-center justify-between gap-4 flex-wrap shrink-0">
-        <div className="flex items-center gap-3">
+      <header className="px-6 py-4 border-b bg-card flex items-center justify-between gap-4 flex-wrap shrink-0">
+        <div className="flex items-center gap-4">
           <div className="size-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-sm shadow-xs border border-primary/20">
             <IconArrowsExchange className="size-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-sm font-semibold tracking-tight">TWX Member Migration Studio</h1>
-              <Badge variant="secondary" className="text-[10px] px-1.5 py-0 font-normal">
+              <Badge variant="secondary" className="text-xs px-2 py-0 font-normal">
                 XML AST Engine
               </Badge>
             </div>
@@ -553,8 +553,8 @@ export function TwxMigrateExplorer() {
 
         {/* Environment Selector & Status */}
         <div className="flex items-center gap-2 ml-auto">
-          <div className="flex items-center gap-2 bg-muted/40 px-2.5 py-1 rounded-md border text-xs">
-            <IconDatabase className="size-3.5 text-muted-foreground shrink-0" />
+          <div className="flex items-center gap-2 bg-muted/40 px-2 py-2 rounded-md border text-xs">
+            <IconDatabase className="size-4 text-muted-foreground shrink-0" />
             <span className="text-xs text-muted-foreground font-medium">Environment:</span>
             <Select
               value={selectedEnv}
@@ -572,7 +572,7 @@ export function TwxMigrateExplorer() {
                   </SelectItem>
                 ))}
                 {envs.length === 0 && (
-                  <div className="px-2 py-1 text-xs text-muted-foreground">
+                  <div className="px-2 py-2 text-xs text-muted-foreground">
                     No exported environments found.
                   </div>
                 )}
@@ -591,7 +591,7 @@ export function TwxMigrateExplorer() {
                   />
                 }
               >
-                <IconRefresh className={cn("size-3.5", filesLoading && "animate-spin")} />
+                <IconRefresh className={cn("size-4", filesLoading && "animate-spin")} />
               </TooltipTrigger>
               <TooltipContent>Reload entity files from disk</TooltipContent>
             </Tooltip>
@@ -601,7 +601,7 @@ export function TwxMigrateExplorer() {
 
       {/* ── ERROR & SUCCESS BANNERS ── */}
       {error && (
-        <div className="mx-4 mt-3 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive flex items-start justify-between gap-3 shadow-xs">
+        <div className="mx-4 mt-4 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-xs text-destructive flex items-start justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-2">
             <IconAlertTriangle className="size-4 shrink-0" />
             <span className="font-mono">{error}</span>
@@ -609,16 +609,16 @@ export function TwxMigrateExplorer() {
           <Button
             size="icon"
             variant="ghost"
-            className="size-5 shrink-0 text-destructive hover:bg-destructive/20"
+            className="size-6 shrink-0 text-destructive hover:bg-destructive/20"
             onClick={() => setError(null)}
           >
-            <IconX className="size-3" />
+            <IconX className="size-4" />
           </Button>
         </div>
       )}
 
       {successMsg && (
-        <div className="mx-4 mt-3 rounded-lg border border-success/40 bg-success/10 p-3 text-xs text-success flex items-center justify-between gap-3 shadow-xs">
+        <div className="mx-4 mt-4 rounded-lg border border-success/40 bg-success/10 p-4 text-xs text-success flex items-center justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-2">
             <IconCheck className="size-4 shrink-0 text-success" />
             <span>{successMsg}</span>
@@ -626,10 +626,10 @@ export function TwxMigrateExplorer() {
           <Button
             size="icon"
             variant="ghost"
-            className="size-5 shrink-0 text-success hover:bg-success/20"
+            className="size-6 shrink-0 text-success hover:bg-success/20"
             onClick={() => setSuccessMsg(null)}
           >
-            <IconX className="size-3" />
+            <IconX className="size-4" />
           </Button>
         </div>
       )}
@@ -641,20 +641,20 @@ export function TwxMigrateExplorer() {
         ───────────────────────────────────────────────────────────── */}
         <div className="flex flex-col min-h-0 border rounded-xl bg-card shadow-xs overflow-hidden">
           {/* Card Header & Entity Selector */}
-          <div className="p-3.5 border-b bg-muted/20 flex flex-col gap-2.5">
+          <div className="p-4 border-b bg-muted/20 flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Badge variant="default" className="text-[10px] font-semibold tracking-wide uppercase px-2 py-0.5">
+                <Badge variant="default" className="text-xs font-semibold tracking-wide uppercase px-2 py-0">
                   Source
                 </Badge>
                 <span className="text-xs font-semibold text-foreground">Source Entity</span>
               </div>
               {sourceMembers && (
-                <div className="flex items-center gap-1.5">
-                  <Badge variant="outline" className="text-[10px] bg-background">
+                <div className="flex items-center gap-2">
+                  <Badge variant="outline" className="text-xs bg-background">
                     {sourceMembers.properties.length} Props
                   </Badge>
-                  <Badge variant="outline" className="text-[10px] bg-background">
+                  <Badge variant="outline" className="text-xs bg-background">
                     {sourceMembers.services.length} Services
                   </Badge>
                 </div>
@@ -681,13 +681,13 @@ export function TwxMigrateExplorer() {
                     <ComboboxItem key={f.relPath} value={f.relPath} className="text-xs">
                       <div className="flex flex-col">
                         <span className="font-medium">{f.name}</span>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {f.collection} · {f.project}
                         </span>
                       </div>
                     </ComboboxItem>
                   ))}
-                  <ComboboxEmpty className="text-xs py-3">
+                  <ComboboxEmpty className="text-xs py-4">
                     {filesLoading ? "Loading…" : "No entities found."}
                   </ComboboxEmpty>
                 </ComboboxList>
@@ -698,12 +698,12 @@ export function TwxMigrateExplorer() {
             {sourceFile && (
               <div className="rounded-lg bg-background/95 border p-2 text-xs flex items-center justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <div className="font-semibold text-foreground truncate flex items-center gap-1.5">
-                    <IconLayersLinked className="size-3.5 text-primary shrink-0" />
+                  <div className="font-semibold text-foreground truncate flex items-center gap-2">
+                    <IconLayersLinked className="size-4 text-primary shrink-0" />
                     <span className="truncate">{sourceFile.name}</span>
                   </div>
-                  <div className="text-[10px] text-muted-foreground flex items-center gap-2 mt-0.5">
-                    <Badge variant="secondary" className="text-[9px] px-1 py-0 h-4">
+                  <div className="text-xs text-muted-foreground flex items-center gap-2 mt-0">
+                    <Badge variant="secondary" className="text-xs px-2 py-0 h-4">
                       {sourceFile.collection}
                     </Badge>
                     <span className="truncate">Project: {sourceFile.project}</span>
@@ -718,62 +718,62 @@ export function TwxMigrateExplorer() {
             {!sourceRel ? (
               <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-muted-foreground">
                 <div className="size-10 rounded-full bg-muted/60 flex items-center justify-center mb-2">
-                  <IconSearch className="size-5 text-muted-foreground/60" />
+                  <IconSearch className="size-6 text-muted-foreground/60" />
                 </div>
                 <p className="text-xs font-medium text-foreground">Select a Source Entity</p>
-                <p className="text-xs text-muted-foreground max-w-56 mt-1">
+                <p className="text-xs text-muted-foreground max-w-56 mt-2">
                   Choose an entity to inspect and pick properties and services to migrate or delete.
                 </p>
               </div>
             ) : sourceMembersLoading ? (
               <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-muted-foreground gap-2">
-                <Spinner className="size-5" />
+                <Spinner className="size-6" />
                 <p className="text-xs">Parsing entity definition XML…</p>
               </div>
             ) : sourceMembers ? (
               <div className="flex-1 flex flex-col min-h-0">
                 {/* Filter Tabs */}
-                <div className="px-3 pt-2.5 pb-2 border-b bg-muted/10 flex flex-col gap-2">
+                <div className="px-4 pt-2 pb-2 border-b bg-muted/10 flex flex-col gap-2">
                   <Tabs
                     value={activeSourceTab}
                     onValueChange={(v) => setActiveSourceTab(v as typeof activeSourceTab)}
                     className="w-full"
                   >
-                    <TabsList className="w-full grid grid-cols-4 h-7 p-0.5 bg-muted/60">
-                      <TabsTrigger value="all" className="text-xs h-6 px-1">
+                    <TabsList className="w-full grid grid-cols-4 h-8 p-0 bg-muted/60">
+                      <TabsTrigger value="all" className="text-xs h-6 px-2">
                         All ({allPropRows.length + allServiceRows.length})
                       </TabsTrigger>
-                      <TabsTrigger value="properties" className="text-xs h-6 px-1">
+                      <TabsTrigger value="properties" className="text-xs h-6 px-2">
                         Props ({allPropRows.length})
                       </TabsTrigger>
-                      <TabsTrigger value="services" className="text-xs h-6 px-1">
+                      <TabsTrigger value="services" className="text-xs h-6 px-2">
                         Services ({allServiceRows.length})
                       </TabsTrigger>
-                      <TabsTrigger value="selected" className="text-xs h-6 px-1 font-semibold">
+                      <TabsTrigger value="selected" className="text-xs h-6 px-2 font-semibold">
                         Staged ({selected.size})
                       </TabsTrigger>
                     </TabsList>
                   </Tabs>
 
                   {/* Search and Selection Bar */}
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <div className="relative flex-1 min-w-0">
-                      <IconSearch className="size-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground/70" />
+                      <IconSearch className="size-4 absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground/70" />
                       <Input
                         placeholder="Search members…"
                         value={memberFilter}
                         onChange={(e) => setMemberFilter(e.target.value)}
-                        className="h-7 text-xs pl-7 pr-6 bg-background"
+                        className="h-8 text-xs pl-8 pr-6 bg-background"
                       />
                       {memberFilter && (
                         <Button
                           type="button"
                           size="icon"
                           variant="ghost"
-                          className="size-5 absolute right-1 top-1/2 -translate-y-1/2"
+                          className="size-6 absolute right-2 top-1/2 -translate-y-1/2"
                           onClick={() => setMemberFilter("")}
                         >
-                          <IconX className="size-3" />
+                          <IconX className="size-4" />
                         </Button>
                       )}
                     </div>
@@ -782,7 +782,7 @@ export function TwxMigrateExplorer() {
                       type="button"
                       size="sm"
                       variant="outline"
-                      className="h-7 text-xs px-2 bg-background shrink-0"
+                      className="h-8 text-xs px-2 bg-background shrink-0"
                       disabled={visibleKeys.length === 0}
                       onClick={toggleAllVisible}
                     >
@@ -794,7 +794,7 @@ export function TwxMigrateExplorer() {
                         type="button"
                         size="sm"
                         variant="ghost"
-                        className="h-7 text-xs px-2 text-muted-foreground hover:text-foreground shrink-0"
+                        className="h-8 text-xs px-2 text-muted-foreground hover:text-foreground shrink-0"
                         onClick={clearSelection}
                       >
                         Clear
@@ -804,7 +804,7 @@ export function TwxMigrateExplorer() {
                 </div>
 
                 {/* Member Items Scrollable List */}
-                <div className="flex-1 overflow-y-auto p-2.5 flex flex-col gap-1.5">
+                <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-2">
                   {visibleRows.length === 0 ? (
                     <div className="py-10 text-center text-muted-foreground text-xs">
                       {memberQuery ? "No members match the search query." : "No members found in this view."}
@@ -820,7 +820,7 @@ export function TwxMigrateExplorer() {
                         <div
                           key={r.k}
                           className={cn(
-                            "group flex flex-col gap-1.5 p-2 rounded-lg border transition-all text-xs",
+                            "group flex flex-col gap-2 p-2 rounded-lg border transition-all text-xs",
                             isSel
                               ? "bg-primary/5 border-primary/40 shadow-2xs"
                               : "bg-background/70 border-border/70 hover:bg-muted/40 hover:border-border"
@@ -836,14 +836,14 @@ export function TwxMigrateExplorer() {
                             {/* Kind Icon */}
                             <div
                               className={cn(
-                                "size-5 rounded flex items-center justify-center shrink-0 text-[10px]",
+                                "size-6 rounded flex items-center justify-center shrink-0 text-xs",
                                 isService
                                   ? "bg-success/10 text-success"
                                   : "bg-info/10 text-info"
                               )}
                               title={isService ? "Service" : "Property"}
                             >
-                              {isService ? <IconCode className="size-3.5" /> : <IconAdjustments className="size-3.5" />}
+                              {isService ? <IconCode className="size-4" /> : <IconAdjustments className="size-4" />}
                             </div>
 
                             {/* Name */}
@@ -861,7 +861,7 @@ export function TwxMigrateExplorer() {
                             {"warn" in r && r.warn && (
                               <Badge
                                 variant="secondary"
-                                className="text-[9px] px-1 py-0 font-normal shrink-0 text-muted-foreground bg-muted"
+                                className="text-xs px-2 py-0 font-normal shrink-0 text-muted-foreground bg-muted"
                               >
                                 signature only
                               </Badge>
@@ -876,16 +876,16 @@ export function TwxMigrateExplorer() {
                                 title="Rename on target"
                                 onClick={() => setEditingRenameKey(isEditingRename ? null : r.k)}
                               >
-                                <IconPencil className="size-3" />
+                                <IconPencil className="size-4" />
                               </Button>
                             )}
                           </div>
 
                           {/* Rename Input Panel (shows if renaming or if rename has been set) */}
                           {isSel && (isEditingRename || renameVal) && (
-                            <div className="flex items-center gap-1.5 pl-6 pt-1 border-t border-border/40 mt-0.5">
-                              <span className="text-[10px] text-muted-foreground font-mono shrink-0 flex items-center gap-1">
-                                <IconArrowRight className="size-2.5" /> Target name:
+                            <div className="flex items-center gap-2 pl-6 pt-2 border-t border-border/40 mt-0">
+                              <span className="text-xs text-muted-foreground font-mono shrink-0 flex items-center gap-2">
+                                <IconArrowRight className="size-4" /> Target name:
                               </span>
                               <Input
                                 value={renameVal}
@@ -898,11 +898,11 @@ export function TwxMigrateExplorer() {
                                 <Button
                                   size="icon"
                                   variant="ghost"
-                                  className="size-5 shrink-0"
+                                  className="size-6 shrink-0"
                                   title="Clear rename"
                                   onClick={() => setRename(r.k, "")}
                                 >
-                                  <IconX className="size-2.5" />
+                                  <IconX className="size-4" />
                                 </Button>
                               )}
                             </div>
@@ -920,51 +920,51 @@ export function TwxMigrateExplorer() {
         {/* ─────────────────────────────────────────────────────────────
             COLUMN 2: MIGRATION HUB & ACTION BRIDGE
         ───────────────────────────────────────────────────────────── */}
-        <div className="flex flex-col gap-3 min-h-0 justify-between">
+        <div className="flex flex-col gap-4 min-h-0 justify-between">
           {/* Main Action Hub Card */}
-          <div className="border rounded-xl bg-card shadow-xs p-3.5 flex flex-col gap-4">
+          <div className="border rounded-xl bg-card shadow-xs p-4 flex flex-col gap-4">
             {/* Header */}
-            <div className="flex items-center justify-between border-b pb-2.5">
-              <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <IconSparkles className="size-3.5 text-primary" /> Migration Hub
+            <div className="flex items-center justify-between border-b pb-2">
+              <span className="text-xs font-semibold text-foreground flex items-center gap-2">
+                <IconSparkles className="size-4 text-primary" /> Migration Hub
               </span>
               {selected.size > 0 && (
-                <Badge variant="default" className="text-[10px] px-1.5 py-0 font-mono">
+                <Badge variant="default" className="text-xs px-2 py-0 font-mono">
                   {selected.size} Staged
                 </Badge>
               )}
             </div>
 
             {/* Mode Switcher */}
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <Label className="text-xs text-muted-foreground font-medium">Operation Mode</Label>
-              <div className="grid grid-cols-2 gap-1 bg-muted/60 p-1 rounded-lg">
+              <div className="grid grid-cols-2 gap-2 bg-muted/60 p-2 rounded-lg">
                 <button
                   type="button"
                   onClick={() => setMode("copy")}
                   className={cn(
-                    "flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-medium transition-all cursor-pointer",
+                    "flex items-center justify-center gap-2 py-2 px-2 rounded-md text-xs font-medium transition-all cursor-pointer",
                     mode === "copy"
                       ? "bg-background text-primary shadow-xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  <IconCopy className="size-3.5" /> Copy
+                  <IconCopy className="size-4" /> Copy
                 </button>
                 <button
                   type="button"
                   onClick={() => setMode("move")}
                   className={cn(
-                    "flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-medium transition-all cursor-pointer",
+                    "flex items-center justify-center gap-2 py-2 px-2 rounded-md text-xs font-medium transition-all cursor-pointer",
                     mode === "move"
                       ? "bg-background text-primary shadow-xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  <IconArrowsExchange className="size-3.5" /> Move
+                  <IconArrowsExchange className="size-4" /> Move
                 </button>
               </div>
-              <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+              <p className="text-xs text-muted-foreground leading-tight mt-0">
                 {mode === "copy"
                   ? "Leaves source entity intact; writes members to target."
                   : "Removes selected members from source; writes to target."}
@@ -982,18 +982,18 @@ export function TwxMigrateExplorer() {
                       size="sm"
                       onClick={swapEntities}
                       disabled={!sourceRel && !targetRel}
-                      className="h-7 text-xs gap-1.5 px-2.5 bg-background shadow-2xs"
+                      className="h-8 text-xs gap-2 px-2 bg-background shadow-2xs"
                     />
                   }
                 >
-                  <IconArrowsExchange className="size-3.5" /> Swap Source &amp; Target
+                  <IconArrowsExchange className="size-4" /> Swap Source &amp; Target
                 </TooltipTrigger>
                 <TooltipContent>Exchange source and target entities</TooltipContent>
               </Tooltip>
             </div>
 
             {/* Staged Transfer Stats */}
-            <div className="rounded-lg bg-muted/30 border p-2.5 flex flex-col gap-1.5 text-xs">
+            <div className="rounded-lg bg-muted/30 border p-2 flex flex-col gap-2 text-xs">
               <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 Staged Payload
               </div>
@@ -1008,8 +1008,8 @@ export function TwxMigrateExplorer() {
 
               {/* Pre-flight conflict callout */}
               {preflightConflicts.length > 0 && (
-                <div className="mt-1.5 rounded border border-warning/40 bg-warning/10 p-2 text-xs text-warning flex items-start gap-1.5">
-                  <IconAlertTriangle className="size-3.5 shrink-0 mt-0.5" />
+                <div className="mt-2 rounded border border-warning/40 bg-warning/10 p-2 text-xs text-warning flex items-start gap-2">
+                  <IconAlertTriangle className="size-4 shrink-0 mt-0" />
                   <div>
                     <span className="font-semibold">{preflightConflicts.length} Conflict(s)</span> with target. Overwrites will be prompted.
                   </div>
@@ -1021,19 +1021,19 @@ export function TwxMigrateExplorer() {
             <Button
               disabled={!canPreview}
               onClick={openPreview}
-              className="w-full h-9 text-xs font-semibold gap-2 shadow-xs cursor-pointer"
+              className="w-full h-10 text-xs font-semibold gap-2 shadow-xs cursor-pointer"
             >
-              {busy ? <Spinner className="size-3.5" /> : <IconArrowRight className="size-3.5" />}
+              {busy ? <Spinner className="size-4" /> : <IconArrowRight className="size-4" />}
               Review &amp; Migrate {selected.size > 0 ? `(${selected.size})` : ""}
             </Button>
           </div>
 
           {/* Danger Zone: Delete from source */}
-          <div className="border border-destructive/30 rounded-xl bg-destructive/5 shadow-xs p-3 flex flex-col gap-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-destructive">
-              <IconTrash className="size-3.5" /> Delete from Source
+          <div className="border border-destructive/30 rounded-xl bg-destructive/5 shadow-xs p-4 flex flex-col gap-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-destructive">
+              <IconTrash className="size-4" /> Delete from Source
             </div>
-            <p className="text-[10px] text-muted-foreground leading-tight">
+            <p className="text-xs text-muted-foreground leading-tight">
               Permanently purges selected members from source XML (no target required).
             </p>
             <Button
@@ -1041,9 +1041,9 @@ export function TwxMigrateExplorer() {
               size="sm"
               disabled={!canDelete}
               onClick={openDelete}
-              className="w-full h-7 text-xs font-medium text-destructive hover:text-destructive hover:bg-destructive/10 border-destructive/40 cursor-pointer"
+              className="w-full h-8 text-xs font-medium text-destructive hover:text-destructive hover:bg-destructive/10 border-destructive/40 cursor-pointer"
             >
-              {busy ? <Spinner className="size-3" /> : <IconTrash className="size-3 mr-1" />}
+              {busy ? <Spinner className="size-4" /> : <IconTrash className="size-4 mr-2" />}
               Delete Selected {selected.size > 0 ? `(${selected.size})` : ""}
             </Button>
           </div>
@@ -1054,20 +1054,20 @@ export function TwxMigrateExplorer() {
         ───────────────────────────────────────────────────────────── */}
         <div className="flex flex-col min-h-0 border rounded-xl bg-card shadow-xs overflow-hidden">
           {/* Card Header & Entity Selector */}
-          <div className="p-3.5 border-b bg-muted/20 flex flex-col gap-2.5">
+          <div className="p-4 border-b bg-muted/20 flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Badge variant="secondary" className="text-[10px] font-semibold tracking-wide uppercase px-2 py-0.5">
+                <Badge variant="secondary" className="text-xs font-semibold tracking-wide uppercase px-2 py-0">
                   Target
                 </Badge>
                 <span className="text-xs font-semibold text-foreground">Target Entity</span>
               </div>
               {targetMembers && (
-                <div className="flex items-center gap-1.5">
-                  <Badge variant="outline" className="text-[10px] bg-background">
+                <div className="flex items-center gap-2">
+                  <Badge variant="outline" className="text-xs bg-background">
                     {targetMembers.properties.length} Props
                   </Badge>
-                  <Badge variant="outline" className="text-[10px] bg-background">
+                  <Badge variant="outline" className="text-xs bg-background">
                     {targetMembers.services.length} Services
                   </Badge>
                 </div>
@@ -1094,13 +1094,13 @@ export function TwxMigrateExplorer() {
                     <ComboboxItem key={f.relPath} value={f.relPath} className="text-xs">
                       <div className="flex flex-col">
                         <span className="font-medium">{f.name}</span>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {f.collection} · {f.project}
                         </span>
                       </div>
                     </ComboboxItem>
                   ))}
-                  <ComboboxEmpty className="text-xs py-3">
+                  <ComboboxEmpty className="text-xs py-4">
                     {filesLoading ? "Loading…" : "No entities found."}
                   </ComboboxEmpty>
                 </ComboboxList>
@@ -1111,12 +1111,12 @@ export function TwxMigrateExplorer() {
             {targetFile && (
               <div className="rounded-lg bg-background/95 border p-2 text-xs flex items-center justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <div className="font-semibold text-foreground truncate flex items-center gap-1.5">
-                    <IconLayersLinked className="size-3.5 text-secondary-foreground shrink-0" />
+                  <div className="font-semibold text-foreground truncate flex items-center gap-2">
+                    <IconLayersLinked className="size-4 text-secondary-foreground shrink-0" />
                     <span className="truncate">{targetFile.name}</span>
                   </div>
-                  <div className="text-[10px] text-muted-foreground flex items-center gap-2 mt-0.5">
-                    <Badge variant="secondary" className="text-[9px] px-1 py-0 h-4">
+                  <div className="text-xs text-muted-foreground flex items-center gap-2 mt-0">
+                    <Badge variant="secondary" className="text-xs px-2 py-0 h-4">
                       {targetFile.collection}
                     </Badge>
                     <span className="truncate">Project: {targetFile.project}</span>
@@ -1131,32 +1131,32 @@ export function TwxMigrateExplorer() {
             {!targetRel ? (
               <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-muted-foreground">
                 <div className="size-10 rounded-full bg-muted/60 flex items-center justify-center mb-2">
-                  <IconArrowRight className="size-5 text-muted-foreground/60" />
+                  <IconArrowRight className="size-6 text-muted-foreground/60" />
                 </div>
                 <p className="text-xs font-medium text-foreground">Select a Target Entity</p>
-                <p className="text-xs text-muted-foreground max-w-56 mt-1">
+                <p className="text-xs text-muted-foreground max-w-56 mt-2">
                   Choose an entity to receive the selected members from the source entity.
                 </p>
               </div>
             ) : targetMembersLoading ? (
               <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-muted-foreground gap-2">
-                <Spinner className="size-5" />
+                <Spinner className="size-6" />
                 <p className="text-xs">Inspecting target entity…</p>
               </div>
             ) : (
               <div className="flex-1 flex flex-col min-h-0">
                 {/* Tabs */}
-                <div className="px-3 pt-2.5 pb-2 border-b bg-muted/10">
+                <div className="px-4 pt-2 pb-2 border-b bg-muted/10">
                   <Tabs
                     value={activeTargetTab}
                     onValueChange={(v) => setActiveTargetTab(v as typeof activeTargetTab)}
                     className="w-full"
                   >
-                    <TabsList className="w-full grid grid-cols-2 h-7 p-0.5 bg-muted/60">
-                      <TabsTrigger value="staged" className="text-xs h-6 px-1 font-medium">
+                    <TabsList className="w-full grid grid-cols-2 h-8 p-0 bg-muted/60">
+                      <TabsTrigger value="staged" className="text-xs h-6 px-2 font-medium">
                         Staged Inbound ({selectedItems.length})
                       </TabsTrigger>
-                      <TabsTrigger value="existing" className="text-xs h-6 px-1">
+                      <TabsTrigger value="existing" className="text-xs h-6 px-2">
                         Existing Members ({((targetMembers?.properties.length ?? 0) + (targetMembers?.services.length ?? 0))})
                       </TabsTrigger>
                     </TabsList>
@@ -1164,7 +1164,7 @@ export function TwxMigrateExplorer() {
                 </div>
 
                 {/* Tab Content */}
-                <div className="flex-1 overflow-y-auto p-2.5 flex flex-col gap-1.5">
+                <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-2">
                   {activeTargetTab === "staged" ? (
                     selectedItems.length === 0 ? (
                       <div className="py-10 text-center text-muted-foreground text-xs">
@@ -1187,33 +1187,33 @@ export function TwxMigrateExplorer() {
                             <div className="flex items-center gap-2 min-w-0 flex-1">
                               <div
                                 className={cn(
-                                  "size-5 rounded flex items-center justify-center shrink-0 text-[10px]",
+                                  "size-6 rounded flex items-center justify-center shrink-0 text-xs",
                                   isService
                                     ? "bg-success/10 text-success"
                                     : "bg-info/10 text-info"
                                 )}
                               >
-                                {isService ? <IconCode className="size-3.5" /> : <IconAdjustments className="size-3.5" />}
+                                {isService ? <IconCode className="size-4" /> : <IconAdjustments className="size-4" />}
                               </div>
 
-                              <div className="min-w-0 flex-1 flex items-center gap-1.5 font-mono">
+                              <div className="min-w-0 flex-1 flex items-center gap-2 font-mono">
                                 <span className="truncate font-medium">{finalName}</span>
                                 {item.newName && (
-                                  <span className="text-[10px] text-muted-foreground shrink-0 font-sans">
+                                  <span className="text-xs text-muted-foreground shrink-0 font-sans">
                                     (from <span className="font-mono">{item.name}</span>)
                                   </span>
                                 )}
                               </div>
                             </div>
 
-                            <div className="flex items-center gap-1.5 shrink-0">
+                            <div className="flex items-center gap-2 shrink-0">
                               {hasConflict ? (
-                                <Badge variant="outline" className="text-[9px] border-warning/50 text-warning bg-warning/10">
+                                <Badge variant="outline" className="text-xs border-warning/50 text-warning bg-warning/10">
                                   Conflict
                                 </Badge>
                               ) : (
-                                <Badge variant="outline" className="text-[9px] border-success/40 text-success bg-success/10">
-                                  <IconPlus className="size-2.5 mr-0.5" /> New
+                                <Badge variant="outline" className="text-xs border-success/40 text-success bg-success/10">
+                                  <IconPlus className="size-4 mr-0" /> New
                                 </Badge>
                               )}
                             </div>
@@ -1223,21 +1223,21 @@ export function TwxMigrateExplorer() {
                     )
                   ) : (
                     // Existing members view
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-4">
                       <div>
-                        <div className="text-xs font-semibold text-muted-foreground mb-1.5">
+                        <div className="text-xs font-semibold text-muted-foreground mb-2">
                           Existing Properties ({targetMembers?.properties.length ?? 0})
                         </div>
                         {(targetMembers?.properties.length ?? 0) === 0 ? (
                           <p className="text-xs text-muted-foreground/70">No existing properties.</p>
                         ) : (
-                          <div className="flex flex-col gap-1">
+                          <div className="flex flex-col gap-2">
                             {targetMembers?.properties.map((p) => (
                               <div
                                 key={p}
-                                className="flex items-center gap-2 p-1.5 rounded-md bg-muted/20 border text-xs font-mono"
+                                className="flex items-center gap-2 p-2 rounded-md bg-muted/20 border text-xs font-mono"
                               >
-                                <IconAdjustments className="size-3 text-info/70" />
+                                <IconAdjustments className="size-4 text-info/70" />
                                 <span className="truncate">{p}</span>
                               </div>
                             ))}
@@ -1246,24 +1246,24 @@ export function TwxMigrateExplorer() {
                       </div>
 
                       <div>
-                        <div className="text-xs font-semibold text-muted-foreground mb-1.5">
+                        <div className="text-xs font-semibold text-muted-foreground mb-2">
                           Existing Services ({targetMembers?.services.length ?? 0})
                         </div>
                         {(targetMembers?.services.length ?? 0) === 0 ? (
                           <p className="text-xs text-muted-foreground/70">No existing services.</p>
                         ) : (
-                          <div className="flex flex-col gap-1">
+                          <div className="flex flex-col gap-2">
                             {targetMembers?.services.map((s) => (
                               <div
                                 key={s.name}
-                                className="flex items-center justify-between gap-2 p-1.5 rounded-md bg-muted/20 border text-xs font-mono"
+                                className="flex items-center justify-between gap-2 p-2 rounded-md bg-muted/20 border text-xs font-mono"
                               >
                                 <div className="flex items-center gap-2 truncate">
-                                  <IconCode className="size-3 text-success/70" />
+                                  <IconCode className="size-4 text-success/70" />
                                   <span className="truncate">{s.name}</span>
                                 </div>
                                 {!s.hasImplementation && (
-                                  <Badge variant="secondary" className="text-[9px] px-1 py-0 font-sans">
+                                  <Badge variant="secondary" className="text-xs px-2 py-0 font-sans">
                                     signature only
                                   </Badge>
                                 )}
@@ -1288,30 +1288,30 @@ export function TwxMigrateExplorer() {
         <DialogContent className="sm:max-w-[min(80rem,calc(100vw-4rem))] w-full h-[88vh] flex flex-col p-6">
           <DialogHeader className="shrink-0 pb-2 border-b">
             <div className="flex items-center gap-2">
-              <Badge variant={mode === "move" ? "destructive" : "default"} className="text-[10px] uppercase font-bold">
+              <Badge variant={mode === "move" ? "destructive" : "default"} className="text-xs uppercase font-bold">
                 {mode === "move" ? "Move" : "Copy"} Migration
               </Badge>
               <DialogTitle className="text-base font-semibold">
                 Transfer {selected.size} member{selected.size === 1 ? "" : "s"}
               </DialogTitle>
             </div>
-            <DialogDescription className="text-xs text-muted-foreground font-mono mt-1">
-              Source: <span className="font-semibold text-foreground">{sourceName}</span> <IconArrowRight className="inline size-3 align-[-2px]" /> Target:{" "}
+            <DialogDescription className="text-xs text-muted-foreground font-mono mt-2">
+              Source: <span className="font-semibold text-foreground">{sourceName}</span> <IconArrowRight className="inline size-4 align-[-2px]" /> Target:{" "}
               <span className="font-semibold text-foreground">{targetName}</span>
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex-1 flex flex-col min-h-0 gap-3 overflow-y-auto py-2">
+          <div className="flex-1 flex flex-col min-h-0 gap-4 overflow-y-auto py-2">
             {/* Conflicts section */}
             {conflicts.length > 0 && (
-              <div className="rounded-xl border border-warning/40 bg-warning/10 p-3.5 shadow-xs shrink-0">
+              <div className="rounded-xl border border-warning/40 bg-warning/10 p-4 shadow-xs shrink-0">
                 <div className="flex items-center gap-2 text-xs font-semibold text-warning mb-2">
                   <IconAlertTriangle className="size-4 shrink-0" /> Target Name Conflicts Detected ({conflicts.length})
                 </div>
-                <p className="text-xs text-warning/80 mb-2.5">
+                <p className="text-xs text-warning/80 mb-2">
                   Select which items should overwrite the existing target definition. Unchecked items will be skipped to preserve target content.
                 </p>
-                <div className="flex flex-col gap-1.5 max-h-40 overflow-y-auto pr-1">
+                <div className="flex flex-col gap-2 max-h-40 overflow-y-auto pr-2">
                   {conflicts.map((c) => {
                     const k = makeKey(c.kind, c.name);
                     const willOverwrite = overwrite.has(k);
@@ -1320,20 +1320,20 @@ export function TwxMigrateExplorer() {
                       <label
                         key={k}
                         className={cn(
-                          "flex items-center gap-2.5 text-xs p-2 rounded-lg border cursor-pointer select-none transition-colors",
+                          "flex items-center gap-2 text-xs p-2 rounded-lg border cursor-pointer select-none transition-colors",
                           willOverwrite
                             ? "bg-warning/20 border-warning/50"
                             : "bg-background/95 border-border hover:bg-muted/40"
                         )}
                       >
                         <Checkbox checked={willOverwrite} onCheckedChange={() => toggleOverwrite(k)} />
-                        <Badge variant="secondary" className="text-[10px] uppercase font-mono px-1 py-0">
+                        <Badge variant="secondary" className="text-xs uppercase font-mono px-2 py-0">
                           {c.kind}
                         </Badge>
                         <span className="font-mono font-semibold">
                           {c.name}
                           {c.newName && c.newName !== c.name && (
-                            <span className="text-muted-foreground font-normal"> <IconArrowRight className="inline size-3 align-[-2px]" /> {c.newName}</span>
+                            <span className="text-muted-foreground font-normal"> <IconArrowRight className="inline size-4 align-[-2px]" /> {c.newName}</span>
                           )}
                         </span>
                         <span className="text-muted-foreground text-xs ml-auto">
@@ -1348,11 +1348,11 @@ export function TwxMigrateExplorer() {
 
             {/* Warnings list */}
             {allWarnings.length > 0 && (
-              <div className="rounded-xl border border-warning/30 bg-warning/5 p-3 shrink-0 max-h-28 overflow-y-auto">
-                <div className="text-xs font-semibold mb-1 flex items-center gap-1.5 text-warning">
-                  <IconInfoCircle className="size-3.5" /> Migration Warnings
+              <div className="rounded-xl border border-warning/30 bg-warning/5 p-4 shrink-0 max-h-28 overflow-y-auto">
+                <div className="text-xs font-semibold mb-2 flex items-center gap-2 text-warning">
+                  <IconInfoCircle className="size-4" /> Migration Warnings
                 </div>
-                <ul className="list-disc pl-4 text-xs text-muted-foreground flex flex-col gap-0.5">
+                <ul className="list-disc pl-4 text-xs text-muted-foreground flex flex-col gap-0">
                   {allWarnings.map(({ name, w }, i) => (
                     <li key={i}>
                       <span className="font-mono font-medium text-foreground">{name}</span>: {w}
@@ -1365,7 +1365,7 @@ export function TwxMigrateExplorer() {
             {/* Diff Viewer */}
             {preview && (
               <Tabs defaultValue="target" className="flex-1 flex flex-col min-h-0">
-                <TabsList className="self-start h-7 mb-1.5">
+                <TabsList className="self-start h-8 mb-2">
                   <TabsTrigger value="target" className="text-xs h-6">
                     Target XML Diff
                   </TabsTrigger>
@@ -1375,7 +1375,7 @@ export function TwxMigrateExplorer() {
                     </TabsTrigger>
                   )}
                 </TabsList>
-                <TabsContent value="target" className="m-0 border rounded-xl overflow-hidden flex-1 min-h-[300px]">
+                <TabsContent value="target" className="m-0 border rounded-xl overflow-hidden flex-1 min-h-76">
                   <DiffEditor
                     className="min-w-0"
                     height="100%"
@@ -1387,14 +1387,14 @@ export function TwxMigrateExplorer() {
                       readOnly: true,
                       renderSideBySide: true,
                       minimap: { enabled: false },
-                      fontSize: 11,
+                      fontSize: 12,
                       scrollBeyondLastLine: false,
                       automaticLayout: true,
                     }}
                   />
                 </TabsContent>
                 {mode === "move" && (
-                  <TabsContent value="source" className="m-0 border rounded-xl overflow-hidden flex-1 min-h-[300px]">
+                  <TabsContent value="source" className="m-0 border rounded-xl overflow-hidden flex-1 min-h-76">
                     <DiffEditor
                       className="min-w-0"
                       height="100%"
@@ -1406,7 +1406,7 @@ export function TwxMigrateExplorer() {
                         readOnly: true,
                         renderSideBySide: true,
                         minimap: { enabled: false },
-                        fontSize: 11,
+                        fontSize: 12,
                         scrollBeyondLastLine: false,
                       automaticLayout: true,
                       }}
@@ -1417,7 +1417,7 @@ export function TwxMigrateExplorer() {
             )}
           </div>
 
-          <DialogFooter className="shrink-0 pt-3 border-t flex items-center justify-between sm:justify-between">
+          <DialogFooter className="shrink-0 pt-4 border-t flex items-center justify-between sm:justify-between">
             <Button variant="outline" size="sm" onClick={() => setDialogOpen(false)}>
               Cancel
             </Button>
@@ -1427,7 +1427,7 @@ export function TwxMigrateExplorer() {
               disabled={busy || (preview?.hasBlockingConflict ?? false)}
               className="gap-2 font-semibold cursor-pointer"
             >
-              {busy ? <Spinner className="size-3.5" /> : <IconCheck className="size-3.5" />}
+              {busy ? <Spinner className="size-4" /> : <IconCheck className="size-4" />}
               {preview?.hasBlockingConflict
                 ? "Resolve conflicts to continue"
                 : `Commit ${mode === "move" ? "Move" : "Copy"} to Disk`}
@@ -1448,23 +1448,23 @@ export function TwxMigrateExplorer() {
                 Delete {selected.size} member{selected.size === 1 ? "" : "s"} from {sourceName}
               </DialogTitle>
             </div>
-            <DialogDescription className="text-xs text-muted-foreground mt-1">
+            <DialogDescription className="text-xs text-muted-foreground mt-2">
               This will permanently remove selected property definitions and service implementations from the source XML on disk.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex-1 flex flex-col min-h-0 gap-3 overflow-y-auto py-2">
-            <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive flex items-center gap-2">
+          <div className="flex-1 flex flex-col min-h-0 gap-4 overflow-y-auto py-2">
+            <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-xs text-destructive flex items-center gap-2">
               <IconAlertTriangle className="size-4 shrink-0" />
               <span>Warning: This destructive operation modifies local files. Git or re-export will be required to undo.</span>
             </div>
 
             {deleteWarnings.length > 0 && (
-              <div className="rounded-xl border border-warning/30 bg-warning/5 p-3 shrink-0 max-h-28 overflow-y-auto">
-                <div className="text-xs font-semibold mb-1 flex items-center gap-1 text-warning">
-                  <IconAlertTriangle className="size-3.5" /> Warnings
+              <div className="rounded-xl border border-warning/30 bg-warning/5 p-4 shrink-0 max-h-28 overflow-y-auto">
+                <div className="text-xs font-semibold mb-2 flex items-center gap-2 text-warning">
+                  <IconAlertTriangle className="size-4" /> Warnings
                 </div>
-                <ul className="list-disc pl-4 text-xs text-muted-foreground flex flex-col gap-0.5">
+                <ul className="list-disc pl-4 text-xs text-muted-foreground flex flex-col gap-0">
                   {deleteWarnings.map(({ name, w }, i) => (
                     <li key={i}>
                       <span className="font-mono font-medium text-foreground">{name}</span>: {w}
@@ -1487,7 +1487,7 @@ export function TwxMigrateExplorer() {
                     readOnly: true,
                     renderSideBySide: true,
                     minimap: { enabled: false },
-                    fontSize: 11,
+                    fontSize: 12,
                     scrollBeyondLastLine: false,
                     automaticLayout: true,
                   }}
@@ -1496,7 +1496,7 @@ export function TwxMigrateExplorer() {
             )}
           </div>
 
-          <DialogFooter className="shrink-0 pt-3 border-t flex items-center justify-between sm:justify-between">
+          <DialogFooter className="shrink-0 pt-4 border-t flex items-center justify-between sm:justify-between">
             <Button variant="outline" size="sm" onClick={() => setDeleteDialogOpen(false)}>
               Cancel
             </Button>
@@ -1507,7 +1507,7 @@ export function TwxMigrateExplorer() {
               disabled={busy}
               className="gap-2 font-semibold cursor-pointer"
             >
-              {busy ? <Spinner className="size-3.5" /> : <IconTrash className="size-3.5" />}
+              {busy ? <Spinner className="size-4" /> : <IconTrash className="size-4" />}
               Confirm Permanent Deletion
             </Button>
           </DialogFooter>

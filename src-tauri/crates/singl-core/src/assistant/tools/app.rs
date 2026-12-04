@@ -6,11 +6,12 @@ use super::{Args, Risk, Tool, schema, ser, tool};
 use crate::CoreError;
 use crate::assistant::context::is_empty;
 use crate::assistant::prompt::SCREENS;
+use crate::modules::screen_in_build;
 use crate::assistant::runner::SendRequest;
 use crate::assistant::store;
 
 pub fn tools() -> Vec<Tool> {
-  let screen_ids: Vec<&str> = SCREENS.iter().map(|s| s.id).collect();
+  let screen_ids: Vec<&str> = SCREENS.iter().filter(|s| screen_in_build(s.id)).map(|s| s.id).collect();
   vec![
     tool(
       "get_screen_context",
@@ -47,6 +48,7 @@ pub fn tools() -> Vec<Tool> {
       |_, _, _| async move {
         let list: Vec<Value> = SCREENS
           .iter()
+          .filter(|s| screen_in_build(s.id))
           .map(|s| json!({ "screen": s.id, "route": route_of(s.id), "title": s.title, "about": s.guide }))
           .collect();
         ser(&list)
@@ -66,7 +68,7 @@ pub fn tools() -> Vec<Tool> {
       |a, args, _| async move {
         let args = Args(&args);
         let screen = args.need("screen")?;
-        if !SCREENS.iter().any(|s| s.id == screen) {
+        if !SCREENS.iter().any(|s| s.id == screen && screen_in_build(s.id)) {
           return Err(CoreError::Invalid(format!("Unknown screen \"{screen}\". See list_screens.")));
         }
         let mut route = route_of(screen);

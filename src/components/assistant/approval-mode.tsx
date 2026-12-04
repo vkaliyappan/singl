@@ -138,14 +138,14 @@ export function ApprovalModePicker({
         aria-label={`Approval mode: ${text}`}
         title={`In singl: ${MODE[modes.local].label}. ThingWorx server: ${MODE[modes.server].label}.`}
         className={cn(
-          "flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-foreground/75 transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50 data-[popup-open]:bg-foreground/5",
+          "flex h-8 shrink-0 items-center gap-2 rounded-full px-2 text-sm font-medium text-foreground/75 transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50 data-[popup-open]:bg-foreground/5",
           shown.tint,
         )}
       >
         <Glyph className="size-4 shrink-0" />
         <span className="hidden max-w-40 truncate @md:inline">{text}</span>
       </PopoverTrigger>
-      <PopoverContent align="end" side="top" className="w-88 gap-0.5 p-1.5">
+      <PopoverContent align="end" side="top" className="w-88 gap-0 p-2">
         <div role="radiogroup" aria-label="Approval presets" className="contents">
           {PRESETS.map((p) => {
             const selected = same(p.modes, modes);
@@ -162,31 +162,31 @@ export function ApprovalModePicker({
                   onChange(p.modes);
                   setOpen(false);
                 }}
-                className="flex w-full cursor-pointer items-start gap-2.5 rounded-md px-2 py-1.5 text-left outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30"
+                className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-2 text-left outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30"
               >
-                <RowIcon className={cn("mt-0.5 size-4 shrink-0", look.tint)} aria-hidden />
+                <RowIcon className={cn("mt-0 size-4 shrink-0", look.tint)} aria-hidden />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-medium">{p.title}</span>
-                  <span className="block text-[11.5px] text-muted-foreground">{p.description}</span>
+                  <span className="block text-sm font-medium">{p.title}</span>
+                  <span className="block text-xs text-muted-foreground">{p.description}</span>
                 </span>
-                {selected && <IconCheck className="mt-0.5 size-4 shrink-0" aria-hidden />}
+                {selected && <IconCheck className="mt-0 size-4 shrink-0" aria-hidden />}
               </button>
             );
           })}
         </div>
-        <div className="mx-2 my-1 border-t" />
+        <div className="mx-2 my-2 border-t" />
         {SCOPES.map((s) => (
-          <div key={s.key} className="flex items-center gap-2 px-2 py-1.5">
+          <div key={s.key} className="flex items-center gap-2 px-2 py-2">
             <span className="min-w-0 flex-1">
-              <span className="block text-[12.5px] font-medium">{s.title}</span>
-              <span className="block truncate text-[11px] text-muted-foreground" title={s.hint}>
+              <span className="block text-xs font-medium">{s.title}</span>
+              <span className="block truncate text-xs text-muted-foreground" title={s.hint}>
                 {s.hint}
               </span>
             </span>
             <div
               role="radiogroup"
               aria-label={s.title}
-              className="flex shrink-0 rounded-md border bg-muted/40 p-0.5"
+              className="flex shrink-0 rounded-md border bg-muted/40 p-0"
             >
               {ORDER.map((m) => {
                 const on = modes[s.key] === m;
@@ -198,7 +198,7 @@ export function ApprovalModePicker({
                     aria-checked={on}
                     onClick={() => onChange({ ...modes, [s.key]: m })}
                     className={cn(
-                      "rounded px-2 py-0.5 text-[11.5px] outline-none focus-visible:ring-2 focus-visible:ring-ring/30",
+                      "rounded px-2 py-0 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/30",
                       on ? cn("bg-background font-medium shadow-sm", MODE[m].tint) : "text-muted-foreground hover:text-foreground",
                     )}
                   >

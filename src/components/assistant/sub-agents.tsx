@@ -121,18 +121,18 @@ function Stepper({
   const [lo, hi] = range;
   const set = (v: number) => onChange(Math.min(hi, Math.max(lo, v)));
   const btn =
-    "flex size-6 items-center justify-center rounded text-[13px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-40";
+    "flex size-6 items-center justify-center rounded text-sm text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-40";
   return (
     <div
       className={cn(
-        "flex items-center gap-2 px-2 py-1",
+        "flex items-center gap-2 px-2 py-2",
         disabled && "opacity-50",
       )}
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-[12.5px] font-medium">{label}</span>
+        <span className="block text-xs font-medium">{label}</span>
         <span
-          className="block truncate text-[11px] text-muted-foreground"
+          className="block truncate text-xs text-muted-foreground"
           title={hint}
         >
           {hint}
@@ -149,7 +149,7 @@ function Stepper({
           −
         </button>
         <span
-          className="w-6 text-center text-[12px] tabular-nums"
+          className="w-6 text-center text-xs tabular-nums"
           aria-live="polite"
         >
           {value}
@@ -253,7 +253,7 @@ export function SubAgentPicker({
             : `${info?.title ?? "This provider"} uses its own sub-agent behaviour`
         }
         className={cn(
-          "flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-foreground/75 transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50 data-[popup-open]:bg-foreground/5",
+          "flex h-8 shrink-0 items-center gap-2 rounded-full px-2 text-sm font-medium text-foreground/75 transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50 data-[popup-open]:bg-foreground/5",
           active && "text-violet-600 dark:text-violet-400",
           !sup.on && "opacity-60",
         )}
@@ -267,13 +267,13 @@ export function SubAgentPicker({
           </span>
         )}
       </PopoverTrigger>
-      <PopoverContent align="end" side="top" className="w-88 gap-0.5 p-1.5">
-        <label className="flex cursor-pointer items-center gap-2 px-2 py-1.5">
+      <PopoverContent align="end" side="top" className="w-88 gap-0 p-2">
+        <label className="flex cursor-pointer items-center gap-2 px-2 py-2">
           <span className="min-w-0 flex-1">
-            <span className="block text-[13px] font-medium">
+            <span className="block text-sm font-medium">
               Use sub-agents
             </span>
-            <span className="block text-[11.5px] text-muted-foreground">
+            <span className="block text-xs text-muted-foreground">
               Hand independent parts of the work to separate agents
             </span>
           </span>
@@ -286,7 +286,7 @@ export function SubAgentPicker({
         </label>
 
         {!sup.on && (
-          <p className="px-2 pb-1.5 text-[11.5px] text-muted-foreground">
+          <p className="px-2 pb-2 text-xs text-muted-foreground">
             {info?.title ?? "This provider"} runs sub-agents its own way; these
             settings apply to the Anthropic API, OpenRouter and Claude Code.
           </p>
@@ -297,12 +297,12 @@ export function SubAgentPicker({
             className={cn(!prefs.enabled && "pointer-events-none opacity-50")}
             aria-disabled={!prefs.enabled}
           >
-            <label className="flex cursor-pointer items-center gap-2 px-2 py-1">
+            <label className="flex cursor-pointer items-center gap-2 px-2 py-2">
               <span className="min-w-0 flex-1">
-                <span className="block text-[12.5px] font-medium">
+                <span className="block text-xs font-medium">
                   Prefer sub-agents
                 </span>
-                <span className="block text-[11px] text-muted-foreground">
+                <span className="block text-xs text-muted-foreground">
                   Split broad searches and independent work by default
                 </span>
               </span>
@@ -314,17 +314,17 @@ export function SubAgentPicker({
               />
             </label>
 
-            <div className="mx-2 my-1 border-t" />
-            <p className="px-2 pt-0.5 text-[11px] font-medium text-muted-foreground">
+            <div className="mx-2 my-2 border-t" />
+            <p className="px-2 pt-0 text-xs font-medium text-muted-foreground">
               Models · the assistant picks one per task
             </p>
             {models.length > 12 && (
-              <div className="px-2 py-1">
+              <div className="px-2 py-2">
                 <Input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter models…"
-                  className="h-7 text-[12px]"
+                  className="h-8 text-xs"
                 />
               </div>
             )}
@@ -342,7 +342,7 @@ export function SubAgentPicker({
                     role="checkbox"
                     aria-checked={on}
                     onClick={() => toggleModel(m.id)}
-                    className="flex w-full items-center gap-2 rounded-md px-2 py-1 text-left outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30"
+                    className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30"
                   >
                     <span
                       className={cn(
@@ -351,25 +351,25 @@ export function SubAgentPicker({
                           "border-primary bg-primary text-primary-foreground",
                       )}
                     >
-                      {on && <IconCheck className="size-3" />}
+                      {on && <IconCheck className="size-4" />}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-[12.5px]">
+                    <span className="min-w-0 flex-1 truncate text-xs">
                       {m.name}
                     </span>
-                    <span className="max-w-32 shrink-0 truncate font-mono text-[10.5px] text-muted-foreground">
+                    <span className="max-w-32 shrink-0 truncate font-mono text-xs text-muted-foreground">
                       {m.id}
                     </span>
                   </button>
                 );
               })}
               {!shown.length && (
-                <p className="px-2 py-1 text-[11.5px] text-muted-foreground">
+                <p className="px-2 py-2 text-xs text-muted-foreground">
                   {models.length ? "No model matches." : "Loading models…"}
                 </p>
               )}
             </div>
             {!picked.length && (
-              <p className="px-2 py-1 text-[11px] text-muted-foreground">
+              <p className="px-2 py-2 text-xs text-muted-foreground">
                 None picked:{" "}
                 {provider === "openrouter"
                   ? "sub-agents use the chat's model"
@@ -378,7 +378,7 @@ export function SubAgentPicker({
               </p>
             )}
 
-            <div className="mx-2 my-1 border-t" />
+            <div className="mx-2 my-2 border-t" />
             <Stepper
               label="At the same time"
               hint="Sub-agents running in parallel"
@@ -416,21 +416,21 @@ export function SubAgentPicker({
               onChange={(v) => set({ maxSteps: v })}
             />
             {sup.counts === "asked" && (
-              <p className="px-2 py-1 text-[11px] text-muted-foreground">
+              <p className="px-2 py-2 text-xs text-muted-foreground">
                 Claude Code has no limit flag: the counts are asked for in its
                 instructions.
               </p>
             )}
 
             {sup.steps && efforts.length > 0 && (
-              <div className="flex items-center gap-2 px-2 py-1">
-                <span className="min-w-0 flex-1 text-[12.5px] font-medium">
+              <div className="flex items-center gap-2 px-2 py-2">
+                <span className="min-w-0 flex-1 text-xs font-medium">
                   Effort
                 </span>
                 <div
                   role="radiogroup"
                   aria-label="Sub-agent effort"
-                  className="flex shrink-0 rounded-md border bg-muted/40 p-0.5"
+                  className="flex shrink-0 rounded-md border bg-muted/40 p-0"
                 >
                   {["", ...efforts].map((e) => {
                     const on = prefs.effort === e;
@@ -442,7 +442,7 @@ export function SubAgentPicker({
                         aria-checked={on}
                         onClick={() => set({ effort: e })}
                         className={cn(
-                          "rounded px-1.5 py-0.5 text-[11px] outline-none focus-visible:ring-2 focus-visible:ring-ring/30",
+                          "rounded px-2 py-0 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/30",
                           on
                             ? "bg-background font-medium shadow-sm"
                             : "text-muted-foreground hover:text-foreground",

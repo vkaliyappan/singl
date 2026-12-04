@@ -145,7 +145,7 @@ function ChatRow({
   return (
     <li
       className={cn(
-        "group/row flex items-center gap-1.5 rounded-md px-2 py-1.5 hover:bg-accent",
+        "group/row flex items-center gap-2 rounded-md px-2 py-2 hover:bg-accent",
         active && "bg-accent",
         selected && "bg-primary/10",
       )}
@@ -188,16 +188,16 @@ function ChatRow({
             className="min-w-0 flex-1 text-left"
             onClick={selecting ? onToggle : onOpen}
           >
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-2">
               {running && (
                 <IconLoader2
-                  className="size-3 shrink-0 animate-spin text-primary"
+                  className="size-4 shrink-0 animate-spin text-primary"
                   aria-label="Answering"
                 />
               )}
               <span className="truncate text-xs">{c.title || "Untitled"}</span>
             </span>
-            <span className="block text-[10px] text-muted-foreground">
+            <span className="block text-xs text-muted-foreground">
               {relativeTime(c.updatedAt ?? c.createdAt)} · {c.messageCount}{" "}
               messages
             </span>
@@ -356,7 +356,7 @@ export default function AssistantPage() {
   if (error) {
     return (
       <div className="p-8">
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">
           {error}
         </p>
       </div>
@@ -373,11 +373,11 @@ export default function AssistantPage() {
         className="flex w-72 shrink-0 flex-col border-r"
         aria-label="Chat history"
       >
-        <div className="flex h-10 shrink-0 items-center gap-1 border-b px-2.5">
+        <div className="flex h-10 shrink-0 items-center gap-2 border-b px-2">
           <span className="flex-1 text-xs font-medium">
             Chats
             {chats ? (
-              <span className="ml-1 text-muted-foreground">{chats.length}</span>
+              <span className="ml-2 text-muted-foreground">{chats.length}</span>
             ) : null}
           </span>
           <Button
@@ -403,20 +403,20 @@ export default function AssistantPage() {
         </div>
 
         <div className="relative shrink-0 border-b p-2">
-          <IconSearch className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <IconSearch className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search titles and messages"
             aria-label="Search chats"
-            className="h-7 pr-7 pl-7"
+            className="h-8 pr-8 pl-8"
           />
           {query && (
             <Button
               variant="ghost"
               size="icon-xs"
               aria-label="Clear search"
-              className="absolute top-1/2 right-3.5 -translate-y-1/2"
+              className="absolute top-1/2 right-4 -translate-y-1/2"
               onClick={() => setQuery("")}
             >
               <IconX />
@@ -425,7 +425,7 @@ export default function AssistantPage() {
         </div>
 
         {selecting && (
-          <div className="flex shrink-0 items-center gap-1 border-b bg-muted/30 px-2 py-1.5">
+          <div className="flex shrink-0 items-center gap-2 border-b bg-muted/30 px-2 py-2">
             <Checkbox
               checked={allSelected}
               onCheckedChange={() =>
@@ -433,7 +433,7 @@ export default function AssistantPage() {
               }
               aria-label="Select all"
             />
-            <span className="flex-1 text-[11px] text-muted-foreground">
+            <span className="flex-1 text-xs text-muted-foreground">
               {selected.size} selected
             </span>
             <Button
@@ -455,11 +455,11 @@ export default function AssistantPage() {
           </div>
         )}
 
-        <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
+        <div className="min-h-0 flex-1 overflow-y-auto p-2">
           {chats === null ? (
-            <div className="flex justify-center px-2 py-4 text-muted-foreground"><Spinner className="size-3.5" /></div>
+            <div className="flex justify-center px-2 py-4 text-muted-foreground"><Spinner className="size-4" /></div>
           ) : chats.length === 0 ? (
-            <p className="px-2 py-4 text-center text-[11px] text-muted-foreground">
+            <p className="px-2 py-4 text-center text-xs text-muted-foreground">
               {query
                 ? "No chat matches."
                 : "No chats yet. Ask something on the right."}
@@ -467,7 +467,7 @@ export default function AssistantPage() {
           ) : (
             grouped.map(([group, rows]) => (
               <section key={group} className="mb-2">
-                <h2 className="px-2 pt-1 pb-0.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+                <h2 className="px-2 pt-2 pb-0 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                   {group}
                 </h2>
                 <ul>

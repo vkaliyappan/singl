@@ -88,8 +88,8 @@ const editorTheme = EditorView.theme({
   "&.cm-focused": { outline: "none" },
   ".cm-scroller": {
     fontFamily: "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)",
-    fontSize: "11px",
-    lineHeight: "1.5",
+    fontSize: "12px",
+    lineHeight: "16px",
     maxHeight: "220px",
   },
   ".cm-content": { padding: "6px 8px", minHeight: "20px", caretColor: "currentColor" },

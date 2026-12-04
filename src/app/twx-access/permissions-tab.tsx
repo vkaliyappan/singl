@@ -56,7 +56,7 @@ const ACCESS_COL: GridColumn<PermissionRule> = {
   key: "access",
   label: "Access",
   kind: "text",
-  width: 110,
+  width: 112,
   value: (r) => (r.permitted ? "Allow" : "Deny"),
   render: (r) => <Access permitted={r.permitted} />,
 }
@@ -118,7 +118,7 @@ function Verdict({ d }: { d: PermissionDecision }) {
           d.allowed ? "text-success" : "text-destructive",
         )}
       >
-        {d.allowed ? <IconShieldCheck className="size-5" /> : <IconX className="size-5" />}
+        {d.allowed ? <IconShieldCheck className="size-6" /> : <IconX className="size-6" />}
         {d.allowed ? "Allowed" : "Denied"}
       </div>
       <p className="text-sm">{d.explanation}</p>
@@ -279,7 +279,7 @@ export function PermissionsTab({ env }: { env: string }) {
   )
 
   return (
-    <div className="flex flex-col gap-5 pt-2">
+    <div className="flex flex-col gap-6 pt-2">
       <form
         className="flex flex-wrap items-center gap-2"
         onSubmit={(e) => {
@@ -319,12 +319,12 @@ export function PermissionsTab({ env }: { env: string }) {
       </form>
 
       {error && (
-        <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive">{error}</p>
+        <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-4 text-xs text-destructive">{error}</p>
       )}
 
       {perms && (
         <>
-          <div className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+          <div className="flex flex-col gap-4 rounded-xl border bg-card p-4">
             <h2 className="text-sm font-medium">Can a user do this?</h2>
             <form
               className="flex flex-wrap items-center gap-2"

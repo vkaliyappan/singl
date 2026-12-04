@@ -711,11 +711,11 @@ export function DeployExplorer({
   return (
     <TooltipProvider>
       <div className="flex flex-col flex-1 h-full overflow-y-auto bg-background/50">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-border/40">
-            <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 shrink-0">
+            <div className="flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-primary/10 text-primary border border-primary/20 shrink-0">
                 <IconLayersLinked className="size-4" />
               </div>
               <div>
@@ -723,17 +723,17 @@ export function DeployExplorer({
                   <h1 className="text-sm font-semibold tracking-tight font-heading leading-none">
                     Deployment Pipeline
                   </h1>
-                  <Badge variant="outline" className="text-[10px] font-mono py-0 h-4 font-normal">
+                  <Badge variant="outline" className="text-xs font-mono py-0 h-4 font-normal">
                     ThingWorx CCD
                   </Badge>
                 </div>
-                <p className="text-[11px] text-muted-foreground mt-0.5 leading-tight">
+                <p className="text-xs text-muted-foreground mt-0 leading-tight">
                   Export from ThingWorx, unpack formatted XML into source control, package deployable bundles, and upload them to a SystemRepository.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <Button
                 variant="outline"
                 size="xs"
@@ -742,19 +742,19 @@ export function DeployExplorer({
                 title="Add to chat"
                 aria-label="Add deploy plan to chat"
               >
-                <IconMessagePlus className="size-3.5" />
+                <IconMessagePlus className="size-4" />
               </Button>
-              <Badge variant="secondary" className="text-[10px] font-normal py-0 h-5">
+              <Badge variant="secondary" className="text-xs font-normal py-0 h-6">
                 {projects.length} projects
               </Badge>
-              <Badge variant="outline" className="text-[10px] font-normal py-0 h-5">
+              <Badge variant="outline" className="text-xs font-normal py-0 h-6">
                 {envs.length} configured envs
               </Badge>
             </div>
           </div>
 
           {/* Pipeline Stepper Navigation */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             {stages.map((stage, idx) => {
               const Icon = stage.icon;
               const isActive = activeTab === stage.id;
@@ -764,7 +764,7 @@ export function DeployExplorer({
                   type="button"
                   onClick={() => setActiveTab(stage.id)}
                   className={cn(
-                    "relative flex items-center gap-3 p-2.5 rounded-lg border text-left transition-all cursor-pointer group",
+                    "relative flex items-center gap-4 p-2 rounded-lg border text-left transition-all cursor-pointer group",
                     isActive
                       ? "bg-card border-primary/40 shadow-xs ring-1 ring-primary/20"
                       : "bg-card/40 border-border/60 hover:bg-card/80 hover:border-border"
@@ -779,23 +779,23 @@ export function DeployExplorer({
                     )}
                   >
                     {stage.isRunning ? (
-                      <IconLoader2 className="size-3.5 animate-spin" />
+                      <IconLoader2 className="size-4 animate-spin" />
                     ) : stage.hasResult ? (
-                      <IconCircleCheck className="size-3.5 text-success" />
+                      <IconCircleCheck className="size-4 text-success" />
                     ) : (
-                      <Icon className="size-3.5" />
+                      <Icon className="size-4" />
                     )}
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1 leading-none">
-                      <span className="text-[10px] font-mono text-muted-foreground font-medium uppercase tracking-wider">
+                    <div className="flex items-center justify-between gap-2 leading-none">
+                      <span className="text-xs font-mono text-muted-foreground font-medium uppercase tracking-wider">
                         Stage {stage.number}
                       </span>
                       {stage.isRunning && (
                         <Badge
                           variant="secondary"
-                          className="text-[10px] px-1 py-0 h-4 bg-warning/10 text-warning border border-warning/20"
+                          className="text-xs px-2 py-0 h-4 bg-warning/10 text-warning border border-warning/20"
                         >
                           Running
                         </Badge>
@@ -803,23 +803,23 @@ export function DeployExplorer({
                       {!stage.isRunning && stage.hasResult && (
                         <Badge
                           variant="secondary"
-                          className="text-[10px] px-1 py-0 h-4 bg-success/10 text-success border border-success/20"
+                          className="text-xs px-2 py-0 h-4 bg-success/10 text-success border border-success/20"
                         >
                           Ready
                         </Badge>
                       )}
                     </div>
-                    <div className="font-medium text-xs text-foreground mt-0.5 leading-snug">
+                    <div className="font-medium text-xs text-foreground mt-0 leading-snug">
                       {stage.name}
                     </div>
-                    <div className="text-[10px] text-muted-foreground truncate leading-none mt-0.5">
+                    <div className="text-xs text-muted-foreground truncate leading-none mt-0">
                       {stage.subtitle}
                     </div>
                   </div>
 
                   {idx < stages.length - 1 && (
-                    <div className="hidden lg:flex absolute -right-2 top-1/2 -translate-y-1/2 z-10 size-3.5 rounded-full bg-border items-center justify-center pointer-events-none">
-                      <IconChevronRight className="size-2.5 text-muted-foreground" />
+                    <div className="hidden lg:flex absolute -right-2 top-1/2 -translate-y-1/2 z-10 size-4 rounded-full bg-border items-center justify-center pointer-events-none">
+                      <IconChevronRight className="size-4 text-muted-foreground" />
                     </div>
                   )}
                 </button>
@@ -828,35 +828,35 @@ export function DeployExplorer({
           </div>
 
           {/* Main Workspace Area (2 Columns) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             {/* Left Column: Stage Configuration Card */}
-            <div className="lg:col-span-6 space-y-3">
+            <div className="lg:col-span-6 space-y-4">
               {/* STAGE 1: EXPORT */}
               {activeTab === "export" && (
                 <Card className="border-border/60 shadow-xs gap-0 py-0">
-                  <CardHeader className="border-b border-border/40 py-2.5 px-3.5">
+                  <CardHeader className="border-b border-border/40 py-2 px-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <IconCloudDownload className="size-3.5 text-primary" />
+                      <div className="flex items-center gap-2">
+                        <IconCloudDownload className="size-4 text-primary" />
                         <CardTitle className="text-xs font-semibold">Stage 1: Export from ThingWorx</CardTitle>
                       </div>
-                      <Badge variant="outline" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="outline" className="text-xs font-mono py-0 h-4">
                         export-deploymentfiles
                       </Badge>
                     </div>
-                    <CardDescription className="text-[11px] text-muted-foreground">
+                    <CardDescription className="text-xs text-muted-foreground">
                       Export ThingWorx project ZIP packages into the local export destination folder.
                     </CardDescription>
                   </CardHeader>
 
-                  <CardContent className="space-y-2.5 p-3.5">
+                  <CardContent className="space-y-2 p-4">
                     {/* Environment */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">
+                        <Label className="text-xs font-medium">
                           Environment <span className="text-destructive">*</span>
                         </Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--env</span>
+                        <span className="text-xs text-muted-foreground font-mono">--env</span>
                       </div>
                       <Select
                         value={exportEnv}
@@ -881,18 +881,18 @@ export function DeployExplorer({
                           ))}
                         </SelectContent>
                       </Select>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Loads API URL and AppKey configured in Settings for this environment.
                       </p>
                     </div>
 
                     {/* Parent Directory */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Parent Directory Name</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--parent</span>
+                        <Label className="text-xs font-medium">Parent Directory Name</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--parent</span>
                       </div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <Input
                           className="h-8 text-xs font-mono"
                           placeholder="Auto timestamp (YYYYMMDD-HHmmss)"
@@ -907,11 +907,11 @@ export function DeployExplorer({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="h-8 px-2 shrink-0 text-xs gap-1"
+                                className="h-8 px-2 shrink-0 text-xs gap-2"
                                 onClick={() => setExportParent(formatCurrentTimestamp())}
                                 disabled={exportRunning}
                               >
-                                <IconClock className="size-3" />
+                                <IconClock className="size-4" />
                                 <span>Now</span>
                               </Button>
                             }
@@ -919,16 +919,16 @@ export function DeployExplorer({
                           <TooltipContent>Insert current timestamp</TooltipContent>
                         </Tooltip>
                       </div>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Shared parent folder name in SystemRepository and locally under <code className="font-mono">./export/</code>.
                       </p>
                     </div>
 
                     {/* Suffix */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Folder & ZIP Suffix</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--suffix</span>
+                        <Label className="text-xs font-medium">Folder & ZIP Suffix</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--suffix</span>
                       </div>
                       <Input
                         className="h-8 text-xs"
@@ -937,16 +937,16 @@ export function DeployExplorer({
                         onChange={(e) => setExportSuffix(e.target.value)}
                         disabled={exportRunning}
                       />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Appended to each project folder and ZIP file name.
                       </p>
                     </div>
 
                     {/* Project Filter */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Project Filter</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--project</span>
+                        <Label className="text-xs font-medium">Project Filter</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--project</span>
                       </div>
                       <Select
                         value={exportProject}
@@ -959,14 +959,14 @@ export function DeployExplorer({
                         <SelectContent>
                           <SelectItem value={ALL_PROJECTS}>
                             <span className="font-medium text-xs">All Projects</span>
-                            <span className="ml-2 text-muted-foreground text-[10px]">
+                            <span className="ml-2 text-muted-foreground text-xs">
                               ({exportProjects.length})
                             </span>
                           </SelectItem>
                           {exportProjects.map((p) => (
                             <SelectItem key={p.key} value={p.key}>
                               <span className="text-xs">{p.alias}</span>
-                              <span className="ml-1.5 text-muted-foreground font-mono text-[10px]">
+                              <span className="ml-2 text-muted-foreground font-mono text-xs">
                                 ({p.key})
                               </span>
                             </SelectItem>
@@ -977,11 +977,11 @@ export function DeployExplorer({
 
                     {/* Dry Run Toggle */}
                     <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                      <div className="space-y-0.5">
+                      <div className="space-y-0">
                         <Label htmlFor="export-dryrun" className="text-xs font-medium cursor-pointer">
                           Dry Run Mode
                         </Label>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-xs text-muted-foreground leading-tight">
                           Preview actions without calling ThingWorx or writing files.
                         </p>
                       </div>
@@ -994,24 +994,24 @@ export function DeployExplorer({
                     </div>
                   </CardContent>
 
-                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2.5 px-3.5 bg-muted/10">
-                    <div className="text-[10px] text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-[260px]">
+                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2 px-4 bg-muted/10">
+                    <div className="text-xs text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-66">
                       ./export/{exportParent || "[timestamp]"}
                     </div>
                     <Button
                       size="sm"
-                      className="h-8 px-3 text-xs font-medium"
+                      className="h-8 px-4 text-xs font-medium"
                       onClick={handleExport}
                       disabled={exportRunning || !exportEnv}
                     >
                       {exportRunning ? (
                         <>
-                          <IconLoader2 className="size-3 animate-spin mr-1.5" />
+                          <IconLoader2 className="size-4 animate-spin mr-2" />
                           Exporting…
                         </>
                       ) : (
                         <>
-                          <IconPlayerPlay className="size-3 mr-1.5" />
+                          <IconPlayerPlay className="size-4 mr-2" />
                           Run Export
                         </>
                       )}
@@ -1023,30 +1023,30 @@ export function DeployExplorer({
               {/* STAGE 2: EXTRACT */}
               {activeTab === "extract" && (
                 <Card className="border-border/60 shadow-xs gap-0 py-0">
-                  <CardHeader className="border-b border-border/40 py-2.5 px-3.5">
+                  <CardHeader className="border-b border-border/40 py-2 px-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <IconArchive className="size-3.5 text-primary" />
+                      <div className="flex items-center gap-2">
+                        <IconArchive className="size-4 text-primary" />
                         <CardTitle className="text-xs font-semibold">Stage 2: Extract & Format</CardTitle>
                       </div>
-                      <Badge variant="outline" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="outline" className="text-xs font-mono py-0 h-4">
                         extract-deploymentfiles
                       </Badge>
                     </div>
-                    <CardDescription className="text-[11px] text-muted-foreground">
+                    <CardDescription className="text-xs text-muted-foreground">
                       Unpack project ZIPs, format XML entities, and structure into WindchillClients.
                     </CardDescription>
                   </CardHeader>
 
-                  <CardContent className="space-y-2.5 p-3.5">
+                  <CardContent className="space-y-2 p-4">
                     {/* Quick helper if export result exists */}
                     {exportResult?.exportedDir && extractInput !== exportResult.exportedDir && (
                       <div className="flex items-center justify-between p-2 rounded-md border border-primary/30 bg-primary/5 text-xs">
-                        <div className="flex items-center gap-1.5 text-foreground truncate min-w-0">
-                          <IconSparkles className="size-3.5 text-primary shrink-0" />
-                          <span className="truncate text-[11px]">
+                        <div className="flex items-center gap-2 text-foreground truncate min-w-0">
+                          <IconSparkles className="size-4 text-primary shrink-0" />
+                          <span className="truncate text-xs">
                             Recent Export:{" "}
-                            <code className="font-mono text-[10px]">
+                            <code className="font-mono text-xs">
                               {exportResult.exportedDir}
                             </code>
                           </span>
@@ -1054,7 +1054,7 @@ export function DeployExplorer({
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-6 text-[10px] px-2 shrink-0 ml-2"
+                          className="h-6 text-xs px-2 shrink-0 ml-2"
                           onClick={() => setExtractInput(exportResult.exportedDir)}
                         >
                           Use folder
@@ -1063,12 +1063,12 @@ export function DeployExplorer({
                     )}
 
                     {/* Input Directory */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">
+                        <Label className="text-xs font-medium">
                           Input Export Directory <span className="text-destructive">*</span>
                         </Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--input</span>
+                        <span className="text-xs text-muted-foreground font-mono">--input</span>
                       </div>
                       <PathInput
                         directory
@@ -1079,16 +1079,16 @@ export function DeployExplorer({
                         onPick={setExtractInput}
                         disabled={extractRunning}
                       />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         The directory containing the exported project folders and ZIPs.
                       </p>
                     </div>
 
                     {/* Output Directory */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Output Workspace Directory</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--output</span>
+                        <Label className="text-xs font-medium">Output Workspace Directory</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--output</span>
                       </div>
                       <PathInput
                         directory
@@ -1099,16 +1099,16 @@ export function DeployExplorer({
                         onPick={setExtractOutput}
                         disabled={extractRunning}
                       />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         WindchillClients root destination where project XML entities will be formatted.
                       </p>
                     </div>
 
                     {/* Project Filter */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Project Filter</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--project</span>
+                        <Label className="text-xs font-medium">Project Filter</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--project</span>
                       </div>
                       <Select
                         value={extractProject}
@@ -1121,14 +1121,14 @@ export function DeployExplorer({
                         <SelectContent>
                           <SelectItem value={ALL_PROJECTS}>
                             <span className="font-medium text-xs">All Projects</span>
-                            <span className="ml-2 text-muted-foreground text-[10px]">
+                            <span className="ml-2 text-muted-foreground text-xs">
                               ({projects.length})
                             </span>
                           </SelectItem>
                           {projects.map((p) => (
                             <SelectItem key={p.key} value={p.key}>
                               <span className="text-xs">{p.alias}</span>
-                              <span className="ml-1.5 text-muted-foreground font-mono text-[10px]">
+                              <span className="ml-2 text-muted-foreground font-mono text-xs">
                                 ({p.key})
                               </span>
                             </SelectItem>
@@ -1139,11 +1139,11 @@ export function DeployExplorer({
 
                     {/* Dry Run Toggle */}
                     <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                      <div className="space-y-0.5">
+                      <div className="space-y-0">
                         <Label htmlFor="extract-dryrun" className="text-xs font-medium cursor-pointer">
                           Dry Run Mode
                         </Label>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-xs text-muted-foreground leading-tight">
                           Simulate extraction without writing or modifying files on disk.
                         </p>
                       </div>
@@ -1156,24 +1156,24 @@ export function DeployExplorer({
                     </div>
                   </CardContent>
 
-                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2.5 px-3.5 bg-muted/10">
-                    <div className="text-[10px] text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-[260px]">
+                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2 px-4 bg-muted/10">
+                    <div className="text-xs text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-66">
                       {extractOutput || "./WindchillClients/ThingWorx"}
                     </div>
                     <Button
                       size="sm"
-                      className="h-8 px-3 text-xs font-medium"
+                      className="h-8 px-4 text-xs font-medium"
                       onClick={handleExtract}
                       disabled={extractRunning || !extractInput.trim()}
                     >
                       {extractRunning ? (
                         <>
-                          <IconLoader2 className="size-3 animate-spin mr-1.5" />
+                          <IconLoader2 className="size-4 animate-spin mr-2" />
                           Extracting…
                         </>
                       ) : (
                         <>
-                          <IconPlayerPlay className="size-3 mr-1.5" />
+                          <IconPlayerPlay className="size-4 mr-2" />
                           Run Extract
                         </>
                       )}
@@ -1185,30 +1185,30 @@ export function DeployExplorer({
               {/* STAGE 3: UPDATE CONFIGS */}
               {activeTab === "configs" && (
                 <Card className="border-border/60 shadow-xs gap-0 py-0">
-                  <CardHeader className="border-b border-border/40 py-2.5 px-3.5">
+                  <CardHeader className="border-b border-border/40 py-2 px-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <IconPlugConnected className="size-3.5 text-primary" />
+                      <div className="flex items-center gap-2">
+                        <IconPlugConnected className="size-4 text-primary" />
                         <CardTitle className="text-xs font-semibold">Stage 3: Update Connector Configs</CardTitle>
                       </div>
-                      <Badge variant="outline" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="outline" className="text-xs font-mono py-0 h-4">
                         update-connectors
                       </Badge>
                     </div>
-                    <CardDescription className="text-[11px] text-muted-foreground">
+                    <CardDescription className="text-xs text-muted-foreground">
                       Point Integration Connectors at the target environment before bundling. URLs are
                       replaced in each connector&apos;s configuration tables and properties.
                     </CardDescription>
                   </CardHeader>
 
-                  <CardContent className="space-y-2.5 p-3.5">
+                  <CardContent className="space-y-2 p-4">
                     {/* Source Directory */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">
+                        <Label className="text-xs font-medium">
                           Source Directory <span className="text-destructive">*</span>
                         </Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--source</span>
+                        <span className="text-xs text-muted-foreground font-mono">--source</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="min-w-0 flex-1">
@@ -1229,30 +1229,30 @@ export function DeployExplorer({
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="h-8 px-2 shrink-0 text-xs gap-1"
+                          className="h-8 px-2 shrink-0 text-xs gap-2"
                           onClick={() => scanConnectors(configSource)}
                           disabled={configRunning || connectorsLoading || !configSource.trim()}
                         >
                           {connectorsLoading ? (
-                            <IconLoader2 className="size-3 animate-spin" />
+                            <IconLoader2 className="size-4 animate-spin" />
                           ) : (
-                            <IconSearch className="size-3" />
+                            <IconSearch className="size-4" />
                           )}
                           <span>Scan</span>
                         </Button>
                       </div>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Extracted entities (project folders with Things/).
                       </p>
                     </div>
 
                     {/* Destination Directory */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">
+                        <Label className="text-xs font-medium">
                           Destination Directory <span className="text-destructive">*</span>
                         </Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--dest</span>
+                        <span className="text-xs text-muted-foreground font-mono">--dest</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="min-w-0 flex-1">
@@ -1280,7 +1280,7 @@ export function DeployExplorer({
                           </Button>
                         )}
                       </div>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         {configInPlace
                           ? "Same as source: the connector files are updated in place."
                           : "The source is copied here (existing files are overwritten) and the connectors are updated in the copy."}
@@ -1289,28 +1289,28 @@ export function DeployExplorer({
 
                     {/* Connectors */}
                     {connectorsError && (
-                      <p className="text-[11px] text-destructive">{connectorsError}</p>
+                      <p className="text-xs text-destructive">{connectorsError}</p>
                     )}
                     {!connectorsError && connectorsScanned && connectors.length === 0 && !connectorsLoading && (
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         No Integration Connectors found in this directory.
                       </p>
                     )}
 
                     {connectorOrigins.length > 0 && (
-                      <div className="space-y-1.5">
-                        <Label className="text-[11px] font-medium">Replace URL everywhere</Label>
+                      <div className="space-y-2">
+                        <Label className="text-xs font-medium">Replace URL everywhere</Label>
                         {connectorOrigins.map(({ origin, count }) => {
                           const value = globalUrlMap[origin] ?? "";
                           const invalid = !!value.trim() && !ORIGIN_RE.test(value.trim());
                           return (
-                            <div key={origin} className="space-y-0.5">
-                              <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                            <div key={origin} className="space-y-0">
+                              <div className="flex items-center gap-2 text-xs text-muted-foreground">
                                 <span className="font-mono truncate">{origin}</span>
                                 <span className="shrink-0">· {count} connector(s)</span>
                               </div>
                               <Input
-                                className={cn("h-7 text-xs font-mono", invalid && "border-destructive")}
+                                className={cn("h-8 text-xs font-mono", invalid && "border-destructive")}
                                 placeholder="https://new-host.example.com"
                                 value={value}
                                 onChange={(e) =>
@@ -1321,7 +1321,7 @@ export function DeployExplorer({
                             </div>
                           );
                         })}
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-xs text-muted-foreground leading-tight">
                           Scheme and host only (e.g. <code className="font-mono">https://host.example.com</code>).
                           Paths after the host are kept.
                         </p>
@@ -1329,20 +1329,20 @@ export function DeployExplorer({
                     )}
 
                     {connectors.length > 0 && (
-                      <div className="space-y-1.5">
-                        <Label className="text-[11px] font-medium">
+                      <div className="space-y-2">
+                        <Label className="text-xs font-medium">
                           Integration Connectors ({connectors.length})
                         </Label>
-                        <div className="space-y-1.5 max-h-[420px] overflow-y-auto pr-0.5">
+                        <div className="space-y-2 max-h-106 overflow-y-auto pr-0">
                           {connectors.map((c) => (
-                            <div key={c.relPath} className="rounded-md border bg-background/50 p-2 space-y-1.5">
+                            <div key={c.relPath} className="rounded-md border bg-background/50 p-2 space-y-2">
                               <div className="min-w-0">
                                 <div className="text-xs font-medium truncate">{c.name}</div>
-                                <div className="text-[10px] text-muted-foreground font-mono truncate" title={c.relPath}>
+                                <div className="text-xs text-muted-foreground font-mono truncate" title={c.relPath}>
                                   {c.relPath}
                                 </div>
                                 {c.baseUrl && (
-                                  <div className="text-[10px] text-muted-foreground truncate" title={c.baseUrl}>
+                                  <div className="text-xs text-muted-foreground truncate" title={c.baseUrl}>
                                     BaseURL: <span className="font-mono">{c.baseUrl}</span>
                                   </div>
                                 )}
@@ -1353,14 +1353,14 @@ export function DeployExplorer({
                                 const value = urlOverrides[key] ?? globalUrlMap[u.origin] ?? "";
                                 const invalid = !!value.trim() && !ORIGIN_RE.test(value.trim());
                                 return (
-                                  <div key={key} className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5">
-                                    <span className="text-[10px] font-mono truncate text-muted-foreground" title={u.origin}>
+                                  <div key={key} className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                                    <span className="text-xs font-mono truncate text-muted-foreground" title={u.origin}>
                                       {u.origin}
-                                      <span className="ml-1">×{u.occurrences}</span>
+                                      <span className="ml-2">×{u.occurrences}</span>
                                     </span>
-                                    <IconArrowRight className="size-3 text-muted-foreground" />
+                                    <IconArrowRight className="size-4 text-muted-foreground" />
                                     <Input
-                                      className={cn("h-7 text-[11px] font-mono", invalid && "border-destructive")}
+                                      className={cn("h-8 text-xs font-mono", invalid && "border-destructive")}
                                       placeholder="unchanged"
                                       value={value}
                                       onChange={(e) =>
@@ -1373,14 +1373,14 @@ export function DeployExplorer({
                               })}
 
                               {c.username !== null && (
-                                <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5">
-                                  <span className="text-[10px] truncate text-muted-foreground">
+                                <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                                  <span className="text-xs truncate text-muted-foreground">
                                     AuthUsername:{" "}
                                     <span className="font-mono">{c.username || "(empty)"}</span>
                                   </span>
-                                  <IconArrowRight className="size-3 text-muted-foreground" />
+                                  <IconArrowRight className="size-4 text-muted-foreground" />
                                   <Input
-                                    className="h-7 text-[11px] font-mono"
+                                    className="h-8 text-xs font-mono"
                                     placeholder="unchanged"
                                     value={usernameInputs[c.relPath] ?? ""}
                                     onChange={(e) =>
@@ -1398,8 +1398,8 @@ export function DeployExplorer({
                             </div>
                           ))}
                         </div>
-                        <p className="text-[10px] text-muted-foreground leading-tight flex items-start gap-1">
-                          <IconAlertTriangle className="size-3 shrink-0 mt-px" />
+                        <p className="text-xs text-muted-foreground leading-tight flex items-start gap-2">
+                          <IconAlertTriangle className="size-4 shrink-0 mt-px" />
                           Passwords (AuthPassword) are never included in exports, so they cannot be set here.
                           Set them on the target server after import.
                         </p>
@@ -1409,11 +1409,11 @@ export function DeployExplorer({
                     {/* Clean destination — only for a separate copy */}
                     {!configInPlace && (
                       <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                        <div className="space-y-0.5">
+                        <div className="space-y-0">
                           <Label htmlFor="config-clean" className="text-xs font-medium cursor-pointer">
                             Clear Destination First
                           </Label>
-                          <p className="text-[10px] text-muted-foreground leading-tight">
+                          <p className="text-xs text-muted-foreground leading-tight">
                             Delete the destination folder before copying, so no old files end up in the bundle.
                           </p>
                         </div>
@@ -1428,11 +1428,11 @@ export function DeployExplorer({
 
                     {/* Dry Run Toggle */}
                     <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                      <div className="space-y-0.5">
+                      <div className="space-y-0">
                         <Label htmlFor="config-dryrun" className="text-xs font-medium cursor-pointer">
                           Dry Run Mode
                         </Label>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-xs text-muted-foreground leading-tight">
                           Preview replacements without copying or writing files.
                         </p>
                       </div>
@@ -1445,15 +1445,15 @@ export function DeployExplorer({
                     </div>
                   </CardContent>
 
-                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2.5 px-3.5 bg-muted/10">
-                    <div className="text-[10px] text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-[260px]">
+                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2 px-4 bg-muted/10">
+                    <div className="text-xs text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-66">
                       {invalidUrls.length > 0
                         ? <span className="text-destructive">Invalid URL: {invalidUrls[0]}</span>
                         : `${configPlan.length} connector(s) to update`}
                     </div>
                     <Button
                       size="sm"
-                      className="h-8 px-3 text-xs font-medium"
+                      className="h-8 px-4 text-xs font-medium"
                       onClick={() => setConfigConfirmOpen(true)}
                       disabled={
                         configRunning ||
@@ -1465,12 +1465,12 @@ export function DeployExplorer({
                     >
                       {configRunning ? (
                         <>
-                          <IconLoader2 className="size-3 animate-spin mr-1.5" />
+                          <IconLoader2 className="size-4 animate-spin mr-2" />
                           Updating…
                         </>
                       ) : (
                         <>
-                          <IconPlayerPlay className="size-3 mr-1.5" />
+                          <IconPlayerPlay className="size-4 mr-2" />
                           Run Update
                         </>
                       )}
@@ -1510,33 +1510,33 @@ export function DeployExplorer({
                   ) : (
                     <div className="border rounded-md overflow-hidden">
                       <div className="max-h-80 overflow-auto">
-                        <table className="w-full text-[11px]">
+                        <table className="w-full text-xs">
                           <thead className="bg-muted/50 sticky top-0">
                             <tr className="text-left text-muted-foreground">
-                              <th className="px-2 py-1 font-medium">Connector</th>
-                              <th className="px-2 py-1 font-medium">Old</th>
-                              <th className="px-2 py-1 font-medium">New</th>
+                              <th className="px-2 py-2 font-medium">Connector</th>
+                              <th className="px-2 py-2 font-medium">Old</th>
+                              <th className="px-2 py-2 font-medium">New</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-border/40">
                             {configPlan.flatMap((p) => [
                               ...p.urlChanges.map((u) => (
                                 <tr key={`${p.connector.relPath}|${u.from}`}>
-                                  <td className="px-2 py-1 font-medium break-all">{p.connector.name}</td>
-                                  <td className="px-2 py-1 font-mono break-all text-muted-foreground">
-                                    {u.from} <span className="text-[10px]">×{u.occurrences}</span>
+                                  <td className="px-2 py-2 font-medium break-all">{p.connector.name}</td>
+                                  <td className="px-2 py-2 font-mono break-all text-muted-foreground">
+                                    {u.from} <span className="text-xs">×{u.occurrences}</span>
                                   </td>
-                                  <td className="px-2 py-1 font-mono break-all">{u.to}</td>
+                                  <td className="px-2 py-2 font-mono break-all">{u.to}</td>
                                 </tr>
                               )),
                               ...(p.usernameChange !== null
                                 ? [
                                     <tr key={`${p.connector.relPath}|username`}>
-                                      <td className="px-2 py-1 font-medium break-all">{p.connector.name}</td>
-                                      <td className="px-2 py-1 font-mono break-all text-muted-foreground">
+                                      <td className="px-2 py-2 font-medium break-all">{p.connector.name}</td>
+                                      <td className="px-2 py-2 font-mono break-all text-muted-foreground">
                                         AuthUsername: {p.connector.username || "(empty)"}
                                       </td>
-                                      <td className="px-2 py-1 font-mono break-all">
+                                      <td className="px-2 py-2 font-mono break-all">
                                         {p.usernameChange || "(empty)"}
                                       </td>
                                     </tr>,
@@ -1554,7 +1554,7 @@ export function DeployExplorer({
                       Cancel
                     </Button>
                     <Button size="sm" onClick={handleConfigUpdate}>
-                      <IconPlugConnected className="size-3 mr-1.5" />
+                      <IconPlugConnected className="size-4 mr-2" />
                       {configDryRun ? "Run dry run" : `Apply to ${configPlan.length} connector(s)`}
                     </Button>
                   </DialogFooter>
@@ -1564,27 +1564,27 @@ export function DeployExplorer({
               {/* STAGE 4: BUNDLE */}
               {activeTab === "bundle" && (
                 <Card className="border-border/60 shadow-xs gap-0 py-0">
-                  <CardHeader className="border-b border-border/40 py-2.5 px-3.5">
+                  <CardHeader className="border-b border-border/40 py-2 px-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <IconPackage className="size-3.5 text-primary" />
+                      <div className="flex items-center gap-2">
+                        <IconPackage className="size-4 text-primary" />
                         <CardTitle className="text-xs font-semibold">Stage 4: Bundle Release</CardTitle>
                       </div>
-                      <Badge variant="outline" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="outline" className="text-xs font-mono py-0 h-4">
                         twx bundle
                       </Badge>
                     </div>
-                    <CardDescription className="text-[11px] text-muted-foreground">
+                    <CardDescription className="text-xs text-muted-foreground">
                       Package local WindchillClients projects into clean distributable release ZIPs.
                     </CardDescription>
                   </CardHeader>
 
-                  <CardContent className="space-y-2.5 p-3.5">
+                  <CardContent className="space-y-2 p-4">
                     {/* Source Directory */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Source Directory</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--src</span>
+                        <Label className="text-xs font-medium">Source Directory</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--src</span>
                       </div>
                       <PathInput
                         directory
@@ -1595,16 +1595,16 @@ export function DeployExplorer({
                         onPick={setBundleSrc}
                         disabled={bundleRunning}
                       />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Folder containing the project subfolders.
                       </p>
                     </div>
 
                     {/* Destination Directory */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Destination Directory</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--dest</span>
+                        <Label className="text-xs font-medium">Destination Directory</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--dest</span>
                       </div>
                       <PathInput
                         directory
@@ -1615,16 +1615,16 @@ export function DeployExplorer({
                         onPick={setBundleDest}
                         disabled={bundleRunning}
                       />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Output location where final release ZIP archives are created.
                       </p>
                     </div>
 
                     {/* Project Filter */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Project Filter</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--project</span>
+                        <Label className="text-xs font-medium">Project Filter</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--project</span>
                       </div>
                       <Select
                         value={bundleProject}
@@ -1637,14 +1637,14 @@ export function DeployExplorer({
                         <SelectContent>
                           <SelectItem value={ALL_PROJECTS}>
                             <span className="font-medium text-xs">All Projects</span>
-                            <span className="ml-2 text-muted-foreground text-[10px]">
+                            <span className="ml-2 text-muted-foreground text-xs">
                               ({bundleProjects.length})
                             </span>
                           </SelectItem>
                           {bundleProjects.map((p) => (
                             <SelectItem key={p.alias} value={p.alias}>
                               <span className="text-xs">{p.alias}</span>
-                              <span className="ml-1.5 text-muted-foreground font-mono text-[10px]">
+                              <span className="ml-2 text-muted-foreground font-mono text-xs">
                                 ({p.projectName})
                               </span>
                             </SelectItem>
@@ -1655,11 +1655,11 @@ export function DeployExplorer({
 
                     {/* Dry Run Toggle */}
                     <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                      <div className="space-y-0.5">
+                      <div className="space-y-0">
                         <Label htmlFor="bundle-dryrun" className="text-xs font-medium cursor-pointer">
                           Dry Run Mode
                         </Label>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-xs text-muted-foreground leading-tight">
                           Preview bundles without writing ZIP files to destination.
                         </p>
                       </div>
@@ -1672,24 +1672,24 @@ export function DeployExplorer({
                     </div>
                   </CardContent>
 
-                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2.5 px-3.5 bg-muted/10">
-                    <div className="text-[10px] text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-[260px]">
+                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2 px-4 bg-muted/10">
+                    <div className="text-xs text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-66">
                       {bundleDest || "./bundles"}
                     </div>
                     <Button
                       size="sm"
-                      className="h-8 px-3 text-xs font-medium"
+                      className="h-8 px-4 text-xs font-medium"
                       onClick={handleBundle}
                       disabled={bundleRunning}
                     >
                       {bundleRunning ? (
                         <>
-                          <IconLoader2 className="size-3 animate-spin mr-1.5" />
+                          <IconLoader2 className="size-4 animate-spin mr-2" />
                           Bundling…
                         </>
                       ) : (
                         <>
-                          <IconPlayerPlay className="size-3 mr-1.5" />
+                          <IconPlayerPlay className="size-4 mr-2" />
                           Run Bundle
                         </>
                       )}
@@ -1701,30 +1701,30 @@ export function DeployExplorer({
               {/* STAGE 5: BACKUP */}
               {activeTab === "backup" && (
                 <Card className="border-border/60 shadow-xs gap-0 py-0">
-                  <CardHeader className="border-b border-border/40 py-2.5 px-3.5">
+                  <CardHeader className="border-b border-border/40 py-2 px-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <IconDatabaseExport className="size-3.5 text-primary" />
+                      <div className="flex items-center gap-2">
+                        <IconDatabaseExport className="size-4 text-primary" />
                         <CardTitle className="text-xs font-semibold">Stage 5: Backup Target Server</CardTitle>
                       </div>
-                      <Badge variant="outline" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="outline" className="text-xs font-mono py-0 h-4">
                         backup-deploymentfiles
                       </Badge>
                     </div>
-                    <CardDescription className="text-[11px] text-muted-foreground">
+                    <CardDescription className="text-xs text-muted-foreground">
                       Before deploying, back up the current projects on the target server as source-control
                       entities or ZIP files in its SystemRepository. Nothing is downloaded.
                     </CardDescription>
                   </CardHeader>
 
-                  <CardContent className="space-y-2.5 p-3.5">
+                  <CardContent className="space-y-2 p-4">
                     {/* Environment */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">
+                        <Label className="text-xs font-medium">
                           Environment <span className="text-destructive">*</span>
                         </Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--env</span>
+                        <span className="text-xs text-muted-foreground font-mono">--env</span>
                       </div>
                       <Select
                         value={backupEnv}
@@ -1749,20 +1749,20 @@ export function DeployExplorer({
                           ))}
                         </SelectContent>
                       </Select>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         The server you are about to deploy to.
                       </p>
                     </div>
 
                     {/* Backup Folder */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">
+                        <Label className="text-xs font-medium">
                           Backup Folder Name <span className="text-destructive">*</span>
                         </Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--parent</span>
+                        <span className="text-xs text-muted-foreground font-mono">--parent</span>
                       </div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <Input
                           className="h-8 text-xs font-mono"
                           placeholder="Backup_20261009-101500"
@@ -1777,11 +1777,11 @@ export function DeployExplorer({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="h-8 px-2 shrink-0 text-xs gap-1"
+                                className="h-8 px-2 shrink-0 text-xs gap-2"
                                 onClick={() => setBackupParent(`Backup_${formatCurrentTimestamp()}`)}
                                 disabled={backupRunning}
                               >
-                                <IconClock className="size-3" />
+                                <IconClock className="size-4" />
                                 <span>Now</span>
                               </Button>
                             }
@@ -1789,16 +1789,16 @@ export function DeployExplorer({
                           <TooltipContent>Insert current timestamp</TooltipContent>
                         </Tooltip>
                       </div>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Folder in SystemRepository; each project goes in its own subfolder.
                       </p>
                     </div>
 
                     {/* Suffix */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Folder Suffix</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--suffix</span>
+                        <Label className="text-xs font-medium">Folder Suffix</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--suffix</span>
                       </div>
                       <Input
                         className="h-8 text-xs"
@@ -1807,16 +1807,16 @@ export function DeployExplorer({
                         onChange={(e) => setBackupSuffix(e.target.value)}
                         disabled={backupRunning}
                       />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Appended to each project folder name.
                       </p>
                     </div>
 
                     {/* Project Filter */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">Project Filter</Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--project</span>
+                        <Label className="text-xs font-medium">Project Filter</Label>
+                        <span className="text-xs text-muted-foreground font-mono">--project</span>
                       </div>
                       <Select
                         value={backupProject}
@@ -1829,14 +1829,14 @@ export function DeployExplorer({
                         <SelectContent>
                           <SelectItem value={ALL_PROJECTS}>
                             <span className="font-medium text-xs">All Projects</span>
-                            <span className="ml-2 text-muted-foreground text-[10px]">
+                            <span className="ml-2 text-muted-foreground text-xs">
                               ({backupProjects.length})
                             </span>
                           </SelectItem>
                           {backupProjects.map((p) => (
                             <SelectItem key={p.key} value={p.key}>
                               <span className="text-xs">{p.alias}</span>
-                              <span className="ml-1.5 text-muted-foreground font-mono text-[10px]">
+                              <span className="ml-2 text-muted-foreground font-mono text-xs">
                                 ({p.key})
                               </span>
                             </SelectItem>
@@ -1847,11 +1847,11 @@ export function DeployExplorer({
 
                     {/* ZIP Toggle */}
                     <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                      <div className="space-y-0.5">
+                      <div className="space-y-0">
                         <Label htmlFor="backup-zip" className="text-xs font-medium cursor-pointer">
                           Backup as ZIP File
                         </Label>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-xs text-muted-foreground leading-tight">
                           {backupZip
                             ? "One ZIP per project, saved in its project folder."
                             : "Off: entities are written as source-control XML folders."}
@@ -1867,11 +1867,11 @@ export function DeployExplorer({
 
                     {/* Dry Run Toggle */}
                     <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                      <div className="space-y-0.5">
+                      <div className="space-y-0">
                         <Label htmlFor="backup-dryrun" className="text-xs font-medium cursor-pointer">
                           Dry Run Mode
                         </Label>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-xs text-muted-foreground leading-tight">
                           Preview the backup folders without calling ThingWorx.
                         </p>
                       </div>
@@ -1884,24 +1884,24 @@ export function DeployExplorer({
                     </div>
                   </CardContent>
 
-                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2.5 px-3.5 bg-muted/10">
-                    <div className="text-[10px] text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-[260px]">
+                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2 px-4 bg-muted/10">
+                    <div className="text-xs text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-66">
                       SystemRepository/{backupParent.trim() || "[folder]"}
                     </div>
                     <Button
                       size="sm"
-                      className="h-8 px-3 text-xs font-medium"
+                      className="h-8 px-4 text-xs font-medium"
                       onClick={handleBackup}
                       disabled={backupRunning || !backupEnv || !backupParent.trim()}
                     >
                       {backupRunning ? (
                         <>
-                          <IconLoader2 className="size-3 animate-spin mr-1.5" />
+                          <IconLoader2 className="size-4 animate-spin mr-2" />
                           Backing up…
                         </>
                       ) : (
                         <>
-                          <IconPlayerPlay className="size-3 mr-1.5" />
+                          <IconPlayerPlay className="size-4 mr-2" />
                           Run Backup
                         </>
                       )}
@@ -1913,29 +1913,29 @@ export function DeployExplorer({
               {/* STAGE 6: UPLOAD */}
               {activeTab === "upload" && (
                 <Card className="border-border/60 shadow-xs gap-0 py-0">
-                  <CardHeader className="border-b border-border/40 py-2.5 px-3.5">
+                  <CardHeader className="border-b border-border/40 py-2 px-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <IconCloudUpload className="size-3.5 text-primary" />
+                      <div className="flex items-center gap-2">
+                        <IconCloudUpload className="size-4 text-primary" />
                         <CardTitle className="text-xs font-semibold">Stage 6: Upload to SystemRepository</CardTitle>
                       </div>
-                      <Badge variant="outline" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="outline" className="text-xs font-mono py-0 h-4">
                         upload-deploymentfiles
                       </Badge>
                     </div>
-                    <CardDescription className="text-[11px] text-muted-foreground">
+                    <CardDescription className="text-xs text-muted-foreground">
                       Upload a local folder into SystemRepository, keeping its structure, and extract ZIP archives.
                     </CardDescription>
                   </CardHeader>
 
-                  <CardContent className="space-y-2.5 p-3.5">
+                  <CardContent className="space-y-2 p-4">
                     {/* Environment */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">
+                        <Label className="text-xs font-medium">
                           Environment <span className="text-destructive">*</span>
                         </Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--env</span>
+                        <span className="text-xs text-muted-foreground font-mono">--env</span>
                       </div>
                       <Select
                         value={uploadEnv}
@@ -1953,18 +1953,18 @@ export function DeployExplorer({
                           ))}
                         </SelectContent>
                       </Select>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Target ThingWorx server whose SystemRepository receives the files.
                       </p>
                     </div>
 
                     {/* Source Directory */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">
+                        <Label className="text-xs font-medium">
                           Source Directory <span className="text-destructive">*</span>
                         </Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--source</span>
+                        <span className="text-xs text-muted-foreground font-mono">--source</span>
                       </div>
                       <PathInput
                         directory
@@ -1975,21 +1975,21 @@ export function DeployExplorer({
                         onPick={handleUploadSourceSelect}
                         disabled={uploadRunning}
                       />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Local folder to upload. All files in it and its subfolders are uploaded, keeping
                         the same folder structure. Run Upload lists them for confirmation first.
                       </p>
                     </div>
 
                     {/* Target Directory */}
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-medium">
+                        <Label className="text-xs font-medium">
                           Target Repository Directory <span className="text-destructive">*</span>
                         </Label>
-                        <span className="text-[10px] text-muted-foreground font-mono">--target</span>
+                        <span className="text-xs text-muted-foreground font-mono">--target</span>
                       </div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <Input
                           className="h-8 text-xs font-mono"
                           placeholder="/20260615-154902"
@@ -2010,11 +2010,11 @@ export function DeployExplorer({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="h-8 px-2 shrink-0 text-xs gap-1"
+                                className="h-8 px-2 shrink-0 text-xs gap-2"
                                 onClick={() => setUploadDir(`/${formatCurrentTimestamp()}`)}
                                 disabled={uploadRunning}
                               >
-                                <IconClock className="size-3" />
+                                <IconClock className="size-4" />
                                 <span>Now</span>
                               </Button>
                             }
@@ -2022,7 +2022,7 @@ export function DeployExplorer({
                           <TooltipContent>Use a timestamped folder</TooltipContent>
                         </Tooltip>
                       </div>
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-xs text-muted-foreground leading-tight">
                         Folder in SystemRepository that receives the source folder&apos;s contents. Missing
                         folders are created.
                       </p>
@@ -2030,11 +2030,11 @@ export function DeployExplorer({
 
                     {/* Extract Toggle */}
                     <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                      <div className="space-y-0.5">
+                      <div className="space-y-0">
                         <Label htmlFor="upload-extract" className="text-xs font-medium cursor-pointer">
                           Extract ZIP Files
                         </Label>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-xs text-muted-foreground leading-tight">
                           Run ExtractZipArchive on each uploaded .zip after upload.
                         </p>
                       </div>
@@ -2049,11 +2049,11 @@ export function DeployExplorer({
                     {uploadExtract && (
                       <>
                         <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                          <div className="space-y-0.5">
+                          <div className="space-y-0">
                             <Label htmlFor="upload-subfolder" className="text-xs font-medium cursor-pointer">
                               Extract Into Subfolder
                             </Label>
-                            <p className="text-[10px] text-muted-foreground leading-tight">
+                            <p className="text-xs text-muted-foreground leading-tight">
                               Unpack each ZIP into a folder named after it instead of the directory itself.
                             </p>
                           </div>
@@ -2066,11 +2066,11 @@ export function DeployExplorer({
                         </div>
 
                         <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                          <div className="space-y-0.5">
+                          <div className="space-y-0">
                             <Label htmlFor="upload-deletezip" className="text-xs font-medium cursor-pointer">
                               Delete ZIP After Extract
                             </Label>
-                            <p className="text-[10px] text-muted-foreground leading-tight">
+                            <p className="text-xs text-muted-foreground leading-tight">
                               Remove the uploaded archive once it is extracted successfully.
                             </p>
                           </div>
@@ -2086,11 +2086,11 @@ export function DeployExplorer({
 
                     {/* Dry Run Toggle */}
                     <div className="flex items-center justify-between p-2 rounded-md border bg-muted/20">
-                      <div className="space-y-0.5">
+                      <div className="space-y-0">
                         <Label htmlFor="upload-dryrun" className="text-xs font-medium cursor-pointer">
                           Dry Run Mode
                         </Label>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-xs text-muted-foreground leading-tight">
                           Preview uploads and extractions without calling ThingWorx.
                         </p>
                       </div>
@@ -2103,24 +2103,24 @@ export function DeployExplorer({
                     </div>
                   </CardContent>
 
-                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2.5 px-3.5 bg-muted/10">
-                    <div className="text-[10px] text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-[260px]">
+                  <CardFooter className="flex items-center justify-between border-t border-border/40 py-2 px-4 bg-muted/10">
+                    <div className="text-xs text-muted-foreground font-mono truncate max-w-[200px] sm:max-w-66">
                       SystemRepository{uploadDir.trim() ? `/${uploadDir.trim().replace(/^[\\/]+/, "")}` : "/[dir]"}
                     </div>
                     <Button
                       size="sm"
-                      className="h-8 px-3 text-xs font-medium"
+                      className="h-8 px-4 text-xs font-medium"
                       onClick={handleUploadPreview}
                       disabled={uploadRunning || !uploadEnv || !uploadSource.trim() || !uploadDir.trim()}
                     >
                       {uploadRunning ? (
                         <>
-                          <IconLoader2 className="size-3 animate-spin mr-1.5" />
+                          <IconLoader2 className="size-4 animate-spin mr-2" />
                           Uploading…
                         </>
                       ) : (
                         <>
-                          <IconPlayerPlay className="size-3 mr-1.5" />
+                          <IconPlayerPlay className="size-4 mr-2" />
                           Run Upload
                         </>
                       )}
@@ -2150,10 +2150,10 @@ export function DeployExplorer({
                   </DialogHeader>
 
                   <div className="border rounded-md overflow-hidden">
-                    <div className="max-h-80 overflow-auto p-2 font-mono text-[11px] space-y-0.5 select-text">
+                    <div className="max-h-80 overflow-auto p-2 font-mono text-xs space-y-0 select-text">
                       {uploadPreview.loading ? (
                         <div className="flex items-center gap-2 text-muted-foreground">
-                          <IconLoader2 className="size-3.5 animate-spin" />
+                          <IconLoader2 className="size-4 animate-spin" />
                           Listing files…
                         </div>
                       ) : (
@@ -2176,7 +2176,7 @@ export function DeployExplorer({
                       Cancel
                     </Button>
                     <Button size="sm" onClick={handleUpload} disabled={!uploadPreview.result}>
-                      <IconCloudUpload className="size-3 mr-1.5" />
+                      <IconCloudUpload className="size-4 mr-2" />
                       {uploadDryRun
                         ? "Run dry run"
                         : `Upload ${uploadPreview.result?.filesUploaded ?? 0} file(s)`}
@@ -2187,30 +2187,30 @@ export function DeployExplorer({
             </div>
 
             {/* Right Column: Live Execution Terminal & Results */}
-            <div className="lg:col-span-6 space-y-3">
+            <div className="lg:col-span-6 space-y-4">
               {/* Structured Completion Summary Card */}
               {activeTab === "export" && exportResult && (
                 <Card className="border-success/30 bg-success/5 shadow-xs gap-0 py-0">
-                  <CardContent className="p-3 space-y-2.5">
+                  <CardContent className="p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <IconCircleCheck className="size-4 text-success" />
                         <span className="font-semibold text-xs text-foreground">
                           Export Completed Successfully
                         </span>
                       </div>
-                      <Badge variant="secondary" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="secondary" className="text-xs font-mono py-0 h-4">
                         {exportResult.zipsSaved} ZIPs saved
                       </Badge>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Projects Processed</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Projects Processed</span>
                         <div className="font-semibold text-xs">{exportResult.projectsProcessed}</div>
                       </div>
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Errors / Warnings</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Errors / Warnings</span>
                         <div
                           className={cn(
                             "font-semibold text-xs",
@@ -2223,7 +2223,7 @@ export function DeployExplorer({
                     </div>
 
                     {exportResult.exportedDir && (
-                      <div className="p-1.5 rounded border bg-background/50 text-[10px] font-mono break-all flex items-center justify-between gap-1.5">
+                      <div className="p-2 rounded border bg-background/50 text-xs font-mono break-all flex items-center justify-between gap-2">
                         <span className="truncate">{exportResult.exportedDir}</span>
                         <Tooltip>
                           <TooltipTrigger
@@ -2235,7 +2235,7 @@ export function DeployExplorer({
                                   navigator.clipboard.writeText(exportResult.exportedDir)
                                 }
                               >
-                                <IconCopy className="size-3" />
+                                <IconCopy className="size-4" />
                               </button>
                             }
                           />
@@ -2246,11 +2246,11 @@ export function DeployExplorer({
 
                     <Button
                       size="sm"
-                      className="w-full h-7 text-xs font-medium gap-1"
+                      className="w-full h-8 text-xs font-medium gap-2"
                       onClick={() => handleHandoffToExtract(exportResult.exportedDir)}
                     >
                       <span>Proceed to Stage 2: Extract Files</span>
-                      <IconArrowRight className="size-3" />
+                      <IconArrowRight className="size-4" />
                     </Button>
                   </CardContent>
                 </Card>
@@ -2258,34 +2258,34 @@ export function DeployExplorer({
 
               {activeTab === "extract" && extractResult && (
                 <Card className="border-success/30 bg-success/5 shadow-xs gap-0 py-0">
-                  <CardContent className="p-3 space-y-2.5">
+                  <CardContent className="p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <IconCircleCheck className="size-4 text-success" />
                         <span className="font-semibold text-xs text-foreground">
                           Extraction Completed Successfully
                         </span>
                       </div>
-                      <Badge variant="secondary" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="secondary" className="text-xs font-mono py-0 h-4">
                         {extractResult.entitiesExtracted} entities extracted
                       </Badge>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1.5 text-xs">
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">ZIPs Processed</span>
+                    <div className="grid grid-cols-3 gap-2 text-xs">
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">ZIPs Processed</span>
                         <div className="font-semibold text-xs">
                           {extractResult.zipFilesProcessed}
                         </div>
                       </div>
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Extracted</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Extracted</span>
                         <div className="font-semibold text-xs text-success">
                           {extractResult.entitiesExtracted}
                         </div>
                       </div>
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Skipped</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Skipped</span>
                         <div className="font-semibold text-xs text-muted-foreground">
                           {extractResult.entitiesSkipped}
                         </div>
@@ -2294,11 +2294,11 @@ export function DeployExplorer({
 
                     <Button
                       size="sm"
-                      className="w-full h-7 text-xs font-medium gap-1"
+                      className="w-full h-8 text-xs font-medium gap-2"
                       onClick={handleHandoffToConfigs}
                     >
                       <span>Proceed to Stage 3: Update Configs</span>
-                      <IconArrowRight className="size-3" />
+                      <IconArrowRight className="size-4" />
                     </Button>
                   </CardContent>
                 </Card>
@@ -2306,30 +2306,30 @@ export function DeployExplorer({
 
               {activeTab === "configs" && configResult && (
                 <Card className="border-success/30 bg-success/5 shadow-xs gap-0 py-0">
-                  <CardContent className="p-3 space-y-2.5">
+                  <CardContent className="p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <IconCircleCheck className="size-4 text-success" />
                         <span className="font-semibold text-xs text-foreground">
                           Connector Configs Updated
                         </span>
                       </div>
-                      <Badge variant="secondary" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="secondary" className="text-xs font-mono py-0 h-4">
                         {configResult.connectorsUpdated} of {configResult.connectorsFound} connectors
                       </Badge>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1.5 text-xs">
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">URLs Replaced</span>
+                    <div className="grid grid-cols-3 gap-2 text-xs">
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">URLs Replaced</span>
                         <div className="font-semibold text-xs text-success">{configResult.urlsReplaced}</div>
                       </div>
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Usernames</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Usernames</span>
                         <div className="font-semibold text-xs">{configResult.usernamesUpdated}</div>
                       </div>
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Errors</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Errors</span>
                         <div
                           className={cn(
                             "font-semibold text-xs",
@@ -2343,11 +2343,11 @@ export function DeployExplorer({
 
                     <Button
                       size="sm"
-                      className="w-full h-7 text-xs font-medium gap-1"
+                      className="w-full h-8 text-xs font-medium gap-2"
                       onClick={handleHandoffToBundle}
                     >
                       <span>Proceed to Stage 4: Bundle Release</span>
-                      <IconArrowRight className="size-3" />
+                      <IconArrowRight className="size-4" />
                     </Button>
                   </CardContent>
                 </Card>
@@ -2355,28 +2355,28 @@ export function DeployExplorer({
 
               {activeTab === "bundle" && bundleResult && (
                 <Card className="border-success/30 bg-success/5 shadow-xs gap-0 py-0">
-                  <CardContent className="p-3 space-y-2.5">
+                  <CardContent className="p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <IconCircleCheck className="size-4 text-success" />
                         <span className="font-semibold text-xs text-foreground">
                           Bundling Completed
                         </span>
                       </div>
-                      <Badge variant="secondary" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="secondary" className="text-xs font-mono py-0 h-4">
                         {bundleResult.zipsCreated} Bundles generated
                       </Badge>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Projects Processed</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Projects Processed</span>
                         <div className="font-semibold text-xs">
                           {bundleResult.projectsProcessed}
                         </div>
                       </div>
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">ZIP Packages Created</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">ZIP Packages Created</span>
                         <div className="font-semibold text-xs text-success">
                           {bundleResult.zipsCreated}
                         </div>
@@ -2385,11 +2385,11 @@ export function DeployExplorer({
 
                     <Button
                       size="sm"
-                      className="w-full h-7 text-xs font-medium gap-1"
+                      className="w-full h-8 text-xs font-medium gap-2"
                       onClick={() => setActiveTab("backup")}
                     >
                       <span>Proceed to Stage 5: Backup Target Server</span>
-                      <IconArrowRight className="size-3" />
+                      <IconArrowRight className="size-4" />
                     </Button>
                   </CardContent>
                 </Card>
@@ -2397,26 +2397,26 @@ export function DeployExplorer({
 
               {activeTab === "backup" && backupResult && (
                 <Card className="border-success/30 bg-success/5 shadow-xs gap-0 py-0">
-                  <CardContent className="p-3 space-y-2.5">
+                  <CardContent className="p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <IconCircleCheck className="size-4 text-success" />
                         <span className="font-semibold text-xs text-foreground">
                           Backup Completed
                         </span>
                       </div>
-                      <Badge variant="secondary" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="secondary" className="text-xs font-mono py-0 h-4">
                         {backupResult.projectsBackedUp} projects backed up
                       </Badge>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Projects Processed</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Projects Processed</span>
                         <div className="font-semibold text-xs">{backupResult.projectsProcessed}</div>
                       </div>
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Errors</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Errors</span>
                         <div
                           className={cn(
                             "font-semibold text-xs",
@@ -2428,20 +2428,20 @@ export function DeployExplorer({
                       </div>
                     </div>
 
-                    <div className="p-1.5 rounded border bg-background/50 text-[10px] font-mono break-all">
+                    <div className="p-2 rounded border bg-background/50 text-xs font-mono break-all">
                       SystemRepository{backupResult.backupDir}
                     </div>
 
                     <Button
                       size="sm"
-                      className="w-full h-7 text-xs font-medium gap-1"
+                      className="w-full h-8 text-xs font-medium gap-2"
                       onClick={() => {
                         if (backupEnv && !uploadEnv) setUploadEnv(backupEnv);
                         setActiveTab("upload");
                       }}
                     >
                       <span>Proceed to Stage 6: Upload to SystemRepository</span>
-                      <IconArrowRight className="size-3" />
+                      <IconArrowRight className="size-4" />
                     </Button>
                   </CardContent>
                 </Card>
@@ -2449,32 +2449,32 @@ export function DeployExplorer({
 
               {activeTab === "upload" && uploadResult && (
                 <Card className="border-success/30 bg-success/5 shadow-xs gap-0 py-0">
-                  <CardContent className="p-3 space-y-2.5">
+                  <CardContent className="p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <IconCircleCheck className="size-4 text-success" />
                         <span className="font-semibold text-xs text-foreground">
                           Upload Completed
                         </span>
                       </div>
-                      <Badge variant="secondary" className="text-[10px] font-mono py-0 h-4">
+                      <Badge variant="secondary" className="text-xs font-mono py-0 h-4">
                         {uploadResult.filesUploaded} files uploaded
                       </Badge>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1.5 text-xs">
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Uploaded</span>
+                    <div className="grid grid-cols-3 gap-2 text-xs">
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Uploaded</span>
                         <div className="font-semibold text-xs">{uploadResult.filesUploaded}</div>
                       </div>
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">ZIPs Extracted</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">ZIPs Extracted</span>
                         <div className="font-semibold text-xs text-success">
                           {uploadResult.zipsExtracted}
                         </div>
                       </div>
-                      <div className="p-1.5 rounded border bg-background/50">
-                        <span className="text-muted-foreground text-[10px]">Errors</span>
+                      <div className="p-2 rounded border bg-background/50">
+                        <span className="text-muted-foreground text-xs">Errors</span>
                         <div
                           className={cn(
                             "font-semibold text-xs",
@@ -2486,7 +2486,7 @@ export function DeployExplorer({
                       </div>
                     </div>
 
-                    <div className="p-1.5 rounded border bg-background/50 text-[10px] font-mono break-all">
+                    <div className="p-2 rounded border bg-background/50 text-xs font-mono break-all">
                       SystemRepository{uploadResult.targetDir}
                     </div>
                   </CardContent>
@@ -2496,37 +2496,37 @@ export function DeployExplorer({
               {/* Real-time Terminal Card */}
               <Card className="border-border/60 shadow-xs overflow-hidden flex flex-col gap-0 py-0">
                 {/* Console Header Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-1.5 px-3 py-1.5 border-b bg-muted/40">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b bg-muted/40">
                   <div className="flex items-center gap-2">
-                    <IconTerminal2 className="size-3.5 text-muted-foreground" />
+                    <IconTerminal2 className="size-4 text-muted-foreground" />
                     <span className="text-xs font-medium">Live Execution Console</span>
                     {currentRunning ? (
-                      <span className="flex items-center gap-1 text-[10px] text-warning font-mono">
-                        <span className="size-1.5 rounded-full bg-warning animate-pulse" />
+                      <span className="flex items-center gap-2 text-xs text-warning font-mono">
+                        <span className="size-2 rounded-full bg-warning animate-pulse" />
                         streaming
                       </span>
                     ) : currentLogs.length > 0 ? (
-                      <span className="flex items-center gap-1 text-[10px] text-success font-mono">
-                        <span className="size-1.5 rounded-full bg-success" />
+                      <span className="flex items-center gap-2 text-xs text-success font-mono">
+                        <span className="size-2 rounded-full bg-success" />
                         completed
                       </span>
                     ) : (
-                      <span className="text-[10px] text-muted-foreground font-mono">idle</span>
+                      <span className="text-xs text-muted-foreground font-mono">idle</span>
                     )}
                   </div>
 
                   {/* Console Controls */}
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-2">
                     {/* Search in logs */}
                     {currentLogs.length > 0 && (
                       <div className="relative flex items-center">
-                        <IconSearch className="size-3 text-muted-foreground absolute left-1.5 pointer-events-none" />
+                        <IconSearch className="size-4 text-muted-foreground absolute left-2 pointer-events-none" />
                         <input
                           type="text"
                           placeholder="Filter logs..."
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
-                          className="h-5 w-24 sm:w-28 pl-5 pr-1.5 rounded text-[10px] bg-background border border-border/60 focus:outline-none focus:ring-1 focus:ring-ring"
+                          className="h-6 w-24 sm:w-28 pl-6 pr-2 rounded text-xs bg-background border border-border/60 focus:outline-none focus:ring-1 focus:ring-ring"
                         />
                       </div>
                     )}
@@ -2536,12 +2536,12 @@ export function DeployExplorer({
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-5 px-1 text-xs text-muted-foreground hover:text-foreground"
+                        className="h-6 px-2 text-xs text-muted-foreground hover:text-foreground"
                         onClick={pinLog}
                         title="Add to chat"
                         aria-label="Add log to chat"
                       >
-                        <IconMessagePlus className="size-3" />
+                        <IconMessagePlus className="size-4" />
                       </Button>
                     )}
 
@@ -2553,13 +2553,13 @@ export function DeployExplorer({
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-5 px-1 text-xs text-muted-foreground hover:text-foreground"
+                              className="h-6 px-2 text-xs text-muted-foreground hover:text-foreground"
                               onClick={handleCopyLogs}
                             >
                               {copiedLog ? (
-                                <IconCheck className="size-3 text-success" />
+                                <IconCheck className="size-4 text-success" />
                               ) : (
-                                <IconCopy className="size-3" />
+                                <IconCopy className="size-4" />
                               )}
                             </Button>
                           }
@@ -2576,10 +2576,10 @@ export function DeployExplorer({
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-5 px-1 text-xs text-muted-foreground hover:text-destructive"
+                              className="h-6 px-2 text-xs text-muted-foreground hover:text-destructive"
                               onClick={handleClearLogs}
                             >
-                              <IconTrash className="size-3" />
+                              <IconTrash className="size-4" />
                             </Button>
                           }
                         />
@@ -2592,13 +2592,13 @@ export function DeployExplorer({
                 {/* Console Log Body */}
                 <div
                   ref={logContainerRef}
-                  className="font-mono text-[11px] bg-zinc-950 text-zinc-300 p-3 h-[270px] overflow-y-auto select-text space-y-0.5"
+                  className="font-mono text-xs bg-zinc-950 text-zinc-300 p-4 h-68 overflow-y-auto select-text space-y-0"
                 >
                   {filteredLogs.length === 0 ? (
                     <div className="h-full flex flex-col items-center justify-center text-center text-zinc-500 py-8">
-                      <IconTerminal2 className="size-6 mb-1.5 opacity-40 stroke-1" />
-                      <p className="text-[11px]">No execution output yet.</p>
-                      <p className="text-[10px] mt-0.5 opacity-70">
+                      <IconTerminal2 className="size-6 mb-2 opacity-40 stroke-1" />
+                      <p className="text-xs">No execution output yet.</p>
+                      <p className="text-xs mt-0 opacity-70">
                         Configure parameters on the left and click Run to start this stage.
                       </p>
                     </div>
@@ -2612,7 +2612,7 @@ export function DeployExplorer({
                         <div
                           key={entry.id}
                           className={cn(
-                            "leading-snug flex items-start gap-1.5 py-0.5 border-l-2 pl-1.5 transition-colors",
+                            "leading-snug flex items-start gap-2 py-0 border-l-2 pl-2 transition-colors",
                             isDone &&
                               "border-green-500 bg-green-950/30 text-green-300 font-medium",
                             isError && "border-red-500 bg-red-950/30 text-red-300 font-medium",
@@ -2620,10 +2620,10 @@ export function DeployExplorer({
                             !isDone && !isError && !isDryRun && "border-transparent text-zinc-300"
                           )}
                         >
-                          <span className="text-zinc-500 text-[10px] shrink-0 select-none font-mono">
+                          <span className="text-zinc-500 text-xs shrink-0 select-none font-mono">
                             {entry.timestamp}
                           </span>
-                          <span className="whitespace-pre-wrap break-all flex-1 text-[10px]">
+                          <span className="whitespace-pre-wrap break-all flex-1 text-xs">
                             {entry.text}
                           </span>
                         </div>
@@ -2633,7 +2633,7 @@ export function DeployExplorer({
                 </div>
 
                 {/* Console Footer Status */}
-                <div className="flex items-center justify-between px-3 py-1 border-t bg-muted/20 text-[10px] text-muted-foreground font-mono">
+                <div className="flex items-center justify-between px-4 py-2 border-t bg-muted/20 text-xs text-muted-foreground font-mono">
                   <span>
                     {filteredLogs.length}{" "}
                     {filteredLogs.length === 1 ? "line" : "lines"}

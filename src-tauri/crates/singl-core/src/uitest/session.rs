@@ -42,7 +42,8 @@ struct Meta {
 /// The environment whose headed login window is open.
 static LOGIN: Mutex<Option<String>> = Mutex::new(None);
 
-fn login_env() -> Option<String> {
+/// The environment whose ThingWorx login window is open, if any.
+pub fn login_env() -> Option<String> {
   LOGIN.lock().unwrap_or_else(|e| e.into_inner()).clone()
 }
 

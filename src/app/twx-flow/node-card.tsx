@@ -195,7 +195,7 @@ export function NodeCard({
       <span
         data-input-port
         data-node-id={node.id}
-        className="absolute top-1/2 left-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-muted-foreground/60"
+        className="absolute top-1/2 left-0 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-muted-foreground/60"
       />
       {/* Generous invisible drop zone around it, so wires are easy to land. */}
       <span
@@ -204,17 +204,17 @@ export function NodeCard({
         className="absolute top-1/2 left-0 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full"
       />
 
-      <div className="flex min-h-0 flex-1 items-center gap-1.5 px-2">
+      <div className="flex min-h-0 flex-1 items-center gap-2 px-2">
         <span
           className={cn(
-            "flex size-7 shrink-0 items-center justify-center rounded-lg font-mono text-[10px] font-semibold",
+            "flex size-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold",
             chrome.accent
           )}
         >
           {status === "running" ? (
-            <Spinner className="size-3.5" />
+            <Spinner className="size-4" />
           ) : chrome.Icon ? (
-            <chrome.Icon className="size-3.5" />
+            <chrome.Icon className="size-4" />
           ) : (
             initials((node as { serviceName: string }).serviceName)
           )}
@@ -222,7 +222,7 @@ export function NodeCard({
 
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs leading-tight font-semibold">{node.label}</p>
-          <p className="truncate font-mono text-[10px] leading-tight text-muted-foreground">
+          <p className="truncate font-mono text-xs leading-tight text-muted-foreground">
             {chrome.subtitle}
           </p>
         </div>
@@ -233,8 +233,8 @@ export function NodeCard({
             title="Breakpoint set"
           />
         )}
-        {node.disabled && <IconEyeOff className="size-3.5 shrink-0 text-muted-foreground" />}
-        {status === "error" && <IconAlertTriangle className="size-3.5 shrink-0 text-destructive" />}
+        {node.disabled && <IconEyeOff className="size-4 shrink-0 text-muted-foreground" />}
+        {status === "error" && <IconAlertTriangle className="size-4 shrink-0 text-destructive" />}
 
         {/* Action buttons on card hover */}
         {onRunSingle && (
@@ -242,14 +242,14 @@ export function NodeCard({
             type="button"
             aria-label="Run only this node"
             title="Run only this node"
-            className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-success focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+            className="shrink-0 rounded p-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-success focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
               onRunSingle();
             }}
           >
-            <IconPlayerPlay className="size-3.5" />
+            <IconPlayerPlay className="size-4" />
           </button>
         )}
 
@@ -259,7 +259,7 @@ export function NodeCard({
             aria-label="Toggle breakpoint"
             title={isBreakpoint ? "Remove breakpoint" : "Add breakpoint"}
             className={cn(
-              "shrink-0 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100",
+              "shrink-0 rounded p-0 opacity-0 transition-opacity group-hover:opacity-100",
               isBreakpoint ? "opacity-100 text-destructive" : "text-muted-foreground hover:text-destructive"
             )}
             onPointerDown={(e) => e.stopPropagation()}
@@ -268,7 +268,7 @@ export function NodeCard({
               onToggleBreakpoint();
             }}
           >
-            <IconCircleDot className="size-3.5" />
+            <IconCircleDot className="size-4" />
           </button>
         )}
 
@@ -276,21 +276,21 @@ export function NodeCard({
           type="button"
           aria-label="Edit node"
           title="Edit node"
-          className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+          className="shrink-0 rounded p-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
             e.stopPropagation();
             onOpen();
           }}
         >
-          <IconPencil className="size-3.5" />
+          <IconPencil className="size-4" />
         </button>
 
         <button
           type="button"
           aria-label="Delete node"
           title="Delete node"
-          className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+          className="shrink-0 rounded p-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
           onPointerDown={(e) => e.stopPropagation()}
           onDoubleClick={(e) => e.stopPropagation()}
           onClick={(e) => {
@@ -298,16 +298,16 @@ export function NodeCard({
             onDelete();
           }}
         >
-          <IconTrash className="size-3.5" />
+          <IconTrash className="size-4" />
         </button>
       </div>
 
       {/* Footer strip: declared output on the left, run outcome on the right */}
-      <div className="flex items-center gap-1.5 rounded-b-[9px] border-t bg-muted/40 px-2.5 py-1 tabular-nums">
-        <span className="truncate font-mono text-[9px] text-muted-foreground" title={describeSchema(schema)}>
+      <div className="flex items-center gap-2 rounded-b-[9px] border-t bg-muted/40 px-2 py-2 tabular-nums">
+        <span className="truncate font-mono text-xs text-muted-foreground" title={describeSchema(schema)}>
           {outputLine(node)}
         </span>
-        <span className="ml-auto shrink-0 font-mono text-[9px]">
+        <span className="ml-auto shrink-0 font-mono text-xs">
           {status === "running" ? (
             <span className="text-primary">running…</span>
           ) : state?.status === "ok" ? (
@@ -346,7 +346,7 @@ export function NodeCard({
             >
               <span
                 className={cn(
-                  "size-3 rounded-full border-2 border-background",
+                  "size-4 rounded-full border-2 border-background",
                   PORT_TONE[port.tone],
                   // After a run, the ports that were not taken fade out.
                   named && taken !== undefined && taken !== port.id && "opacity-30"
@@ -355,7 +355,7 @@ export function NodeCard({
             </button>
             {named && (
               <span
-                className="pointer-events-none absolute right-0 max-w-24 -translate-y-1/2 translate-x-[calc(100%+10px)] truncate font-mono text-[9px] text-muted-foreground"
+                className="pointer-events-none absolute right-0 max-w-24 -translate-y-1/2 translate-x-[calc(100%+10px)] truncate font-mono text-xs text-muted-foreground"
                 style={{ top }}
               >
                 {port.label}
@@ -366,7 +366,7 @@ export function NodeCard({
               aria-label={named ? `Add a node on the ${port.label} output` : "Add a node after this one"}
               title={named ? `Add a node on the ${port.label} output` : "Add a node after this one"}
               className={cn(
-                "absolute left-full flex size-5 -translate-y-1/2 items-center justify-center rounded-md border border-dashed bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:border-primary hover:text-primary",
+                "absolute left-full flex size-6 -translate-y-1/2 items-center justify-center rounded-md border border-dashed bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:border-primary hover:text-primary",
                 // The port labels occupy the space the single-port stub uses.
                 named ? "ml-24" : "ml-4"
               )}
@@ -377,7 +377,7 @@ export function NodeCard({
                 onQuickAdd(named ? port.id : undefined);
               }}
             >
-              <IconPlus className="size-3" />
+              <IconPlus className="size-4" />
             </button>
           </span>
         );

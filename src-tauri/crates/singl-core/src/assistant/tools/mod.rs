@@ -27,6 +27,8 @@ pub mod apptests;
 pub mod undo;
 pub mod twx_events;
 pub mod memory;
+pub mod windchill;
+pub mod wiki;
 
 use std::future::Future;
 use std::pin::Pin;
@@ -37,6 +39,9 @@ use serde_json::{Value, json};
 
 use super::Assistant;
 use crate::{CoreError, Result};
+
+/// Tools that ask the user every time: not in Auto mode, not after "allow for this chat".
+pub const ALWAYS_ASK: &[&str] = &["repo_commit", "wiki_publish", "wiki_move_page", "wiki_delete_page"];
 
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
 #[serde(rename_all = "lowercase")]
@@ -124,13 +129,13 @@ pub fn schema(props: Value, required: &[&str]) -> Value {
 
 /// Every built-in tool.
 pub fn builtin() -> Vec<Tool> {
-  let groups: [(&'static str, Vec<Tool>); 21] = [
+  let groups: [(&'static str, Vec<Tool>); 23] = [
     (catalog::CORE, app::tools()),
     (catalog::CORE, catalog::tools()),
     (catalog::CORE, outputs::tools()),
     (catalog::CORE, memory::tools()),
     ("files", fs::tools()),
-    ("files", compare::tools()),
+    ("files", if crate::modules::enabled("/compare") { compare::tools() } else { Vec::new() }),
     ("twx", twx::tools()),
     ("entities", entities::tools()),
     ("entities", deps::tools()),
@@ -146,11 +151,34 @@ pub fn builtin() -> Vec<Tool> {
     ("server", twx_events::tools()),
     ("automation", automation::tools()),
     ("apptests", apptests::tools()),
+    ("windchill", windchill::tools()),
+    ("wiki", wiki::tools()),
   ];
   groups
     .into_iter()
+    .filter(|(group, _)| group_in_build(group))
     .flat_map(|(group, tools)| tools.into_iter().map(move |t| Tool { group, ..t }))
     .collect()
+}
+
+/// Drops a tool group when a build edition leaves out every page it serves
+/// (see [`crate::modules`]). Groups not listed here are always kept.
+fn group_in_build(group: &str) -> bool {
+  let pages: &[&str] = match group {
+    "twx" => &["/twx-entities", "/twx-services", "/twx-flow", "/twx-migrate", "/twx-logs", "/twx-server", "/twx-import", "/twx-access", "/twx-deps"],
+    "entities" => &["/twx-entities", "/twx-deps"],
+    "services" => &["/twx-services"],
+    "flows" => &["/twx-flow"],
+    "repo" => &["/repo", "/repo2"],
+    "deploy" => &["/deploy"],
+    "server" => &["/twx-logs", "/twx-server", "/twx-import", "/twx-access"],
+    "automation" => &["/automation"],
+    "apptests" => &["/app-tests"],
+    "windchill" => &["/wc-api"],
+    "wiki" => &["/azure-wiki"],
+    _ => return true,
+  };
+  crate::modules::any_enabled(pages)
 }
 
 /// Reading tool arguments.

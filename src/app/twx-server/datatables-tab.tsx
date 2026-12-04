@@ -158,8 +158,8 @@ export function DataTablesTab({ env }: { env: string }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-card p-3">
-        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4">
+        <label className="flex flex-col gap-2 text-xs text-muted-foreground">
           Data table
           <NativeSelect value={table} onChange={(e) => setTable(e.target.value)}>
             {!tables && <NativeSelectOption value="">Loading…</NativeSelectOption>}
@@ -183,7 +183,7 @@ export function DataTablesTab({ env }: { env: string }) {
             )}
           </NativeSelect>
         </label>
-        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+        <label className="flex flex-col gap-2 text-xs text-muted-foreground">
           Search
           <Input
             className="w-56"
@@ -193,11 +193,11 @@ export function DataTablesTab({ env }: { env: string }) {
             onKeyDown={(e) => e.key === "Enter" && table && !loading && void run().catch(() => {})}
           />
         </label>
-        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+        <label className="flex flex-col gap-2 text-xs text-muted-foreground">
           Max items
           <Input className="w-24" type="number" min={1} max={5000} value={maxItems} onChange={(e) => setMaxItems(e.target.value)} />
         </label>
-        <label className="flex items-center gap-1.5 pb-1.5 text-xs">
+        <label className="flex items-center gap-2 pb-2 text-xs">
           <input type="checkbox" checked={advanced} onChange={(e) => setAdvanced(e.target.checked)} /> Query filter (JSON)
         </label>
         <Button size="sm" onClick={() => void run().catch(() => {})} disabled={!table || loading}>
@@ -221,7 +221,7 @@ export function DataTablesTab({ env }: { env: string }) {
         </p>
       )}
 
-      {error && <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-3 text-xs text-destructive">{error}</p>}
+      {error && <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-4 text-xs text-destructive">{error}</p>}
 
       {result && value && (
         <>

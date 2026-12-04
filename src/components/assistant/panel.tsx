@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  IconAlertTriangle,
   IconCheck,
   IconHistory,
   IconLayoutSidebarRight,
@@ -69,6 +70,7 @@ import {
 import { isImageFile } from "@/lib/assistant/images";
 import { MENTION_HINT, MentionPopup, useMentions } from "./mentions";
 import { ElicitationCards } from "./mcp/elicitation";
+import { SignInCards } from "./sign-in-card";
 import {
   EditorContent,
   editorMarkdown,
@@ -82,7 +84,7 @@ import {
 } from "./composer-editor";
 import { ApprovalModePicker, savedApprovalModes, useApprovalMode, type ApprovalModes } from "./approval-mode";
 import { ModelPicker, useModelChoice } from "./model-picker";
-import { FollowUpToggle, useFollowUp } from "./follow-up";
+import { canSteer, FollowUpToggle, providerTitle, useFollowUp } from "./follow-up";
 import { QueueList } from "./queue-list";
 import { SubAgentPicker, savedSubAgents, subAgentsFor, useSubAgents } from "./sub-agents";
 import type {
@@ -161,25 +163,25 @@ function History({ chat }: { chat: AssistantChat }) {
       >
         <IconHistory />
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-80 gap-1 p-1.5">
+      <PopoverContent align="end" className="w-80 gap-2 p-2">
         <Input
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search chats"
-          className="h-7"
+          className="h-8"
         />
         <ul className="max-h-80 overflow-y-auto" aria-label="Chats">
           {shown.length === 0 && (
-            <li className="px-2 py-3 text-center text-[11px] text-muted-foreground">
-              No chats
+            <li className="px-2 py-4 text-center text-xs text-muted-foreground">
+              {q ? "No chat matches." : "No chats yet."}
             </li>
           )}
           {shown.map((c) => (
             <li
               key={c.id}
               className={cn(
-                "group/row flex items-center gap-1 rounded-md px-1.5 py-1 hover:bg-accent",
+                "group/row flex items-center gap-2 rounded-md px-2 py-2 hover:bg-accent",
                 c.id === chat.chatId && "bg-accent/60",
               )}
             >
@@ -217,7 +219,7 @@ function History({ chat }: { chat: AssistantChat }) {
                     <span className="block truncate text-xs">
                       {c.title || "Untitled"}
                     </span>
-                    <span className="block text-[10px] text-muted-foreground">
+                    <span className="block text-xs text-muted-foreground">
                       {relativeTime(c.updatedAt ?? c.createdAt)} ·{" "}
                       {c.messageCount} messages
                     </span>
@@ -295,7 +297,7 @@ function Header({
   return (
     <div
       className={cn(
-        "flex h-10 shrink-0 items-center gap-1 border-b px-2.5",
+        "flex h-10 shrink-0 items-center gap-2 border-b px-2",
         layout?.floating && "cursor-move select-none",
       )}
       onPointerDown={(e) => {
@@ -433,7 +435,11 @@ function Composer({
   const [modelOpen, setModelOpen] = useState(false);
   const { modes: approval, setModes: saveApproval } = useApprovalMode();
   const { prefs: subAgents, setPrefs: setSubAgents } = useSubAgents();
-  const { mode: followUp, setMode: setFollowUp } = useFollowUp();
+  const { mode: followUpPref, setMode: setFollowUp } = useFollowUp();
+  // Only API loops and Claude Code read messages mid-answer; other CLIs queue them.
+  const turnProvider = chat.running ? chat.runningProvider?.provider : undefined;
+  const noSteer = turnProvider && !canSteer(turnProvider) ? turnProvider : undefined;
+  const followUp = noSteer ? "queue" : followUpPref;
   // New modes also apply to the turn already running, and settle what it is
   // waiting on, per scope: Auto approves the open cards, Read-only denies them.
   const setApproval = (m: ApprovalModes) => {
@@ -593,7 +599,7 @@ function Composer({
       if (followUp === "steer" && textOnly) {
         steered = await assistantSteer(chat.chatId, sent).catch(() => false);
         if (!steered)
-          toast("This model can't take messages mid-answer — queued for when it finishes.");
+          toast("The running answer can't take messages — queued for when it finishes.");
       }
       if (!steered) {
         chat.enqueue({ text: sent, extras: sendExtras, choice });
@@ -614,10 +620,10 @@ function Composer({
   const context = describeContext(ctx);
 
   return (
-    <div className="mx-auto w-full max-w-3xl shrink-0 px-3 pt-1 pb-3">
+    <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pt-2 pb-4">
       {suggestions.length > 0 && chat.messages.length > 0 && !chat.running && (
         <div
-          className="mb-2 flex gap-1.5 overflow-x-auto pb-0.5"
+          className="mb-2 flex gap-2 overflow-x-auto pb-0"
           aria-label="Suggestions"
         >
           {suggestions.map((s) => (
@@ -626,7 +632,7 @@ function Composer({
               type="button"
               disabled={!canSend}
               onClick={() => void onSend(s.prompt)}
-              className="shrink-0 rounded-full border bg-background px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+              className="shrink-0 rounded-full border bg-background px-2 py-2 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary disabled:opacity-50"
             >
               {s.label}
             </button>
@@ -650,14 +656,14 @@ function Composer({
         >
           <ExtrasChips extras={extras} />
           <EditorContent editor={editor} />
-          <div className="flex items-center gap-1 px-2 pb-2">
+          <div className="flex items-center gap-2 px-2 pb-2">
             <AddMenu extras={extras} />
             <ToolsChip extras={extras} />
             <span
-              className="flex h-7 min-w-0 items-center gap-1 truncate rounded-full px-2 text-[11px] text-muted-foreground"
+              className="flex h-8 min-w-0 items-center gap-2 truncate rounded-full px-2 text-xs text-muted-foreground"
               title={`The assistant sees: ${context}`}
             >
-              <IconAt className="size-3.5 shrink-0" />
+              <IconAt className="size-4 shrink-0" />
               <span className="truncate">{context}</span>
             </span>
             <span className="flex-1" />
@@ -667,7 +673,11 @@ function Composer({
               choice={choice}
               providers={providers}
             />
-            <FollowUpToggle mode={followUp} onChange={setFollowUp} />
+            <FollowUpToggle
+              mode={followUp}
+              onChange={setFollowUp}
+              blockedBy={noSteer ? providerTitle(noSteer) : undefined}
+            />
             <ApprovalModePicker modes={approval} onChange={setApproval} />
             <ModelPicker
               providers={providers}
@@ -682,7 +692,7 @@ function Composer({
                 aria-label={followUp === "steer" ? "Steer" : "Queue"}
                 title={followUp === "steer" ? "Steer the answer (Enter)" : "Queue a follow-up (Enter)"}
                 onClick={() => void submit()}
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity hover:opacity-90"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-[opacity,transform] hover:opacity-90 active:scale-95"
               >
                 <IconArrowUp className="size-4" />
               </button>
@@ -693,9 +703,9 @@ function Composer({
                 aria-label="Stop"
                 title="Stop"
                 onClick={() => void chat.stop()}
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-opacity hover:opacity-85"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-[opacity,transform] hover:opacity-85 active:scale-95"
               >
-                <IconPlayerStopFilled className="size-3.5" />
+                <IconPlayerStopFilled className="size-4" />
               </button>
             ) : (
               <button
@@ -708,7 +718,7 @@ function Composer({
                 }
                 disabled={(empty && !extras.images.length) || !canSend}
                 onClick={() => void submit()}
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-[opacity,transform] hover:opacity-90 active:scale-95 disabled:opacity-40 disabled:active:scale-100"
               >
                 <IconArrowUp className="size-4" />
               </button>
@@ -717,7 +727,7 @@ function Composer({
         </div>
       </div>
       {current && !current.available && (
-        <p className="mt-1 px-2 text-[10.5px] text-warning">
+        <p className="mt-2 px-2 text-xs text-warning">
           {current.note ?? "This provider is not available."}
         </p>
       )}
@@ -841,7 +851,7 @@ export function AssistantPanel({
       className="relative flex h-full min-w-0 flex-col bg-background"
     >
       {dropping && (
-        <div className="pointer-events-none absolute inset-1 z-50 flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-primary bg-background/80 text-primary backdrop-blur-[1px]">
+        <div className="pointer-events-none absolute inset-2 z-50 flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-primary bg-background/80 text-primary backdrop-blur-[1px]">
           <IconPaperclip className="size-6" />
           <span className="text-sm font-medium">Drop to attach</span>
         </div>
@@ -854,32 +864,32 @@ export function AssistantPanel({
           const el = e.currentTarget;
           stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
         }}
-        className="min-h-0 flex-1 overflow-y-auto px-4 py-4"
+        className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-6 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.25rem),transparent)]"
       >
-        <div className="mx-auto w-full max-w-3xl">
+        <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col">
           {empty ? (
-            <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-              <div className="flex size-10 items-center justify-center rounded-xl border bg-card shadow-xs">
-                <IconSparkles className="size-5 text-primary" />
+            <div className="flex flex-1 flex-col items-center justify-center gap-4 pb-10 text-center">
+              <div className="flex size-12 items-center justify-center rounded-2xl border bg-card shadow-sm">
+                <IconSparkles className="size-6 text-primary" />
               </div>
-              <div>
-                <p className="text-sm font-medium">How can I help?</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
+              <div className="max-w-sm">
+                <p className="text-sm font-semibold tracking-tight">How can I help?</p>
+                <p className="mt-2 text-xs/4 text-muted-foreground">
                   I can see your current screen and selection, and operate the
                   app.
                 </p>
-                <p className="mt-1 font-mono text-[10.5px] text-muted-foreground/70">
+                <p className="mt-2 font-mono text-xs text-muted-foreground">
                   {MENTION_HINT}
                 </p>
               </div>
-              <div className="flex flex-wrap justify-center gap-1.5">
+              <div className="flex max-w-md flex-wrap justify-center gap-2">
                 {suggestions.map((s) => (
                   <button
                     key={s.label}
                     type="button"
                     disabled={!choice}
                     onClick={() => void send(s.prompt)}
-                    className="rounded-full border bg-card px-2.5 py-1 text-[11px] transition-colors hover:bg-muted"
+                    className="rounded-full border bg-card px-4 py-2 text-xs shadow-xs transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary disabled:opacity-50"
                   >
                     {s.label}
                   </button>
@@ -909,23 +919,25 @@ export function AssistantPanel({
             />
           ))}
           <ElicitationCards chatId={chat.chatId} />
+          <SignInCards chatId={chat.chatId} />
 
           {chat.error && (
             <div
               role="alert"
-              className="mt-2 flex items-start gap-1.5 rounded-md border border-destructive/40 bg-destructive/5 p-2 text-xs text-destructive"
+              className="mt-2 flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/[0.06] px-2 py-2 text-xs text-destructive"
             >
+              <IconAlertTriangle className="mt-px size-4 shrink-0" />
               <span className="min-w-0 flex-1 break-words">{chat.error}</span>
               <CopyButton text={chat.error} />
             </div>
           )}
 
           {chat.external.length > 0 && (
-            <details className="mt-4 rounded-md border bg-muted/20 px-2 py-1.5">
-              <summary className="cursor-pointer text-[11px] font-medium text-muted-foreground">
+            <details className="mt-4 rounded-lg border bg-muted/20 px-2 py-2">
+              <summary className="cursor-pointer text-xs font-medium text-muted-foreground hover:text-foreground">
                 External MCP activity ({chat.external.length})
               </summary>
-              <div className="mt-1">
+              <div className="mt-2">
                 {chat.external.map((c) => (
                   <ToolCard
                     key={c.callId}

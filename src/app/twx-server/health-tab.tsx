@@ -33,7 +33,7 @@ const LEVEL: Record<Level, string> = {
 
 function Stat({ label, value, sub, level = "none" }: { label: string; value: string; sub?: string; level?: Level }) {
   return (
-    <div className={cn("flex min-w-0 flex-col gap-0.5 rounded-xl border px-3.5 py-2.5", LEVEL[level])}>
+    <div className={cn("flex min-w-0 flex-col gap-0 rounded-xl border px-4 py-2", LEVEL[level])}>
       <span className="text-xs text-muted-foreground">{label}</span>
       <span className="truncate text-base font-semibold tracking-tight">{value}</span>
       {sub && <span className="truncate text-xs text-muted-foreground">{sub}</span>}
@@ -66,20 +66,20 @@ type Subsystem = NonNullable<ServerHealth["subsystems"]>[number]
 type Extension = NonNullable<ServerHealth["extensions"]>[number]
 
 const SUBSYSTEM_COLS: GridColumn<Subsystem>[] = [
-  { key: "name", label: "Name", kind: "text", width: 220, render: (s) => <span className="font-medium">{s.name}</span> },
+  { key: "name", label: "Name", kind: "text", width: 224, render: (s) => <span className="font-medium">{s.name}</span> },
   {
     key: "state",
     label: "State",
     kind: "text",
-    width: 140,
+    width: 144,
     render: (s) => (
-      <span className="inline-flex items-center gap-1.5">
-        <span className={cn("size-1.5 rounded-full", s.running ? "bg-success" : "bg-destructive")} />
+      <span className="inline-flex items-center gap-2">
+        <span className={cn("size-2 rounded-full", s.running ? "bg-success" : "bg-destructive")} />
         {s.state}
       </span>
     ),
   },
-  { key: "description", label: "Description", kind: "text", width: 420, truncate: false },
+  { key: "description", label: "Description", kind: "text", width: 416, truncate: false },
 ]
 
 const EXTENSION_COLS: GridColumn<Extension>[] = [
@@ -107,8 +107,8 @@ function Connectors({ env }: { env: string }) {
       .catch((err) => setTests((t) => ({ ...t, [name]: { state: "failed", status: null, message: errorMessage(err), latencyMs: 0 } })))
   }
 
-  if (error) return <p className="rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-xs">Connectors: {error}</p>
-  if (!list) return <p className="flex items-center gap-2 text-xs text-muted-foreground"><Spinner className="size-3.5" /> Loading connectors…</p>
+  if (error) return <p className="rounded-xl border border-warning/30 bg-warning/10 px-4 py-4 text-xs">Connectors: {error}</p>
+  if (!list) return <p className="flex items-center gap-2 text-xs text-muted-foreground"><Spinner className="size-4" /> Loading connectors…</p>
   if (!list.length) return null
 
   const enabled = list.filter((c) => c.enabled !== false)
@@ -126,22 +126,22 @@ function Connectors({ env }: { env: string }) {
       render: (c) => (
         <span className="font-medium" title={c.error ?? c.template ?? undefined}>
           {c.name}
-          {c.error && <span className="ml-1.5 text-xs font-normal text-warning">partial</span>}
+          {c.error && <span className="ml-2 text-xs font-normal text-warning">partial</span>}
         </span>
       ),
     },
-    { key: "kind", label: "Type", kind: "text", width: 140, value: (c) => c.kind || "-" },
+    { key: "kind", label: "Type", kind: "text", width: 144, value: (c) => c.kind || "-" },
     {
       key: "status",
       label: "Status",
       kind: "text",
-      width: 180,
+      width: 176,
       value: (c) => connectorStatus(c, tests[c.name]).label,
       render: (c) => {
         const st = connectorStatus(c, tests[c.name])
         return (
-          <span className="inline-flex items-center gap-1.5" title={st.title}>
-            <span className={cn("size-1.5 rounded-full", DOT[st.dot])} />
+          <span className="inline-flex items-center gap-2" title={st.title}>
+            <span className={cn("size-2 rounded-full", DOT[st.dot])} />
             {st.label}
           </span>
         )
@@ -163,7 +163,7 @@ function Connectors({ env }: { env: string }) {
   ]
 
   return (
-    <section className="flex flex-col gap-1.5">
+    <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-medium">Integration connectors ({list.length})</h2>
         <Button
@@ -264,18 +264,18 @@ export function HealthTab({ env }: { env: string }) {
         </Button>
       </div>
 
-      {error && <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-3 text-xs text-destructive">{error}</p>}
+      {error && <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-4 text-xs text-destructive">{error}</p>}
       {!data && !error && <p className="text-xs text-muted-foreground">Checking the server...</p>}
 
       {data && (
         <>
           {ping && !ping.ok && (
-            <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-3 text-xs text-destructive">
+            <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-4 text-xs text-destructive">
               The server did not answer: {ping.error}
             </p>
           )}
           {data.health.errors.length > 0 && (
-            <ul className="rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-xs">
+            <ul className="rounded-xl border border-warning/30 bg-warning/10 px-4 py-4 text-xs">
               {data.health.errors.map((e) => (
                 <li key={e}>{e}</li>
               ))}
@@ -344,14 +344,14 @@ export function HealthTab({ env }: { env: string }) {
           <Connectors env={env} />
 
           {data.health.subsystems && (
-            <section className="flex flex-col gap-1.5">
+            <section className="flex flex-col gap-2">
               <h2 className="text-sm font-medium">Subsystems</h2>
               <DataGrid id="twx-server-subsystems" columns={SUBSYSTEM_COLS} rows={data.health.subsystems} rowKey={(r) => r.name} searchable={false} csvName="subsystems" />
             </section>
           )}
 
           {data.health.extensions && (
-            <section className="flex flex-col gap-1.5">
+            <section className="flex flex-col gap-2">
               <h2 className="text-sm font-medium">Extensions ({data.health.extensions.length})</h2>
               <DataGrid
                 id="twx-server-extensions"

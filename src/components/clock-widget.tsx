@@ -176,25 +176,25 @@ function TimeTravelBar({
 }) {
   const localTime = shown.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hour12 })
   return (
-    <div data-no-drag className="mt-1 rounded-2xl border border-[var(--w-row-border)] bg-[var(--w-row)] px-3 py-2">
-      <div className="flex items-center justify-between gap-2 text-[11.5px]">
+    <div data-no-drag className="mt-2 rounded-2xl border border-[var(--w-row-border)] bg-[var(--w-row)] px-4 py-2">
+      <div className="flex items-center justify-between gap-2 text-xs">
         <span className="truncate">
           <span className="text-[var(--w-sub)]">Your time · </span>
           <span className="font-semibold">
             {localDayLabel(shown, now)}, {localTime}
           </span>
-          {offset !== 0 && <span className="ml-1 text-[var(--w-sub)] tabular-nums">({formatShift(offset)})</span>}
+          {offset !== 0 && <span className="ml-2 text-[var(--w-sub)] tabular-nums">({formatShift(offset)})</span>}
         </span>
         <button
           type="button"
           onClick={() => onChange(0)}
           disabled={offset === 0}
-          className="shrink-0 rounded-[7px] bg-[var(--w-ctrl)] px-2 py-0.5 text-[11px] font-semibold disabled:opacity-40"
+          className="shrink-0 rounded-[7px] bg-[var(--w-ctrl)] px-2 py-0 text-xs font-semibold disabled:opacity-40"
         >
           Now
         </button>
       </div>
-      <div className="mt-1.5 flex items-center gap-1">
+      <div className="mt-2 flex items-center gap-2">
         <HeaderButton title="1 hour earlier" aria-label="1 hour earlier" onClick={() => onChange(clampShift(offset - 60))}>
           <IconChevronLeft size={14} />
         </HeaderButton>
@@ -213,7 +213,7 @@ function TimeTravelBar({
           <IconChevronRight size={14} />
         </HeaderButton>
       </div>
-      <div className="text-[10px] text-[var(--w-sub)]">Or drag a city&apos;s day bar to set its time.</div>
+      <div className="text-xs text-[var(--w-sub)]">Or drag a city&apos;s day bar to set its time.</div>
     </div>
   )
 }
@@ -225,7 +225,7 @@ function HeaderButton({ className, ...props }: React.ComponentProps<"button">) {
     <button
       type="button"
       className={cn(
-        "flex size-[26px] items-center justify-center rounded-full opacity-60 transition hover:bg-[var(--w-hover)] hover:opacity-100",
+        "flex size-6 items-center justify-center rounded-full opacity-60 transition hover:bg-[var(--w-hover)] hover:opacity-100",
         className,
       )}
       {...props}
@@ -235,7 +235,7 @@ function HeaderButton({ className, ...props }: React.ComponentProps<"button">) {
 
 function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
-    <label className="flex min-h-[30px] items-center justify-between gap-3">
+    <label className="flex min-h-8 items-center justify-between gap-4">
       <span>{label}</span>
       <button
         type="button"
@@ -243,14 +243,14 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={cn(
-          "relative h-5 w-[34px] shrink-0 rounded-full transition-colors",
+          "relative h-6 w-8 shrink-0 rounded-full transition-colors",
           checked ? "bg-[#34c759]" : "bg-[var(--w-ctrl)]",
         )}
       >
         <span
           className={cn(
-            "absolute top-0.5 size-4 rounded-full bg-white shadow-sm transition-[left]",
-            checked ? "left-4" : "left-0.5",
+            "absolute top-0 size-4 rounded-full bg-white shadow-sm transition-[left]",
+            checked ? "left-4" : "left-0",
           )}
         />
       </button>
@@ -268,14 +268,14 @@ function Segmented<T extends string | number | boolean>({
   onChange: (v: T) => void
 }) {
   return (
-    <div className="inline-flex rounded-[9px] bg-[var(--w-ctrl)] p-0.5">
+    <div className="inline-flex rounded-[9px] bg-[var(--w-ctrl)] p-0">
       {options.map((o) => (
         <button
           key={o.label}
           type="button"
           onClick={() => onChange(o.value)}
           className={cn(
-            "rounded-[7px] px-2.5 py-0.5 text-xs",
+            "rounded-[7px] px-2 py-0 text-xs",
             o.value === value && "bg-[var(--w-ctrl-on)] font-semibold shadow-sm",
           )}
         >
@@ -288,8 +288,8 @@ function Segmented<T extends string | number | boolean>({
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mt-2 rounded-2xl border border-[var(--w-row-border)] bg-[var(--w-row)] px-3 py-2.5">
-      <div className="mb-1.5 text-[11px] font-semibold tracking-wide text-[var(--w-sub)]">{title}</div>
+    <div className="mt-2 rounded-2xl border border-[var(--w-row-border)] bg-[var(--w-row)] px-4 py-2">
+      <div className="mb-2 text-xs font-semibold tracking-wide text-[var(--w-sub)]">{title}</div>
       {children}
     </div>
   )
@@ -417,20 +417,20 @@ export function ClockWidget() {
   } as CSSProperties
 
   return (
-    <div ref={shellRef} className="inline-block px-5 pt-4 pb-7" style={vars}>
+    <div ref={shellRef} className="inline-block px-6 pt-4 pb-8" style={vars}>
       <div
         onPointerDown={onCardPointerDown}
         onContextMenu={(e) => {
           e.preventDefault()
           setView("settings")
         }}
-        className="w-[316px] rounded-[24px] border border-[var(--w-card-border)] px-3 pt-2.5 pb-3 shadow-[0_12px_32px_rgba(0,0,0,0.16),0_1px_3px_rgba(0,0,0,0.08)] transition-[background] duration-300"
+        className="w-80 rounded-[24px] border border-[var(--w-card-border)] px-4 pt-2 pb-4 shadow-[0_12px_32px_rgba(0,0,0,0.16),0_1px_3px_rgba(0,0,0,0.08)] transition-[background] duration-300"
         style={{ background: gradient(theme.stops, settings.opacity), zoom: settings.scale }}
       >
         {/* Header */}
-        <div className="flex items-center gap-0.5 pt-0.5 pr-0.5 pb-1 pl-1">
+        <div className="flex items-center gap-0 pt-0 pr-0 pb-2 pl-2">
           <IconWorld size={14} className="mr-2 opacity-70" />
-          <span className="text-[13px] font-semibold opacity-85">
+          <span className="text-sm font-semibold opacity-85">
             {view === "settings" ? "Tweak the vibes" : "Around the world"}
           </span>
           <span className="flex-1" />
@@ -496,9 +496,9 @@ export function ClockWidget() {
             />
           </>
         ) : (
-          <div data-no-drag className="pb-0.5 text-[13px]">
+          <div data-no-drag className="pb-0 text-sm">
             <Group title="Pick a vibe">
-              <div className="grid grid-cols-7 gap-x-1 gap-y-2">
+              <div className="grid grid-cols-7 gap-x-2 gap-y-2">
                 {[AUTO_THEME, ...Object.keys(WIDGET_THEMES)].map((name) => {
                   const active = settings.theme === name
                   const background =
@@ -511,13 +511,13 @@ export function ClockWidget() {
                       type="button"
                       onClick={() => updateSettings({ theme: name })}
                       className={cn(
-                        "flex flex-col items-center gap-1 text-[9.5px] text-[var(--w-sub)]",
+                        "flex flex-col items-center gap-2 text-xs text-[var(--w-sub)]",
                         active && "font-semibold text-[var(--w-fg)]",
                       )}
                     >
                       <span
                         className={cn(
-                          "size-7 rounded-full border border-black/10 transition-transform hover:scale-110",
+                          "size-8 rounded-full border border-black/10 transition-transform hover:scale-110",
                           active && "shadow-[0_0_0_2px_var(--w-fg)]",
                         )}
                         style={{ background }}
@@ -530,7 +530,7 @@ export function ClockWidget() {
             </Group>
 
             <Group title="Clock">
-              <div className="flex min-h-[30px] items-center justify-between gap-3">
+              <div className="flex min-h-8 items-center justify-between gap-4">
                 <span>Time format</span>
                 <Segmented
                   options={[
@@ -550,11 +550,11 @@ export function ClockWidget() {
             </Group>
 
             <Group title="Size & glass">
-              <div className="flex min-h-[30px] items-center justify-between gap-3">
+              <div className="flex min-h-8 items-center justify-between gap-4">
                 <span>Size</span>
                 <Segmented options={SIZES} value={settings.scale} onChange={(scale) => updateSettings({ scale })} />
               </div>
-              <div className="flex min-h-[30px] items-center justify-between gap-3">
+              <div className="flex min-h-8 items-center justify-between gap-4">
                 <span>Opacity</span>
                 <input
                   type="range"
@@ -574,15 +574,15 @@ export function ClockWidget() {
             </Group>
 
             <Group title="Your crew around the globe">
-              {clocks.clocks.length === 0 && <div className="py-1 text-xs text-[var(--w-sub)]">No cities yet.</div>}
+              {clocks.clocks.length === 0 && <div className="py-2 text-xs text-[var(--w-sub)]">No cities yet.</div>}
               {clocks.clocks.map((c, i) => (
                 <div
                   key={`${c.zone}-${i}`}
-                  className="flex items-center gap-2 border-b border-[var(--w-track)] py-1.5 last:border-b-0"
+                  className="flex items-center gap-2 border-b border-[var(--w-track)] py-2 last:border-b-0"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="truncate">{c.label || c.city || cityFromZone(c.zone)}</div>
-                    <div className="text-[10.5px] text-[var(--w-sub)]">{c.zone.replace(/_/g, " ")}</div>
+                    <div className="text-xs text-[var(--w-sub)]">{c.zone.replace(/_/g, " ")}</div>
                   </div>
                   <HeaderButton
                     title="Say bye"
@@ -596,17 +596,17 @@ export function ClockWidget() {
               <button
                 type="button"
                 onClick={() => focusMainWindow()}
-                className="mt-1.5 text-xs font-semibold text-[var(--w-sub)] hover:text-[var(--w-fg)]"
+                className="mt-2 text-xs font-semibold text-[var(--w-sub)] hover:text-[var(--w-fg)]"
               >
                 + Add cities from the World clock in singl
               </button>
             </Group>
 
-            <div className="mt-2.5 flex justify-end">
+            <div className="mt-2 flex justify-end">
               <button
                 type="button"
                 onClick={() => setView("clocks")}
-                className="rounded-[9px] bg-[var(--w-fg)] px-3.5 py-1.5 text-[13px] font-semibold"
+                className="rounded-[9px] bg-[var(--w-fg)] px-4 py-2 text-sm font-semibold"
                 style={{ color: theme.mode === "light" ? "#ffffff" : "#1d1d1f" }}
               >
                 Done
@@ -644,12 +644,12 @@ function ClockRows({
 
   if (clocks.clocks.length === 0) {
     return (
-      <div className="mt-1.5 rounded-2xl border border-[var(--w-row-border)] bg-[var(--w-row)] px-4 py-5 text-center">
+      <div className="mt-2 rounded-2xl border border-[var(--w-row-border)] bg-[var(--w-row)] px-4 py-6 text-center">
         <div className="text-sm font-semibold">No cities yet</div>
         <button
           type="button"
           onClick={() => focusMainWindow()}
-          className="mt-1 text-xs text-[var(--w-sub)] hover:text-[var(--w-fg)]"
+          className="mt-2 text-xs text-[var(--w-sub)] hover:text-[var(--w-fg)]"
         >
           Add some from the World clock in singl
         </button>
@@ -684,33 +684,36 @@ function ClockRows({
         return (
           <div
             key={`${c.zone}-${i}`}
-            className="mt-1.5 grid grid-cols-[34px_1fr_auto] items-center gap-x-3 rounded-2xl border border-[var(--w-row-border)] bg-[var(--w-row)] py-2.5 pr-3.5 pl-3 transition-transform hover:-translate-y-px"
+            className="mt-2 grid grid-cols-[32px_1fr_auto] items-center gap-x-3 rounded-2xl border border-[var(--w-row-border)] bg-[var(--w-row)] px-3 py-2 transition-transform hover:-translate-y-px"
           >
-            <div className="grid size-[34px] place-items-center rounded-full" style={badgeColors(hour)} title={solar.label}>
+            <div className="grid size-8 place-items-center rounded-full" style={badgeColors(hour)} title={solar.label}>
               <solar.Icon size={16} />
             </div>
 
             <div className="min-w-0">
-              <div className="truncate text-[14.5px] font-semibold">{name}</div>
-              <div className="text-[11.5px] text-[var(--w-vibe)]">{vibe(hour)}</div>
-              {settings.showDetails && (
-                <div className="text-[10.5px] whitespace-nowrap text-[var(--w-sub)]">
-                  {day}, {formatDate(now, c.zone)} · {getUtcOffset(c.zone, now)}
-                </div>
-              )}
+              <div className="truncate text-sm font-semibold" title={name}>
+                {name}
+              </div>
+              <div className="truncate text-xs text-[var(--w-vibe)]">{vibe(hour)}</div>
             </div>
 
-            <div className="text-[30px] leading-none font-light tracking-tight whitespace-nowrap tabular-nums">
+            <div className="text-2xl leading-none font-light tracking-tight whitespace-nowrap tabular-nums">
               {time.hm}
-              {showSeconds && <span className="text-base text-[var(--w-sub)]">:{time.s}</span>}
+              {showSeconds && <span className="text-sm text-[var(--w-sub)]">:{time.s}</span>}
               {time.period && <span className="ml-1 text-xs font-semibold text-[var(--w-sub)]">{time.period}</span>}
             </div>
+
+            {settings.showDetails && (
+              <div className="col-start-2 col-end-4 mt-1 truncate text-xs text-[var(--w-sub)]">
+                {day}, {formatDate(now, c.zone)} · {getUtcOffset(c.zone, now)}
+              </div>
+            )}
 
             {settings.showDetails && (
               <div
                 data-no-drag
                 title="Drag to check a different time"
-                className="col-start-2 col-end-4 mt-1 cursor-ew-resize touch-none py-1"
+                className="col-start-2 col-end-4 cursor-ew-resize touch-none py-2"
                 onPointerDown={onBarPointer(zoneMinute)}
                 onPointerMove={onBarPointer(zoneMinute)}
               >

@@ -346,7 +346,7 @@ export function useComposerExtras() {
 export type ComposerExtras = ReturnType<typeof useComposerExtras>;
 
 const chipCls =
-  "flex h-6 max-w-44 items-center gap-1 rounded-full border bg-background/70 pr-1 pl-2 text-[11px]";
+  "flex h-6 max-w-44 items-center gap-2 rounded-full border bg-background/70 pr-2 pl-2 text-xs";
 
 /** Removable file and skill chips, shown above the textarea. */
 export function ExtrasChips({ extras }: { extras: ComposerExtras }) {
@@ -362,7 +362,7 @@ export function ExtrasChips({ extras }: { extras: ComposerExtras }) {
     return null;
   return (
     <div
-      className="flex flex-wrap items-center gap-1 px-3 pt-2.5"
+      className="flex flex-wrap items-center gap-2 px-4 pt-2"
       aria-label="Attached"
     >
       {extras.images.map((im) => (
@@ -384,9 +384,9 @@ export function ExtrasChips({ extras }: { extras: ComposerExtras }) {
             type="button"
             aria-label={`Remove ${im.name}`}
             onClick={() => extras.removeImage(im.previewUrl)}
-            className="absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-full border bg-background text-muted-foreground hover:text-foreground"
+            className="absolute -top-2 -right-2 flex size-4 items-center justify-center rounded-full border bg-background text-muted-foreground hover:text-foreground"
           >
-            <IconX className="size-3" />
+            <IconX className="size-4" />
           </button>
         </span>
       ))}
@@ -401,7 +401,7 @@ ${p.content.slice(0, 300)}`}
           <PinIcon kind={p.kind} />
           <span className="truncate">{p.label}</span>
           {p.detail && (
-            <span className="shrink-0 text-[10px] text-muted-foreground">
+            <span className="shrink-0 text-xs text-muted-foreground">
               {p.detail}
             </span>
           )}
@@ -411,16 +411,16 @@ ${p.content.slice(0, 300)}`}
             onClick={() => removePin(p.id)}
             className="flex size-4 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
           >
-            <IconX className="size-3" />
+            <IconX className="size-4" />
           </button>
         </span>
       ))}
       {extras.attachments.map((p) => (
         <span key={p} className={chipCls} title={p}>
           {extras.dirs.includes(p) ? (
-            <IconFolder className="size-3 shrink-0 text-muted-foreground" />
+            <IconFolder className="size-4 shrink-0 text-muted-foreground" />
           ) : (
-            <IconPaperclip className="size-3 shrink-0 text-muted-foreground" />
+            <IconPaperclip className="size-4 shrink-0 text-muted-foreground" />
           )}
           <span className="truncate">
             {baseName(p)}
@@ -432,7 +432,7 @@ ${p.content.slice(0, 300)}`}
             onClick={() => extras.removeAttachment(p)}
             className="flex size-4 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
           >
-            <IconX className="size-3" />
+            <IconX className="size-4" />
           </button>
         </span>
       ))}
@@ -442,7 +442,7 @@ ${p.content.slice(0, 300)}`}
           className={chipCls}
           title={`${f.name} (dropped from outside the app)`}
         >
-          <IconPaperclip className="size-3 shrink-0 text-muted-foreground" />
+          <IconPaperclip className="size-4 shrink-0 text-muted-foreground" />
           <span className="truncate">{f.name}</span>
           <button
             type="button"
@@ -450,13 +450,13 @@ ${p.content.slice(0, 300)}`}
             onClick={() => extras.removeDropped(f.name)}
             className="flex size-4 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
           >
-            <IconX className="size-3" />
+            <IconX className="size-4" />
           </button>
         </span>
       ))}
       {extras.skillIds.map((id, i) => (
         <span key={id} className={chipCls} title={`Skill: ${id}`}>
-          <IconBook2 className="size-3 shrink-0 text-primary" />
+          <IconBook2 className="size-4 shrink-0 text-primary" />
           <span className="truncate">{extras.skillNames[i]}</span>
           <button
             type="button"
@@ -464,7 +464,7 @@ ${p.content.slice(0, 300)}`}
             onClick={() => extras.toggleSkill(id)}
             className="flex size-4 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
           >
-            <IconX className="size-3" />
+            <IconX className="size-4" />
           </button>
         </span>
       ))}
@@ -481,9 +481,9 @@ export function ToolsChip({ extras }: { extras: ComposerExtras }) {
       onClick={() => extras.show("tools")}
       title="Tools enabled for this chat. Click to change."
       aria-label={`Tools: ${extras.enabledCount} of ${extras.toolList.length} enabled`}
-      className="flex h-7 shrink-0 items-center gap-1 rounded-full border px-2 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      className="flex h-8 shrink-0 items-center gap-2 rounded-full border px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
     >
-      <IconTool className="size-3.5" />
+      <IconTool className="size-4" />
       Tools {extras.enabledCount}/{extras.toolList.length}
     </button>
   );
@@ -504,12 +504,12 @@ function MenuItem({
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+      className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
     >
       {icon}
       <span className="flex-1">{label}</span>
       {hint && (
-        <span className="text-[10.5px] text-muted-foreground">{hint}</span>
+        <span className="text-xs text-muted-foreground">{hint}</span>
       )}
     </button>
   );
@@ -517,7 +517,7 @@ function MenuItem({
 
 function Back({ title, onBack }: { title: string; onBack: () => void }) {
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-2">
       <Button variant="ghost" size="icon-xs" aria-label="Back" onClick={onBack}>
         <IconChevronLeft />
       </Button>
@@ -543,11 +543,11 @@ function TriCheck({
       aria-label={label}
       onClick={onToggle}
       className={cn(
-        "flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input text-[10px] leading-none text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30",
+        "flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input text-xs leading-none text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30",
         state && "border-primary bg-primary",
       )}
     >
-      {state === "mixed" ? <IconMinus className="size-3" /> : state ? <IconCheck className="size-3" /> : null}
+      {state === "mixed" ? <IconMinus className="size-4" /> : state ? <IconCheck className="size-4" /> : null}
     </button>
   );
 }
@@ -593,9 +593,9 @@ function ToolsView({ extras }: { extras: ComposerExtras }) {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search tools"
         aria-label="Search tools"
-        className="h-7"
+        className="h-8"
       />
-      <div className="flex gap-1">
+      <div className="flex gap-2">
         <Button variant="outline" size="xs" onClick={() => setMany(all, true)}>
           All
         </Button>
@@ -618,7 +618,7 @@ function ToolsView({ extras }: { extras: ComposerExtras }) {
       </div>
       <div className="max-h-72 overflow-y-auto" aria-label="Tools">
         {groups.length === 0 && (
-          <p className="px-2 py-3 text-center text-[11px] text-muted-foreground">
+          <p className="px-2 py-4 text-center text-xs text-muted-foreground">
             {toolList.length ? "No matching tools" : "No tools available"}
           </p>
         )}
@@ -629,7 +629,7 @@ function ToolsView({ extras }: { extras: ComposerExtras }) {
           const isOpen = !!query.trim() || !collapsed.has(key);
           return (
             <div key={key}>
-              <div className="flex items-center gap-1.5 rounded-md px-1 py-1 hover:bg-accent/50">
+              <div className="flex items-center gap-2 rounded-md px-2 py-2 hover:bg-accent/50">
                 <button
                   type="button"
                   aria-label={`${isOpen ? "Collapse" : "Expand"} ${g.label}`}
@@ -645,9 +645,9 @@ function ToolsView({ extras }: { extras: ComposerExtras }) {
                   className="flex size-4 shrink-0 items-center justify-center text-muted-foreground"
                 >
                   {isOpen ? (
-                    <IconChevronDown className="size-3.5" />
+                    <IconChevronDown className="size-4" />
                   ) : (
-                    <IconChevronRight className="size-3.5" />
+                    <IconChevronRight className="size-4" />
                   )}
                 </button>
                 <TriCheck
@@ -658,7 +658,7 @@ function ToolsView({ extras }: { extras: ComposerExtras }) {
                 <span className="flex-1 truncate text-xs font-medium">
                   {g.label}
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {on}/{names.length}
                 </span>
               </div>
@@ -667,14 +667,14 @@ function ToolsView({ extras }: { extras: ComposerExtras }) {
                   <label
                     key={t.name}
                     title={t.description}
-                    className="flex cursor-pointer items-center gap-1.5 rounded-md py-0.5 pr-1 pl-7 hover:bg-accent/50"
+                    className="flex cursor-pointer items-center gap-2 rounded-md py-0 pr-2 pl-8 hover:bg-accent/50"
                   >
                     <Checkbox
                       checked={!disabled.has(t.name)}
                       onCheckedChange={(v) => setMany([t.name], !!v)}
                       aria-label={t.name}
                     />
-                    <span className="min-w-0 flex-1 truncate font-mono text-[11px]">
+                    <span className="min-w-0 flex-1 truncate font-mono text-xs">
                       {t.name}
                     </span>
                     <RiskBadge risk={t.risk} />
@@ -704,48 +704,48 @@ function SkillsView({ extras }: { extras: ComposerExtras }) {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search skills"
         aria-label="Search skills"
-        className="h-7"
+        className="h-8"
       />
       <div className="max-h-72 overflow-y-auto" aria-label="Skills">
         {skillList === null && (
-          <p className="px-2 py-3 text-center text-[11px] text-muted-foreground">
-            <Spinner className="mx-auto size-3.5" />
+          <p className="px-2 py-4 text-center text-xs text-muted-foreground">
+            <Spinner className="mx-auto size-4" />
           </p>
         )}
         {skillList !== null && skillList.length === 0 && (
-          <p className="px-2 py-3 text-[11px] text-muted-foreground">
+          <p className="px-2 py-4 text-xs text-muted-foreground">
             No skills found. Skills are read from{" "}
             <code>~/.claude/skills/&lt;name&gt;/SKILL.md</code> and{" "}
             <code>&lt;workspace&gt;/.claude/skills/&lt;name&gt;/SKILL.md</code>.
           </p>
         )}
         {skillList !== null && skillList.length > 0 && shown.length === 0 && (
-          <p className="px-2 py-3 text-center text-[11px] text-muted-foreground">
+          <p className="px-2 py-4 text-center text-xs text-muted-foreground">
             No matching skills
           </p>
         )}
         {shown.map((s) => (
           <label
             key={s.id}
-            className="flex cursor-pointer items-start gap-2 rounded-md px-1.5 py-1.5 hover:bg-accent/50"
+            className="flex cursor-pointer items-start gap-2 rounded-md px-2 py-2 hover:bg-accent/50"
           >
             <Checkbox
-              className="mt-0.5"
+              className="mt-0"
               checked={extras.skillIds.includes(s.id)}
               onCheckedChange={() => extras.toggleSkill(s.id)}
               aria-label={s.name}
             />
             <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-2">
                 <span className="truncate text-xs font-medium">{s.name}</span>
                 <Badge
                   variant="secondary"
-                  className="h-4 py-0 text-[9px] font-normal"
+                  className="h-4 py-0 text-xs font-normal"
                 >
                   {s.source}
                 </Badge>
               </span>
-              <span className="line-clamp-2 text-[10.5px] text-muted-foreground">
+              <span className="line-clamp-2 text-xs text-muted-foreground">
                 {s.description}
               </span>
             </span>
@@ -780,13 +780,13 @@ export function AddMenu({ extras }: { extras: ComposerExtras }) {
             type="button"
             aria-label="Add files, tools or skills"
             title="Add files, tools or skills"
-            className="flex size-7 shrink-0 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           />
         }
       >
         <IconPlus className="size-4" />
       </PopoverTrigger>
-      <PopoverContent align="start" side="top" className="w-80 gap-1.5 p-1.5">
+      <PopoverContent align="start" side="top" className="w-80 gap-2 p-2">
         {extras.view === "menu" && (
           <>
             <MenuItem

@@ -104,7 +104,7 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center gap-2 h-full text-muted-foreground text-xs font-mono">
-      <Spinner className="size-3.5" />
+      <Spinner className="size-4" />
       Loading Monaco editor…
     </div>
   ),
@@ -368,7 +368,7 @@ function ServiceInputField({
         className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
         onClick={onOpenPicker}
       >
-        <IconArrowDown className="size-3.5 text-primary" />
+        <IconArrowDown className="size-4 text-primary" />
       </TooltipTrigger>
       <TooltipContent side="top">
         <span className="text-xs">Insert from previous run or preset</span>
@@ -383,7 +383,7 @@ function ServiceInputField({
         className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
         onClick={onClear}
       >
-        <IconX className="size-3.5" />
+        <IconX className="size-4" />
       </TooltipTrigger>
       <TooltipContent side="top">
         <span className="text-xs">Reset parameter</span>
@@ -393,27 +393,27 @@ function ServiceInputField({
 
   if (baseType === "BOOLEAN") {
     return (
-      <div className="flex items-center justify-between p-3 rounded-lg border bg-card/60 hover:bg-card transition-colors">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between p-4 rounded-lg border bg-card/60 hover:bg-card transition-colors">
+        <div className="flex items-center gap-4">
           <Switch
             id={`param-${name}`}
             checked={value === "true"}
             onCheckedChange={(c) => onChange(c ? "true" : "false")}
           />
           <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <Label htmlFor={`param-${name}`} className="font-mono text-xs font-semibold cursor-pointer">
                 {name}
               </Label>
               {isRequired && <span className="text-destructive font-bold text-xs">*</span>}
-              <Badge variant="outline" className={cn("text-[10px] font-mono px-1 py-0 uppercase", getBaseTypeBadgeColor(baseType))}>
+              <Badge variant="outline" className={cn("text-xs font-mono px-2 py-0 uppercase", getBaseTypeBadgeColor(baseType))}>
                 BOOLEAN
               </Badge>
             </div>
-            {description && <span className="text-muted-foreground text-[11px] mt-0.5">{description}</span>}
+            {description && <span className="text-muted-foreground text-xs mt-0">{description}</span>}
           </div>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           {pickerBtn}
           {clearBtn}
         </div>
@@ -455,28 +455,28 @@ function ServiceInputField({
     );
 
     return (
-      <div className="flex flex-col gap-1.5 p-3 rounded-lg border bg-card/60">
+      <div className="flex flex-col gap-2 p-4 rounded-lg border bg-card/60">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
-            className="flex items-center gap-1.5 min-w-0 text-left cursor-pointer group"
+            className="flex items-center gap-2 min-w-0 text-left cursor-pointer group"
             onClick={() => setCollapsed((c) => !c)}
           >
-            <IconChevronDown className={cn("size-3.5 shrink-0 text-muted-foreground transition-transform", collapsed && "-rotate-90")} />
+            <IconChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", collapsed && "-rotate-90")} />
             <span className="font-mono text-xs font-semibold group-hover:text-primary transition-colors">
               {name}
             </span>
             {isRequired && <span className="text-destructive font-bold text-xs">*</span>}
-            <Badge variant="outline" className={cn("text-[10px] font-mono px-1 py-0 uppercase", getBaseTypeBadgeColor(baseType))}>
+            <Badge variant="outline" className={cn("text-xs font-mono px-2 py-0 uppercase", getBaseTypeBadgeColor(baseType))}>
               {baseType}
             </Badge>
             {dataShapeName && (
-              <Badge variant="secondary" className="text-[10px] font-mono max-w-40 truncate">
+              <Badge variant="secondary" className="text-xs font-mono max-w-40 truncate">
                 {dataShapeName}
               </Badge>
             )}
           </button>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <Button
               type="button"
               size="icon"
@@ -493,7 +493,7 @@ function ServiceInputField({
                 }
               }}
             >
-              <IconSparkles className="size-3.5" />
+              <IconSparkles className="size-4" />
             </Button>
             {pickerBtn}
             {clearBtn}
@@ -501,26 +501,26 @@ function ServiceInputField({
         </div>
 
         {description && !collapsed && (
-          <p className="text-[11px] text-muted-foreground">{description}</p>
+          <p className="text-xs text-muted-foreground">{description}</p>
         )}
 
         {!collapsed && (itData && itData.rows.length > 0 ? (
-          <Tabs defaultValue="json" className="flex flex-col mt-1" style={{ height: 260 }}>
-            <TabsList className="shrink-0 self-start h-7 bg-muted/60 p-0.5">
-              <TabsTrigger value="json" className="text-xs px-2.5 h-6">JSON</TabsTrigger>
-              <TabsTrigger value="table" className="text-xs px-2.5 h-6">
+          <Tabs defaultValue="json" className="flex flex-col mt-2" style={{ height: 260 }}>
+            <TabsList className="shrink-0 self-start h-8 bg-muted/60 p-0">
+              <TabsTrigger value="json" className="text-xs px-2 h-6">JSON</TabsTrigger>
+              <TabsTrigger value="table" className="text-xs px-2 h-6">
                 Table View ({itData.rows.length})
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="json" className="flex-1 min-h-0 m-0 p-0 overflow-hidden border rounded-md mt-1 bg-background">
+            <TabsContent value="json" className="flex-1 min-h-0 m-0 p-0 overflow-hidden border rounded-md mt-2 bg-background">
               {monacoNode}
             </TabsContent>
-            <TabsContent value="table" className="flex-1 min-h-0 m-0 p-0 overflow-hidden border rounded-md mt-1 bg-background">
+            <TabsContent value="table" className="flex-1 min-h-0 m-0 p-0 overflow-hidden border rounded-md mt-2 bg-background">
               <DataTable columns={itData.columns} data={itData.rows} filterPlaceholder="Filter parameter rows…" />
             </TabsContent>
           </Tabs>
         ) : (
-          <div className="border rounded-md overflow-hidden mt-1 bg-background" style={{ height: 200 }}>
+          <div className="border rounded-md overflow-hidden mt-2 bg-background" style={{ height: 200 }}>
             {monacoNode}
           </div>
         ))}
@@ -530,23 +530,23 @@ function ServiceInputField({
 
   if (baseType === "DATETIME") {
     return (
-      <div className="flex flex-col gap-1.5 p-3 rounded-lg border bg-card/60">
+      <div className="flex flex-col gap-2 p-4 rounded-lg border bg-card/60">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <Label htmlFor={`param-${name}`} className="font-mono text-xs font-semibold">
               {name}
             </Label>
             {isRequired && <span className="text-destructive font-bold text-xs">*</span>}
-            <Badge variant="outline" className={cn("text-[10px] font-mono px-1 py-0 uppercase", getBaseTypeBadgeColor(baseType))}>
+            <Badge variant="outline" className={cn("text-xs font-mono px-2 py-0 uppercase", getBaseTypeBadgeColor(baseType))}>
               DATETIME
             </Badge>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <Button
               type="button"
               size="sm"
               variant="ghost"
-              className="h-6 text-[11px] px-2 text-muted-foreground hover:text-foreground"
+              className="h-6 text-xs px-2 text-muted-foreground hover:text-foreground"
               onClick={() => onChange(new Date().toISOString().slice(0, 16))}
             >
               Set to Now
@@ -555,7 +555,7 @@ function ServiceInputField({
             {clearBtn}
           </div>
         </div>
-        {description && <p className="text-[11px] text-muted-foreground">{description}</p>}
+        {description && <p className="text-xs text-muted-foreground">{description}</p>}
         <Input
           id={`param-${name}`}
           type="datetime-local"
@@ -573,23 +573,23 @@ function ServiceInputField({
       : "text";
 
   return (
-    <div className="flex flex-col gap-1.5 p-3 rounded-lg border bg-card/60">
+    <div className="flex flex-col gap-2 p-4 rounded-lg border bg-card/60">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <Label htmlFor={`param-${name}`} className="font-mono text-xs font-semibold">
             {name}
           </Label>
           {isRequired && <span className="text-destructive font-bold text-xs">*</span>}
-          <Badge variant="outline" className={cn("text-[10px] font-mono px-1 py-0 uppercase", getBaseTypeBadgeColor(baseType))}>
+          <Badge variant="outline" className={cn("text-xs font-mono px-2 py-0 uppercase", getBaseTypeBadgeColor(baseType))}>
             {baseType}
           </Badge>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           {pickerBtn}
           {clearBtn}
         </div>
       </div>
-      {description && <p className="text-[11px] text-muted-foreground">{description}</p>}
+      {description && <p className="text-xs text-muted-foreground">{description}</p>}
       <Input
         id={`param-${name}`}
         type={inputType}
@@ -618,10 +618,10 @@ function InfoTableView({ data, onSelectedRows }: { data: unknown; onSelectedRows
 
   if (rows.length === 0) {
     return (
-      <Empty className="h-full border border-dashed rounded-lg bg-muted/10 m-3">
+      <Empty className="h-full border border-dashed rounded-lg bg-muted/10 m-4">
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <IconListDetails className="size-5 text-muted-foreground" />
+            <IconListDetails className="size-6 text-muted-foreground" />
           </EmptyMedia>
           <EmptyTitle>Empty InfoTable</EmptyTitle>
           <EmptyDescription>The service completed successfully but returned 0 rows.</EmptyDescription>
@@ -1489,9 +1489,9 @@ export function TwxServicesExplorer({
   return (
     <div className="h-full flex flex-col overflow-hidden bg-background text-foreground">
       {/* ── Top Workbench Bar ────────────────────────────────────────────── */}
-      <div className="h-12 border-b bg-card/60 px-4 flex items-center justify-between gap-3 shrink-0">
+      <div className="h-12 border-b bg-card/60 px-4 flex items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <span
               className={cn(
                 "size-2 rounded-full",
@@ -1506,8 +1506,8 @@ export function TwxServicesExplorer({
           <span className="text-muted-foreground/50 text-xs">/</span>
 
           {activeItem ? (
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Badge variant="outline" className="text-[10px] font-mono shrink-0 px-1.5 py-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <Badge variant="outline" className="text-xs font-mono shrink-0 px-2 py-0">
                 {activeItem.entityType}
               </Badge>
               <span className="font-semibold text-xs truncate max-w-44">{activeItem.entityName}</span>
@@ -1521,7 +1521,7 @@ export function TwxServicesExplorer({
                     <Badge
                       variant="outline"
                       className={cn(
-                        "text-[10px] font-mono shrink-0 px-1.5 py-0 uppercase",
+                        "text-xs font-mono shrink-0 px-2 py-0 uppercase",
                         getBaseTypeBadgeColor(currentServiceDef.resultType.baseType)
                       )}
                     >
@@ -1529,7 +1529,7 @@ export function TwxServicesExplorer({
                     </Badge>
                   )}
                   {sortedParams.length > 0 && (
-                    <Badge variant="secondary" className="text-[10px] shrink-0 font-mono">
+                    <Badge variant="secondary" className="text-xs shrink-0 font-mono">
                       {sortedParams.length} param{sortedParams.length !== 1 ? "s" : ""}
                     </Badge>
                   )}
@@ -1544,17 +1544,17 @@ export function TwxServicesExplorer({
         {/* Action controls */}
         <div className="flex items-center gap-2 shrink-0">
           {/* Layout switcher */}
-          <div className="hidden md:flex items-center rounded-lg border bg-muted/40 p-0.5">
+          <div className="hidden md:flex items-center rounded-lg border bg-muted/40 p-0">
             <Tooltip>
               <TooltipTrigger
                 type="button"
                 className={cn(
-                  "p-1 rounded text-muted-foreground hover:text-foreground transition-colors",
+                  "p-2 rounded text-muted-foreground hover:text-foreground transition-colors",
                   layoutMode === "horizontal" && "bg-background text-foreground shadow-sm"
                 )}
                 onClick={() => setLayoutMode("horizontal")}
               >
-                <IconColumns className="size-3.5" />
+                <IconColumns className="size-4" />
               </TooltipTrigger>
               <TooltipContent side="bottom">Side-by-side view</TooltipContent>
             </Tooltip>
@@ -1562,12 +1562,12 @@ export function TwxServicesExplorer({
               <TooltipTrigger
                 type="button"
                 className={cn(
-                  "p-1 rounded text-muted-foreground hover:text-foreground transition-colors",
+                  "p-2 rounded text-muted-foreground hover:text-foreground transition-colors",
                   layoutMode === "vertical" && "bg-background text-foreground shadow-sm"
                 )}
                 onClick={() => setLayoutMode("vertical")}
               >
-                <IconLayoutRows className="size-3.5" />
+                <IconLayoutRows className="size-4" />
               </TooltipTrigger>
               <TooltipContent side="bottom">Stacked view</TooltipContent>
             </Tooltip>
@@ -1579,9 +1579,9 @@ export function TwxServicesExplorer({
             variant="outline"
             disabled={!selectedService}
             onClick={() => setCodeDialogOpen(true)}
-            className="h-8 gap-1.5 text-xs"
+            className="h-8 gap-2 text-xs"
           >
-            <IconCode className="size-3.5" />
+            <IconCode className="size-4" />
             <span className="hidden sm:inline">Snippets</span>
           </Button>
 
@@ -1591,9 +1591,9 @@ export function TwxServicesExplorer({
             variant="outline"
             disabled={!selectedService}
             onClick={() => handleSavePreset("both")}
-            className="h-8 gap-1.5 text-xs"
+            className="h-8 gap-2 text-xs"
           >
-            <IconDeviceFloppy className="size-3.5" />
+            <IconDeviceFloppy className="size-4" />
             <span className="hidden sm:inline">Save</span>
           </Button>
 
@@ -1603,9 +1603,9 @@ export function TwxServicesExplorer({
               size="sm"
               variant="destructive"
               onClick={handleStop}
-              className="h-8 gap-2 px-3.5 text-xs shadow-sm font-medium"
+              className="h-8 gap-2 px-4 text-xs shadow-sm font-medium"
             >
-              <Spinner className="size-3.5" />
+              <Spinner className="size-4" />
               <span>Cancel ({formatDuration(execLiveElapsedMs)})</span>
             </Button>
           ) : (
@@ -1613,11 +1613,11 @@ export function TwxServicesExplorer({
               size="sm"
               disabled={!activeItem || !selectedService || !selectedEnv}
               onClick={handleRun}
-              className="h-8 gap-1.5 px-4 text-xs shadow-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90"
+              className="h-8 gap-2 px-4 text-xs shadow-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90"
             >
-              <IconPlayerPlay className="size-3.5 fill-current" />
+              <IconPlayerPlay className="size-4 fill-current" />
               <span>Run</span>
-              <kbd className="hidden lg:inline-block ml-1 px-1 py-0.2 rounded bg-primary-foreground/20 text-[10px] font-mono">
+              <kbd className="hidden lg:inline-block ml-2 px-2 py-0 rounded bg-primary-foreground/20 text-xs font-mono">
                 ⌘↵
               </kbd>
             </Button>
@@ -1635,7 +1635,7 @@ export function TwxServicesExplorer({
           {/* Collapsed view */}
           <div
             className={cn(
-              "flex flex-col items-center pt-3 gap-3 transition-opacity duration-150 absolute inset-0 bg-card/60",
+              "flex flex-col items-center pt-4 gap-4 transition-opacity duration-150 absolute inset-0 bg-card/60",
               leftCollapsed ? "opacity-100" : "opacity-0 pointer-events-none"
             )}
           >
@@ -1648,7 +1648,7 @@ export function TwxServicesExplorer({
             >
               <IconLayoutSidebarLeftExpand className="size-4" />
             </Button>
-            <div className="w-6 h-px bg-border my-1" />
+            <div className="w-6 h-px bg-border my-2" />
             <Tooltip>
               <TooltipTrigger
                 type="button"
@@ -1699,9 +1699,9 @@ export function TwxServicesExplorer({
             style={{ width: leftWidth }}
           >
             {/* Environment & Header */}
-            <div className="p-3 border-b flex flex-col gap-2 shrink-0 bg-card/60">
+            <div className="p-4 border-b flex flex-col gap-2 shrink-0 bg-card/60">
               <div className="flex items-center justify-between">
-                <Label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                   Target Environment
                 </Label>
                 <Button
@@ -1711,7 +1711,7 @@ export function TwxServicesExplorer({
                   title="Collapse sidebar"
                   onClick={() => setLeftCollapsed(true)}
                 >
-                  <IconLayoutSidebarLeftCollapse className="size-3.5" />
+                  <IconLayoutSidebarLeftCollapse className="size-4" />
                 </Button>
               </div>
               <Select value={selectedEnv} onValueChange={(v) => { if (v) setSelectedEnv(v); }}>
@@ -1724,7 +1724,7 @@ export function TwxServicesExplorer({
                       <div className="flex items-center justify-between w-full gap-2">
                         <span>{e.environment}</span>
                         {!e.hasAppKey && (
-                          <Badge variant="destructive" className="text-[10px] px-1 py-0">no key</Badge>
+                          <Badge variant="destructive" className="text-xs px-2 py-0">no key</Badge>
                         )}
                       </div>
                     </SelectItem>
@@ -1734,16 +1734,16 @@ export function TwxServicesExplorer({
             </div>
 
             {/* Entity Search & Add */}
-            <div className="p-3 border-b flex flex-col gap-2 shrink-0">
+            <div className="p-4 border-b flex flex-col gap-2 shrink-0">
               <div className="flex items-center justify-between">
-                <Label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                   Browse Entities
                 </Label>
-                <Badge variant="secondary" className="text-[10px] font-mono">
+                <Badge variant="secondary" className="text-xs font-mono">
                   {entityList.length} available
                 </Badge>
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex gap-2">
                 <Select value={searchType} onValueChange={(v) => { if (v) setSearchType(v); }}>
                   <SelectTrigger className="w-28 h-8 text-xs font-mono shrink-0">
                     <SelectValue />
@@ -1791,9 +1791,9 @@ export function TwxServicesExplorer({
 
             {/* Working Set Pills */}
             {workingSet.length > 0 && (
-              <div className="p-2.5 border-b flex flex-col gap-1.5 shrink-0 bg-muted/20">
+              <div className="p-2 border-b flex flex-col gap-2 shrink-0 bg-muted/20">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                     Working Set ({workingSet.length})
                   </span>
                   <button
@@ -1802,28 +1802,28 @@ export function TwxServicesExplorer({
                       setActiveItem(null);
                       setServiceDefs([]);
                     }}
-                    className="text-[10px] text-muted-foreground hover:text-destructive transition-colors"
+                    className="text-xs text-muted-foreground hover:text-destructive transition-colors"
                   >
                     Clear all
                   </button>
                 </div>
-                <div className="flex flex-col gap-1 max-h-36 overflow-y-auto">
+                <div className="flex flex-col gap-2 max-h-36 overflow-y-auto">
                   {workingSet.map((item) => {
                     const isActive = activeItem?.entityName === item.entityName && activeItem.entityType === item.entityType;
                     return (
                       <div
                         key={`${item.entityType}/${item.entityName}`}
                         className={cn(
-                          "flex items-center justify-between px-2 py-1 rounded-md text-xs font-mono cursor-pointer group transition-colors",
+                          "flex items-center justify-between px-2 py-2 rounded-md text-xs font-mono cursor-pointer group transition-colors",
                           isActive
                             ? "bg-primary text-primary-foreground font-semibold shadow-xs"
                             : "bg-background border hover:border-primary/40 text-foreground"
                         )}
                         onClick={() => activateItem(item)}
                       >
-                        <div className="flex items-center gap-1.5 truncate">
+                        <div className="flex items-center gap-2 truncate">
                           <span className="truncate">{item.entityName}</span>
-                          <span className={cn("text-[10px] shrink-0", isActive ? "text-primary-foreground/80" : "text-muted-foreground")}>
+                          <span className={cn("text-xs shrink-0", isActive ? "text-primary-foreground/80" : "text-muted-foreground")}>
                             ({item.entityType})
                           </span>
                         </div>
@@ -1839,7 +1839,7 @@ export function TwxServicesExplorer({
                             removeFromWorkingSet(item);
                           }}
                         >
-                          <IconX className="size-3" />
+                          <IconX className="size-4" />
                         </Button>
                       </div>
                     );
@@ -1850,16 +1850,16 @@ export function TwxServicesExplorer({
 
             {/* Sidebar Sub-Tabs: Services / Presets / History */}
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-              <div className="px-3 pt-2 pb-1 border-b flex items-center justify-between shrink-0 bg-card/40">
+              <div className="px-4 pt-2 pb-2 border-b flex items-center justify-between shrink-0 bg-card/40">
                 <Tabs value={sidebarTab} onValueChange={(v) => setSidebarTab(v as typeof sidebarTab)} className="w-full">
-                  <TabsList className="w-full grid grid-cols-3 h-7 bg-muted/60 p-0.5">
-                    <TabsTrigger value="services" className="text-[11px] h-6 px-1">
+                  <TabsList className="w-full grid grid-cols-3 h-8 bg-muted/60 p-0">
+                    <TabsTrigger value="services" className="text-xs h-6 px-2">
                       Services
                     </TabsTrigger>
-                    <TabsTrigger value="presets" className="text-[11px] h-6 px-1">
+                    <TabsTrigger value="presets" className="text-xs h-6 px-2">
                       Presets
                     </TabsTrigger>
-                    <TabsTrigger value="history" className="text-[11px] h-6 px-1">
+                    <TabsTrigger value="history" className="text-xs h-6 px-2">
                       History ({history.length})
                     </TabsTrigger>
                   </TabsList>
@@ -1868,7 +1868,7 @@ export function TwxServicesExplorer({
 
               {/* ── Services Tab ── */}
               {sidebarTab === "services" && (
-                <div className="flex-1 flex flex-col min-h-0 p-3 gap-2 overflow-hidden">
+                <div className="flex-1 flex flex-col min-h-0 p-4 gap-2 overflow-hidden">
                   {!activeItem ? (
                     <div className="flex flex-col items-center justify-center h-full text-center p-4 text-muted-foreground">
                       <IconServer className="size-8 mb-2 opacity-40" />
@@ -1876,31 +1876,31 @@ export function TwxServicesExplorer({
                     </div>
                   ) : defsLoading ? (
                     <div className="flex flex-col items-center justify-center h-full gap-2 text-xs text-muted-foreground">
-                      <Spinner className="size-5" />
+                      <Spinner className="size-6" />
                       <span>Fetching services…</span>
                     </div>
                   ) : defsError ? (
-                    <div className="p-3 rounded-lg border border-destructive/30 bg-destructive/5 text-destructive text-xs">
+                    <div className="p-4 rounded-lg border border-destructive/30 bg-destructive/5 text-destructive text-xs">
                       {defsError}
                     </div>
                   ) : (
                     <>
                       {/* Search & Category Filter */}
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0">
                         <div className="relative flex-1 min-w-0">
-                          <IconSearch className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                          <IconSearch className="size-4 absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground" />
                           <Input
                             placeholder="Filter services…"
                             value={serviceFilter}
                             onChange={(e) => setServiceFilter(e.target.value)}
-                            className="h-8 text-xs pl-8 pr-7 w-full"
+                            className="h-8 text-xs pl-8 pr-8 w-full"
                           />
                           {serviceFilter && (
                             <button
                               onClick={() => setServiceFilter("")}
                               className="size-4 absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                             >
-                              <IconX className="size-3" />
+                              <IconX className="size-4" />
                             </button>
                           )}
                         </div>
@@ -1924,7 +1924,7 @@ export function TwxServicesExplorer({
                       </div>
 
                       {/* Services List */}
-                      <div ref={servicesListRef} className="flex-1 overflow-y-auto flex flex-col gap-1 pr-1">
+                      <div ref={servicesListRef} className="flex-1 overflow-y-auto flex flex-col gap-2 pr-2">
                         {visibleServices
                           .map((d) => {
                             const isSelected = multiSel.length > 0 ? multiSel.includes(d.name) : selectedService === d.name;
@@ -1945,7 +1945,7 @@ export function TwxServicesExplorer({
                                   setSvcMenu({ x: e.clientX, y: e.clientY, names: multiSel.includes(d.name) ? multiSel : [d.name] });
                                 }}
                                 className={cn(
-                                  "flex flex-col items-start px-2.5 py-2 rounded-lg text-left cursor-pointer border transition-all group",
+                                  "flex flex-col items-start px-2 py-2 rounded-lg text-left cursor-pointer border transition-all group",
                                   isSelected
                                     ? "bg-primary/10 border-primary/40 text-primary shadow-2xs font-medium"
                                     : "bg-card/60 border-transparent hover:bg-muted/60 hover:border-border text-foreground"
@@ -1955,12 +1955,12 @@ export function TwxServicesExplorer({
                                   <span className="font-mono text-xs truncate font-semibold">{d.name}</span>
                                   <Badge
                                     variant="outline"
-                                    className={cn("text-[10px] font-mono px-1 py-0 shrink-0", getBaseTypeBadgeColor(returnType))}
+                                    className={cn("text-xs font-mono px-2 py-0 shrink-0", getBaseTypeBadgeColor(returnType))}
                                   >
                                     {returnType}
                                   </Badge>
                                 </div>
-                                <div className="flex items-center gap-2 mt-1 text-[10px] text-muted-foreground">
+                                <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
                                   <span>{paramCount} param{paramCount !== 1 ? "s" : ""}</span>
                                   {d.category && (
                                     <>
@@ -1978,17 +1978,17 @@ export function TwxServicesExplorer({
                         {svcMenu && (
                           <div
                             data-svc-menu
-                            className="fixed z-50 min-w-40 rounded-lg border bg-popover p-1 text-popover-foreground shadow-md"
+                            className="fixed z-50 min-w-40 rounded-lg border bg-popover p-2 text-popover-foreground shadow-md"
                             style={{ left: svcMenu.x, top: svcMenu.y }}
                           >
                             <button
-                              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs hover:bg-accent"
+                              className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs hover:bg-accent"
                               onClick={() => {
                                 addPins(servicePins(svcMenu.names));
                                 setSvcMenu(null);
                               }}
                             >
-                              <IconMessagePlus className="size-3.5" />
+                              <IconMessagePlus className="size-4" />
                               Add {svcMenu.names.length > 1 ? `${svcMenu.names.length} services` : "service"} to chat
                             </button>
                           </div>
@@ -2001,13 +2001,13 @@ export function TwxServicesExplorer({
 
               {/* ── Presets Tab ── */}
               {sidebarTab === "presets" && (
-                <div className="flex-1 flex flex-col min-h-0 p-3 gap-2 overflow-hidden">
+                <div className="flex-1 flex flex-col min-h-0 p-4 gap-2 overflow-hidden">
                   <div className="flex items-center justify-between shrink-0">
                     <span className="text-xs font-semibold text-muted-foreground">Scope:</span>
-                    <div className="flex rounded-md border bg-muted/40 p-0.5">
+                    <div className="flex rounded-md border bg-muted/40 p-0">
                       <button
                         className={cn(
-                          "px-2 py-0.5 text-[10px] font-medium rounded transition-colors",
+                          "px-2 py-0 text-xs font-medium rounded transition-colors",
                           presetScope === "service" ? "bg-background text-foreground shadow-2xs" : "text-muted-foreground hover:text-foreground"
                         )}
                         onClick={() => setPresetScope("service")}
@@ -2016,7 +2016,7 @@ export function TwxServicesExplorer({
                       </button>
                       <button
                         className={cn(
-                          "px-2 py-0.5 text-[10px] font-medium rounded transition-colors",
+                          "px-2 py-0 text-xs font-medium rounded transition-colors",
                           presetScope === "all" ? "bg-background text-foreground shadow-2xs" : "text-muted-foreground hover:text-foreground"
                         )}
                         onClick={() => setPresetScope("all")}
@@ -2026,7 +2026,7 @@ export function TwxServicesExplorer({
                     </div>
                   </div>
 
-                  <div className="flex-1 overflow-y-auto flex flex-col gap-1.5 pr-1">
+                  <div className="flex-1 overflow-y-auto flex flex-col gap-2 pr-2">
                     {visiblePresets.length === 0 && (
                       <div className="flex flex-col items-center justify-center h-full text-center p-4 text-muted-foreground">
                         <IconBookmark className="size-8 mb-2 opacity-40" />
@@ -2036,7 +2036,7 @@ export function TwxServicesExplorer({
                     {visiblePresets.map((preset) => (
                       <div
                         key={preset.id}
-                        className="p-2.5 rounded-lg border bg-card/60 hover:bg-muted/60 transition-colors flex flex-col gap-1.5 group"
+                        className="p-2 rounded-lg border bg-card/60 hover:bg-muted/60 transition-colors flex flex-col gap-2 group"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <button
@@ -2045,15 +2045,15 @@ export function TwxServicesExplorer({
                           >
                             {preset.name}
                           </button>
-                          <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                             {currentServiceDef && (
                               <Tooltip>
                                 <TooltipTrigger
                                   type="button"
-                                  className="size-5 flex items-center justify-center text-muted-foreground hover:text-foreground"
+                                  className="size-6 flex items-center justify-center text-muted-foreground hover:text-foreground"
                                   onClick={() => applyPresetInputsToCurrent(preset)}
                                 >
-                                  <IconWand className="size-3.5 text-primary" />
+                                  <IconWand className="size-4 text-primary" />
                                 </TooltipTrigger>
                                 <TooltipContent side="top">Map inputs to current service</TooltipContent>
                               </Tooltip>
@@ -2064,11 +2064,11 @@ export function TwxServicesExplorer({
                                   <Button
                                     size="icon"
                                     variant="ghost"
-                                    className="size-5 text-muted-foreground hover:text-destructive p-0"
+                                    className="size-6 text-muted-foreground hover:text-destructive p-0"
                                   />
                                 }
                               >
-                                <IconTrash className="size-3.5" />
+                                <IconTrash className="size-4" />
                               </AlertDialogTrigger>
                               <AlertDialogContent>
                                 <AlertDialogHeader>
@@ -2083,12 +2083,12 @@ export function TwxServicesExplorer({
                             </AlertDialog>
                           </div>
                         </div>
-                        <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+                        <div className="flex items-center justify-between text-xs text-muted-foreground">
                           <span className="truncate max-w-40 font-mono">
                             {preset.entityName} / {preset.serviceName}
                           </span>
                           {preset.outputType && (
-                            <Badge variant="outline" className="text-[10px] font-mono px-1 py-0">
+                            <Badge variant="outline" className="text-xs font-mono px-2 py-0">
                               {preset.outputType}
                             </Badge>
                           )}
@@ -2101,22 +2101,22 @@ export function TwxServicesExplorer({
 
               {/* ── History Tab ── */}
               {sidebarTab === "history" && (
-                <div className="flex-1 flex flex-col min-h-0 p-3 gap-2 overflow-hidden">
+                <div className="flex-1 flex flex-col min-h-0 p-4 gap-2 overflow-hidden">
                   <div className="flex items-center justify-between shrink-0">
-                    <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                    <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                       Recent Runs
                     </span>
                     {history.length > 0 && (
                       <button
                         onClick={() => setHistory([])}
-                        className="text-[10px] text-muted-foreground hover:text-destructive transition-colors"
+                        className="text-xs text-muted-foreground hover:text-destructive transition-colors"
                       >
                         Clear history
                       </button>
                     )}
                   </div>
 
-                  <div className="flex-1 overflow-y-auto flex flex-col gap-1.5 pr-1">
+                  <div className="flex-1 overflow-y-auto flex flex-col gap-2 pr-2">
                     {history.length === 0 && (
                       <div className="flex flex-col items-center justify-center h-full text-center p-4 text-muted-foreground">
                         <IconClock className="size-8 mb-2 opacity-40" />
@@ -2138,18 +2138,18 @@ export function TwxServicesExplorer({
                           }
                           toast.info(`Restored run of ${item.serviceName}`);
                         }}
-                        className="p-2.5 rounded-lg border bg-card/60 hover:bg-muted/60 transition-colors cursor-pointer flex flex-col gap-1"
+                        className="p-2 rounded-lg border bg-card/60 hover:bg-muted/60 transition-colors cursor-pointer flex flex-col gap-2"
                       >
-                        <div className="flex items-center justify-between gap-1.5">
+                        <div className="flex items-center justify-between gap-2">
                           <span className="font-mono text-xs font-semibold truncate">{item.serviceName}</span>
                           <Badge
                             variant={item.isError ? "destructive" : "default"}
-                            className="text-[10px] px-1 py-0 font-mono"
+                            className="text-xs px-2 py-0 font-mono"
                           >
                             {item.isError ? "Error" : formatDuration(item.durationMs)}
                           </Badge>
                         </div>
-                        <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+                        <div className="flex items-center justify-between text-xs text-muted-foreground">
                           <span className="truncate font-mono">{item.entityName}</span>
                           <span>{new Date(item.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>
                         </div>
@@ -2186,11 +2186,11 @@ export function TwxServicesExplorer({
                 </EmptyHeader>
                 <EmptyContent>
                   <div className="grid grid-cols-2 gap-2 text-left w-full mt-2">
-                    <div className="p-2.5 rounded-lg border bg-background text-[11px] flex flex-col gap-0.5">
+                    <div className="p-2 rounded-lg border bg-background text-xs flex flex-col gap-0">
                       <span className="font-semibold">Fast Execution</span>
-                      <span className="text-muted-foreground">Run with <kbd className="font-mono text-[10px] px-1 py-0.5 bg-muted rounded">⌘↵</kbd></span>
+                      <span className="text-muted-foreground">Run with <kbd className="font-mono text-xs px-2 py-0 bg-muted rounded">⌘↵</kbd></span>
                     </div>
-                    <div className="p-2.5 rounded-lg border bg-background text-[11px] flex flex-col gap-0.5">
+                    <div className="p-2 rounded-lg border bg-background text-xs flex flex-col gap-0">
                       <span className="font-semibold">Insert Outputs</span>
                       <span className="text-muted-foreground">Pipe data across services</span>
                     </div>
@@ -2214,24 +2214,24 @@ export function TwxServicesExplorer({
                 style={layoutMode === "horizontal" ? { width: inputWidth } : undefined}
               >
                 {/* Parameters Header */}
-                <div className="px-3.5 py-2.5 border-b bg-card/60 flex items-center justify-between gap-2 shrink-0">
+                <div className="px-4 py-2 border-b bg-card/60 flex items-center justify-between gap-2 shrink-0">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Input Parameters
                     </span>
                     {sortedParams.length > 0 && (
-                      <Badge variant="secondary" className="text-[10px] font-mono">
+                      <Badge variant="secondary" className="text-xs font-mono">
                         {sortedParams.length}
                       </Badge>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     {/* Form vs Raw JSON toggle */}
-                    <div className="flex rounded-md border bg-muted/40 p-0.5">
+                    <div className="flex rounded-md border bg-muted/40 p-0">
                       <button
                         className={cn(
-                          "px-2 py-0.5 text-[10px] font-medium rounded transition-colors",
+                          "px-2 py-0 text-xs font-medium rounded transition-colors",
                           inputMode === "form" ? "bg-background text-foreground shadow-2xs" : "text-muted-foreground hover:text-foreground"
                         )}
                         onClick={() => setInputMode("form")}
@@ -2240,7 +2240,7 @@ export function TwxServicesExplorer({
                       </button>
                       <button
                         className={cn(
-                          "px-2 py-0.5 text-[10px] font-medium rounded transition-colors",
+                          "px-2 py-0 text-xs font-medium rounded transition-colors",
                           inputMode === "raw" ? "bg-background text-foreground shadow-2xs" : "text-muted-foreground hover:text-foreground"
                         )}
                         onClick={() => setInputMode("raw")}
@@ -2252,17 +2252,17 @@ export function TwxServicesExplorer({
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="size-7 text-muted-foreground hover:text-foreground"
+                      className="size-8 text-muted-foreground hover:text-foreground"
                       title="Add inputs to chat"
                       aria-label="Add inputs to chat"
                       onClick={pinInputs}
                     >
-                      <IconMessagePlus className="size-3.5" />
+                      <IconMessagePlus className="size-4" />
                     </Button>
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="h-7 text-xs px-2 text-muted-foreground hover:text-foreground"
+                      className="h-8 text-xs px-2 text-muted-foreground hover:text-foreground"
                       title="Reset all inputs"
                       onClick={handleClearAll}
                     >
@@ -2272,9 +2272,9 @@ export function TwxServicesExplorer({
                 </div>
 
                 {/* Parameters Body */}
-                <div className="flex-1 overflow-y-auto p-3.5 flex flex-col gap-3 min-h-0">
+                <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4 min-h-0">
                   {currentServiceDef?.description && (
-                    <div className="p-2.5 rounded-lg border bg-muted/30 text-xs text-muted-foreground leading-relaxed">
+                    <div className="p-2 rounded-lg border bg-muted/30 text-xs text-muted-foreground leading-6">
                       {currentServiceDef.description}
                     </div>
                   )}
@@ -2329,9 +2329,9 @@ export function TwxServicesExplorer({
                   )}
 
                   {execError && (
-                    <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive flex flex-col gap-1">
+                    <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-xs text-destructive flex flex-col gap-2">
                       <span className="font-semibold">Execution Error:</span>
-                      <pre className="font-mono text-[11px] whitespace-pre-wrap">{execError}</pre>
+                      <pre className="font-mono text-xs whitespace-pre-wrap">{execError}</pre>
                     </div>
                   )}
                 </div>
@@ -2348,39 +2348,39 @@ export function TwxServicesExplorer({
               {/* ── Output / Response Inspector Panel ── */}
               <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-card/10">
                 {/* Response Status Bar */}
-                <div className="px-4 py-2 border-b bg-card/60 flex items-center justify-between gap-3 shrink-0 flex-wrap">
+                <div className="px-4 py-2 border-b bg-card/60 flex items-center justify-between gap-4 shrink-0 flex-wrap">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Response
                     </span>
 
                     {execResult !== null && (
-                      <Badge variant="default" className="bg-success text-success-foreground font-mono text-[10px] px-1.5 py-0">
+                      <Badge variant="default" className="bg-success text-success-foreground font-mono text-xs px-2 py-0">
                         200 OK
                       </Badge>
                     )}
 
                     {execOutputType && (
-                      <Badge variant="outline" className={cn("font-mono text-[10px] uppercase", getBaseTypeBadgeColor(execOutputType))}>
+                      <Badge variant="outline" className={cn("font-mono text-xs uppercase", getBaseTypeBadgeColor(execOutputType))}>
                         {execOutputType}
                       </Badge>
                     )}
 
                     {execElapsedMs !== null && (
-                      <Badge variant="secondary" className="font-mono text-[10px] gap-1">
-                        <IconClock className="size-3" />
+                      <Badge variant="secondary" className="font-mono text-xs gap-2">
+                        <IconClock className="size-4" />
                         {formatDuration(execElapsedMs)}
                       </Badge>
                     )}
 
                     {rawOutput && (
-                      <Badge variant="outline" className="font-mono text-[10px] text-muted-foreground">
+                      <Badge variant="outline" className="font-mono text-xs text-muted-foreground">
                         {formatBytes(outputByteSize)}
                       </Badge>
                     )}
 
                     {infoTableMeta && (
-                      <Badge variant="secondary" className="font-mono text-[10px]">
+                      <Badge variant="secondary" className="font-mono text-xs">
                         {infoTableMeta.rowCount} rows × {infoTableMeta.colCount} cols
                       </Badge>
                     )}
@@ -2388,15 +2388,15 @@ export function TwxServicesExplorer({
 
                   {/* Response Actions */}
                   {(execResult !== null || execError) && (
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-7 text-xs gap-1.5 px-2.5"
+                        className="h-8 text-xs gap-2 px-2"
                         title={execError ? "Add error to chat" : "Add result to chat (selected rows if any)"}
                         onClick={pinResult}
                       >
-                        <IconMessagePlus className="size-3.5" />
+                        <IconMessagePlus className="size-4" />
                         <span className="hidden sm:inline">Add to chat</span>
                       </Button>
                       {execResult !== null && (<>
@@ -2404,7 +2404,7 @@ export function TwxServicesExplorer({
                         <Button
                           size="sm"
                           variant="outline"
-                          className="h-7 text-xs gap-1.5 px-2.5"
+                          className="h-8 text-xs gap-2 px-2"
                           onClick={() =>
                             exportInfotableToCsv(
                               execResult,
@@ -2412,7 +2412,7 @@ export function TwxServicesExplorer({
                             )
                           }
                         >
-                          <IconFileSpreadsheet className="size-3.5 text-success" />
+                          <IconFileSpreadsheet className="size-4 text-success" />
                           <span className="hidden sm:inline">Export CSV</span>
                         </Button>
                       )}
@@ -2420,7 +2420,7 @@ export function TwxServicesExplorer({
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-7 text-xs gap-1.5 px-2.5"
+                        className="h-8 text-xs gap-2 px-2"
                         onClick={async () => {
                           try {
                             await navigator.clipboard.writeText(rawOutput);
@@ -2430,14 +2430,14 @@ export function TwxServicesExplorer({
                           }
                         }}
                       >
-                        <IconCopy className="size-3.5" />
+                        <IconCopy className="size-4" />
                         <span className="hidden sm:inline">Copy</span>
                       </Button>
 
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-7 text-xs gap-1.5 px-2.5"
+                        className="h-8 text-xs gap-2 px-2"
                         onClick={() => {
                           const blob = new Blob([rawOutput], { type: "application/json" });
                           const url = URL.createObjectURL(blob);
@@ -2449,7 +2449,7 @@ export function TwxServicesExplorer({
                           toast.success("Downloaded JSON result");
                         }}
                       >
-                        <IconDownload className="size-3.5" />
+                        <IconDownload className="size-4" />
                         <span className="hidden sm:inline">Download</span>
                       </Button>
                       </>)}
@@ -2464,38 +2464,38 @@ export function TwxServicesExplorer({
                       <Empty className="max-w-xs border border-dashed rounded-xl p-6 bg-card/20">
                         <EmptyHeader>
                           <EmptyMedia variant="icon">
-                            <IconPlayerPlay className="size-5 text-muted-foreground" />
+                            <IconPlayerPlay className="size-6 text-muted-foreground" />
                           </EmptyMedia>
                           <EmptyTitle>No Response Yet</EmptyTitle>
                           <EmptyDescription>
-                            Click <strong className="text-foreground">Run</strong> or press <kbd className="font-mono text-[10px] px-1 py-0.5 bg-muted rounded">⌘↵</kbd> to execute this service.
+                            Click <strong className="text-foreground">Run</strong> or press <kbd className="font-mono text-xs px-2 py-0 bg-muted rounded">⌘↵</kbd> to execute this service.
                           </EmptyDescription>
                         </EmptyHeader>
                       </Empty>
                     </div>
                   ) : execLoading ? (
-                    <div className="flex flex-1 flex-col items-center justify-center gap-3">
+                    <div className="flex flex-1 flex-col items-center justify-center gap-4">
                       <Spinner className="size-8 text-primary" />
-                      <div className="flex flex-col items-center gap-1">
+                      <div className="flex flex-col items-center gap-2">
                         <span className="text-sm font-semibold">Executing Service…</span>
                         <span className="text-xs font-mono text-primary">{formatDuration(execLiveElapsedMs)}</span>
                       </div>
                     </div>
                   ) : (
                     <Tabs defaultValue={isInfoTable ? "table" : "json"} className="flex flex-col h-full overflow-hidden">
-                      <div className="px-3 border-b bg-card/40 flex items-center justify-between shrink-0">
+                      <div className="px-4 border-b bg-card/40 flex items-center justify-between shrink-0">
                         <TabsList className="h-8 bg-transparent p-0 gap-2">
                           {isInfoTable && (
                             <TabsTrigger
                               value="table"
-                              className="text-xs font-medium data-[state=active]:bg-background data-[state=active]:shadow-2xs rounded-md h-7 px-3"
+                              className="text-xs font-medium data-[state=active]:bg-background data-[state=active]:shadow-2xs rounded-md h-8 px-4"
                             >
                               Table View
                             </TabsTrigger>
                           )}
                           <TabsTrigger
                             value="json"
-                            className="text-xs font-medium data-[state=active]:bg-background data-[state=active]:shadow-2xs rounded-md h-7 px-3"
+                            className="text-xs font-medium data-[state=active]:bg-background data-[state=active]:shadow-2xs rounded-md h-8 px-4"
                           >
                             Raw JSON
                           </TabsTrigger>
@@ -2536,7 +2536,7 @@ export function TwxServicesExplorer({
 
       {/* ── Save Preset Dialog ── */}
       <Dialog open={saveDialogOpen} onOpenChange={setSaveDialogOpen}>
-        <DialogContent className="max-w-md p-5">
+        <DialogContent className="max-w-md p-6">
           <DialogHeader>
             <DialogTitle className="text-base font-semibold">Save Service Preset</DialogTitle>
           </DialogHeader>
@@ -2565,7 +2565,7 @@ export function TwxServicesExplorer({
             }}
             className="flex flex-col gap-4 mt-2"
           >
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <Label htmlFor="preset-name" className="text-xs font-semibold">
                 Preset Name
               </Label>
@@ -2579,7 +2579,7 @@ export function TwxServicesExplorer({
               />
             </div>
             {saveMode === "both" && (
-              <div className="flex flex-col gap-2 p-3 rounded-lg border bg-muted/20">
+              <div className="flex flex-col gap-2 p-4 rounded-lg border bg-muted/20">
                 <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
                   <Checkbox
                     checked={saveIncludeInputs}
@@ -2603,7 +2603,7 @@ export function TwxServicesExplorer({
                 Cancel
               </Button>
               <Button type="submit" size="sm" disabled={savePending || !savePresetName.trim()}>
-                {savePending ? <Spinner className="size-3.5 mr-1.5" /> : <IconDeviceFloppy className="size-3.5 mr-1.5" />}
+                {savePending ? <Spinner className="size-4 mr-2" /> : <IconDeviceFloppy className="size-4 mr-2" />}
                 Save Preset
               </Button>
             </DialogFooter>

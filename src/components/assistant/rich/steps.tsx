@@ -15,7 +15,7 @@ export type Step = {
 const STATUSES = ["done", "running", "pending", "failed", "skipped"];
 
 function StatusIcon({ status }: { status: Step["status"] }) {
-  const c = "size-3.5";
+  const c = "size-4";
   switch (status) {
     case "done":
       return <IconCheck className={cn(c, "text-success")} />;
@@ -36,10 +36,10 @@ function Detail({ step }: { step: Step }) {
   const long = step.detail.length > 140 || step.detail.split("\n").length > 2;
   const failed = step.status === "failed";
   return (
-    <div className="mt-0.5">
+    <div className="mt-0">
       <div
         className={cn(
-          "text-[11px] break-words whitespace-pre-wrap",
+          "text-xs break-words whitespace-pre-wrap",
           failed ? "text-destructive" : "text-muted-foreground",
           long && !open && "line-clamp-2",
         )}
@@ -51,7 +51,7 @@ function Detail({ step }: { step: Step }) {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="text-[10px] text-muted-foreground hover:text-foreground"
+          className="text-xs text-muted-foreground hover:text-foreground"
         >
           {open ? "Show less" : "Show more"}
         </button>
@@ -64,10 +64,10 @@ export function StepTracker({ steps, title }: { steps: Step[]; title?: string })
   const done = steps.filter((s) => s.status === "done" || s.status === "skipped").length;
   const pct = steps.length ? (done / steps.length) * 100 : 0;
   return (
-    <div className="my-2 rounded-md border bg-card p-2.5 text-xs">
+    <div className="my-2 rounded-md border bg-card p-2 text-xs">
       <div className="mb-2 flex items-center gap-2">
-        <span className="min-w-0 flex-1 truncate text-[12px] font-medium">{title ?? "Progress"}</span>
-        <span className="text-[10.5px] text-muted-foreground">
+        <span className="min-w-0 flex-1 truncate text-xs font-medium">{title ?? "Progress"}</span>
+        <span className="text-xs text-muted-foreground">
           {done}/{steps.length} done
         </span>
       </div>
@@ -76,18 +76,18 @@ export function StepTracker({ steps, title }: { steps: Step[]; title?: string })
         aria-valuemin={0}
         aria-valuemax={steps.length}
         aria-valuenow={done}
-        className="mb-2.5 h-1 overflow-hidden rounded-full bg-muted"
+        className="mb-2 h-1 overflow-hidden rounded-full bg-muted"
       >
         <div className="h-full bg-primary transition-all" style={{ width: `${pct}%` }} />
       </div>
       <ol>
         {steps.map((s, i) => (
-          <li key={i} className="relative flex gap-2 pb-2.5 last:pb-0">
+          <li key={i} className="relative flex gap-2 pb-2 last:pb-0">
             {i < steps.length - 1 && (
-              <span aria-hidden className="absolute top-5 bottom-0 left-[9px] w-px bg-border" />
+              <span aria-hidden className="absolute top-6 bottom-0 left-2 w-px bg-border" />
             )}
             <span
-              className="z-10 mt-px flex size-[19px] shrink-0 items-center justify-center rounded-full bg-card"
+              className="z-10 mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-card"
               role="img"
               aria-label={s.status}
             >
@@ -97,7 +97,7 @@ export function StepTracker({ steps, title }: { steps: Step[]; title?: string })
               <div className="flex items-baseline gap-2">
                 <span
                   className={cn(
-                    "min-w-0 flex-1 text-[12px]",
+                    "min-w-0 flex-1 text-xs",
                     (s.status === "pending" || s.status === "skipped") && "text-muted-foreground",
                     s.status === "failed" && "text-destructive",
                   )}
@@ -105,7 +105,7 @@ export function StepTracker({ steps, title }: { steps: Step[]; title?: string })
                   {s.title}
                 </span>
                 {s.duration && (
-                  <span className="shrink-0 text-[10.5px] text-muted-foreground tabular-nums">{s.duration}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{s.duration}</span>
                 )}
               </div>
               <Detail step={s} />

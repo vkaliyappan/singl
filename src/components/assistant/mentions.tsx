@@ -185,7 +185,7 @@ export function useMentions({
       key: `skill:${s.id}`,
       label: `${prefix}${s.name}`,
       detail: s.description,
-      icon: <IconBook2 className="size-3.5 text-primary" />,
+      icon: <IconBook2 className="size-4 text-primary" />,
       run: () => {
         replace(tok, "");
         if (!extras.skillIds.includes(s.id)) extras.toggleSkill(s.id);
@@ -254,7 +254,7 @@ export function useMentions({
             label: `/${name}`,
             detail,
             group: "Commands",
-            icon: <IconTerminal2 className="size-3.5 text-muted-foreground" />,
+            icon: <IconTerminal2 className="size-4 text-muted-foreground" />,
             run: () => {
               replace(token, "");
               run();
@@ -312,7 +312,7 @@ export function useMentions({
           label: p.label,
           detail: p.detail ?? p.kind,
           group: "On this screen",
-          icon: <PinIcon kind={p.kind} className="size-3.5 text-primary" />,
+          icon: <PinIcon kind={p.kind} className="size-4 text-primary" />,
           run: () => {
             replace(token, "");
             pinPinnable(p, screen);
@@ -326,9 +326,9 @@ export function useMentions({
         label: f.isDir ? `${f.name}/` : f.name,
         detail: f.relative,
         icon: f.isDir ? (
-          <IconFolder className="size-3.5 text-muted-foreground" />
+          <IconFolder className="size-4 text-muted-foreground" />
         ) : (
-          <IconFile className="size-3.5 text-muted-foreground" />
+          <IconFile className="size-4 text-muted-foreground" />
         ),
         run: () => {
           replace(token, "");
@@ -486,12 +486,12 @@ export function MentionPopup({ m }: { m: Mentions }) {
   if (!m.open) return null;
   return (
     <div
-      className="absolute inset-x-0 bottom-full z-30 mb-1.5 max-h-72 overflow-y-auto rounded-xl border bg-popover p-1 text-popover-foreground shadow-md"
+      className="absolute inset-x-0 bottom-full z-30 mb-2 max-h-72 overflow-y-auto rounded-xl border bg-popover p-2 text-popover-foreground shadow-md"
       onMouseDown={(e) => e.preventDefault()}
     >
       <div role="listbox" id={m.listId} aria-label={m.label}>
         {m.items.length === 0 && (
-          <p className="px-2 py-3 text-center text-[11px] text-muted-foreground">
+          <p className="px-2 py-4 text-center text-xs text-muted-foreground">
             {m.empty}
           </p>
         )}
@@ -503,7 +503,7 @@ export function MentionPopup({ m }: { m: Mentions }) {
               {heading && (
                 <div
                   role="presentation"
-                  className="px-2 pt-1.5 pb-0.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase"
+                  className="px-2 pt-2 pb-0 text-xs font-medium tracking-wide text-muted-foreground uppercase"
                 >
                   {heading}
                 </div>
@@ -515,7 +515,7 @@ export function MentionPopup({ m }: { m: Mentions }) {
                 onClick={() => m.pick(i)}
                 onMouseMove={() => i !== m.active && m.setIndex(i)}
                 className={cn(
-                  "flex min-h-7 cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-xs",
+                  "flex min-h-8 cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-xs",
                   i === m.active && "bg-accent text-accent-foreground",
                 )}
               >
@@ -524,14 +524,14 @@ export function MentionPopup({ m }: { m: Mentions }) {
                   className={cn(
                     "shrink-0 truncate",
                     it.mono
-                      ? "max-w-[60%] font-mono text-[11px]"
+                      ? "max-w-[60%] font-mono text-xs"
                       : "max-w-[50%]",
                   )}
                 >
                   {it.label}
                 </span>
                 {it.detail && (
-                  <span className="min-w-0 flex-1 truncate text-[10.5px] text-muted-foreground">
+                  <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
                     {it.detail}
                   </span>
                 )}

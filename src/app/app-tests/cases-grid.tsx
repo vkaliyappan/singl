@@ -13,10 +13,10 @@ import { CaseStatusChip, formatMs, StepResultChip } from "./shared"
 import { askConfirm } from "@/lib/confirm"
 import { MdCell } from "./md-cell"
 
-const CELL = "border-b px-1.5 py-1 align-top"
+const CELL = "border-b px-2 py-2 align-top"
 const EDIT =
-  "w-full min-w-0 resize-none rounded-md border border-transparent bg-transparent px-1.5 py-1 text-xs outline-none hover:border-input focus:border-ring focus:bg-background"
-const HEAD = "sticky top-0 z-10 border-b bg-muted px-1.5 py-1.5 text-left text-[11px] font-medium text-muted-foreground whitespace-nowrap"
+  "w-full min-w-0 resize-none rounded-md border border-transparent bg-transparent px-2 py-2 text-xs outline-none hover:border-input focus:border-ring focus:bg-background"
+const HEAD = "sticky top-0 z-10 border-b bg-muted px-2 py-2 text-left text-xs font-medium text-muted-foreground whitespace-nowrap"
 const SINGL = "border-l-2 border-l-primary/40"
 
 function Cell({
@@ -65,7 +65,7 @@ function Grip({ title, onStart, onEnd }: { title: string; onStart: () => void; o
       onDragEnd={onEnd}
       className="inline-flex cursor-grab text-muted-foreground/60 hover:text-foreground active:cursor-grabbing"
     >
-      <IconGripVertical className="size-3.5" />
+      <IconGripVertical className="size-4" />
     </span>
   )
 }
@@ -177,7 +177,7 @@ export function UiTestsGrid({
 
   return (
     <div className="h-full min-h-0 overflow-auto">
-      <table className="w-full min-w-[1500px] table-fixed border-separate border-spacing-0 text-xs">
+      <table className="w-full min-w-376 table-fixed border-separate border-spacing-0 text-xs">
         <colgroup>
           {WIDTHS.map((w, i) => (
             <col key={i} style={{ width: w }} />
@@ -222,7 +222,7 @@ export function UiTestsGrid({
                   {...dropTarget(i, null)}
                 >
                   <td className={CELL}>
-                    <div className="flex items-center gap-0.5 pt-0.5">
+                    <div className="flex items-center gap-0 pt-0">
                       <Grip title="Drag to move this case" onStart={() => setDrag({ kind: "case", ci: i })} onEnd={endDrag} />
                       <Checkbox
                         checked={selected.has(c.id)}
@@ -242,14 +242,14 @@ export function UiTestsGrid({
                     />
                   </td>
                   <td className={CELL}>
-                    <div className="flex items-start gap-0.5">
+                    <div className="flex items-start gap-0">
                       <button
                         type="button"
-                        className="mt-1 rounded-sm text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                        className="mt-2 rounded-sm text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
                         aria-label={open ? "Collapse steps" : "Expand steps"}
                         onClick={() => setCollapsed((s) => toggle(s, c.id, open))}
                       >
-                        {open ? <IconChevronDown className="size-3.5" /> : <IconChevronRight className="size-3.5" />}
+                        {open ? <IconChevronDown className="size-4" /> : <IconChevronRight className="size-4" />}
                       </button>
                       <Cell value={c.title} placeholder="Title" onChange={(v) => patch(i, { title: v })} className="font-medium" />
                     </div>
@@ -257,9 +257,9 @@ export function UiTestsGrid({
                   {compact && c.steps.length > 0 ? (
                     <>
                       <td className={cn(CELL, "pt-2 text-muted-foreground")}>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-2">
                           <Grip title="Drag to move this step" onStart={() => setDrag({ kind: "step", ci: i, si: 0 })} onEnd={endDrag} />
-                          1{c.steps.length > 1 && <span className="text-[10px]">/ {c.steps.length}</span>}
+                          1{c.steps.length > 1 && <span className="text-xs">/ {c.steps.length}</span>}
                           <StepResultChip result={c.stepResults.find((r) => r.step === 1)} />
                         </div>
                       </td>
@@ -355,7 +355,7 @@ export function UiTestsGrid({
                         <td className={CELL} />
                         <td className={CELL} />
                         <td className={cn(CELL, "pt-2 text-muted-foreground")}>
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-2">
                             <Grip title="Drag to move this step (also into another case)" onStart={() => setDrag({ kind: "step", ci: i, si: k })} onEnd={endDrag} />
                             {k + 1}
                           </div>
@@ -396,7 +396,7 @@ export function UiTestsGrid({
           })}
           {cases.length === 0 && (
             <tr>
-              <td colSpan={16} className="px-3 py-6 text-center text-muted-foreground">
+              <td colSpan={16} className="px-4 py-6 text-center text-muted-foreground">
                 No test cases yet. Add one or import an Azure CSV.
               </td>
             </tr>

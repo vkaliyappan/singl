@@ -26,14 +26,14 @@ export default function AppTestsPage() {
   if (error) {
     return (
       <div className="p-8">
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{error}</p>
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{error}</p>
       </div>
     )
   }
   if (!envs) return null
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3 px-6 pt-6 pb-4">
+    <div className="flex h-full min-h-0 flex-col gap-4 px-6 pt-6 pb-4">
       <PageHeader
         title="App Tests"
         description="AI-driven browser tests of ThingWorx mashups, written as Azure test cases."

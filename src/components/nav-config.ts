@@ -17,7 +17,11 @@ import {
   IconShieldLock,
   IconBinaryTree,
   IconClockPlay,
+  IconApi,
+  IconPackages,
+  IconBook,
 } from "@tabler/icons-react"
+import { moduleEnabled } from "@/lib/modules"
 
 export interface NavItem {
   title: string
@@ -40,6 +44,7 @@ export const navSections: NavSection[] = [
       { title: "AI Assistant", href: "/assistant", icon: IconSparkles },
       { title: "TWX Repository", href: "/repo", icon: IconGitBranch },
       { title: "Windchill Repository", href: "/repo2", icon: IconGitBranch },
+      { title: "Azure Wiki", href: "/azure-wiki", icon: IconBook },
     ],
   },
   {
@@ -57,6 +62,10 @@ export const navSections: NavSection[] = [
     ],
   },
   {
+    title: "Windchill",
+    items: [{ title: "REST API", href: "/wc-api", icon: IconApi }],
+  },
+  {
     title: "Tools",
     items: [
       { title: "JSON to Table", href: "/json-table", icon: IconTable },
@@ -68,9 +77,17 @@ export const navSections: NavSection[] = [
   },
   {
     title: "System",
-    items: [{ title: "Settings", href: "/settings", icon: IconSettings }],
+    items: [
+      { title: "Build Editions", href: "/editions", icon: IconPackages },
+      { title: "Settings", href: "/settings", icon: IconSettings },
+    ],
   },
 ]
+
+/** The nav this build shows: sections and items its edition left out are gone. */
+export const visibleNavSections: NavSection[] = navSections
+  .map((section) => ({ ...section, items: section.items.filter((i) => moduleEnabled(i.href)) }))
+  .filter((section) => section.items.length > 0)
 
 export function isNavActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/"

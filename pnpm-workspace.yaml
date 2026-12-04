@@ -1,3 +1,5 @@
+allowBuilds:
+  esbuild: set this to true or false
 minimumReleaseAgeExclude:
   - '@next/env@16.4.4'
   - '@next/eslint-plugin-next@16.4.4'

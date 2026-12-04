@@ -54,12 +54,12 @@ export function Placeholder({
   source: string;
 }) {
   return (
-    <div className="my-2 rounded-md border bg-card p-2.5 text-xs">
+    <div className="my-2 rounded-md border bg-card p-2 text-xs">
       <div className={complete ? "text-destructive" : "text-muted-foreground"}>
         {kind}: {message}
       </div>
       {source.trim() && (
-        <pre className="mt-1.5 max-h-40 overflow-auto text-[11px] whitespace-pre-wrap text-muted-foreground">
+        <pre className="mt-2 max-h-40 overflow-auto text-xs whitespace-pre-wrap text-muted-foreground">
           {source}
         </pre>
       )}
@@ -78,16 +78,16 @@ export function SourceToggle({
   return (
     <>
       {show ? (
-        <pre className="max-h-60 overflow-auto rounded bg-muted/50 p-2 text-[11px] whitespace-pre-wrap">
+        <pre className="max-h-60 overflow-auto rounded bg-muted/50 p-2 text-xs whitespace-pre-wrap">
           {source}
         </pre>
       ) : (
         children
       )}
-      <div className="mt-1 flex justify-end">
+      <div className="mt-2 flex justify-end">
         <button
           type="button"
-          className="text-[10px] text-muted-foreground hover:text-foreground"
+          className="text-xs text-muted-foreground hover:text-foreground"
           onClick={() => setShow((v) => !v)}
         >
           {show ? "Hide source" : "View source"}

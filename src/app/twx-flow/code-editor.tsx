@@ -18,7 +18,7 @@ import { EXPRESSION_MIME } from "./schema-tree";
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full items-center justify-center text-[11px] text-muted-foreground">
+    <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
       Loading editor…
     </div>
   ),
@@ -104,7 +104,7 @@ export function CodeEditor({
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
-        <label className="text-[10px] text-muted-foreground" htmlFor="twx-code-timeout">
+        <label className="text-xs text-muted-foreground" htmlFor="twx-code-timeout">
           Timeout (ms)
         </label>
         <Input
@@ -119,24 +119,24 @@ export function CodeEditor({
             const next = Number(e.target.value);
             onTimeoutChange(e.target.value.trim() && Number.isFinite(next) ? next : undefined);
           }}
-          className="h-7 w-24 text-[11px]"
+          className="h-8 w-24 text-xs"
         />
-        <span className="text-[10px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           {CODE_MEMORY_LIMIT_MB}MB isolate · no network, no filesystem
         </span>
       </div>
 
-      <div className="shrink-0 rounded-md border bg-muted/40 p-1.5">
-        <div className="flex flex-col gap-0.5">
+      <div className="shrink-0 rounded-md border bg-muted/40 p-2">
+        <div className="flex flex-col gap-0">
           {CODE_HELP.map((h) => (
             <button
               key={h.snippet}
               type="button"
               onClick={() => insert(h.snippet)}
-              className="flex items-baseline gap-2 rounded px-1 py-0.5 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+              className="flex items-baseline gap-2 rounded px-2 py-0 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
             >
-              <code className="shrink-0 font-mono text-[10px]">{h.snippet}</code>
-              <span className="truncate text-[10px] text-muted-foreground">{h.hint}</span>
+              <code className="shrink-0 font-mono text-xs">{h.snippet}</code>
+              <span className="truncate text-xs text-muted-foreground">{h.hint}</span>
             </button>
           ))}
         </div>

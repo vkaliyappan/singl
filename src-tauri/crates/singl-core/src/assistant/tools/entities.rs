@@ -38,7 +38,7 @@ fn compact<T: Serialize>(v: &T) -> Result<String> {
 }
 
 /// A required argument as typed, empty included (file content may be empty).
-fn text<'a>(args: &'a Value, key: &str) -> Result<&'a str> {
+pub(super) fn text<'a>(args: &'a Value, key: &str) -> Result<&'a str> {
   args
     .get(key)
     .and_then(Value::as_str)
@@ -48,9 +48,9 @@ fn text<'a>(args: &'a Value, key: &str) -> Result<&'a str> {
 /// `text` with `old` replaced by `new`: the one occurrence, or every one with
 /// `all`. A file with CRLF line endings also matches an `old` typed with LF
 /// (models drop the `\r`). Returns the new text and the replacement count.
-fn replace_passage(text: &str, old: &str, new: &str, all: bool) -> Result<(String, usize)> {
+pub(super) fn replace_passage(text: &str, old: &str, new: &str, all: bool) -> Result<(String, usize)> {
   if old.is_empty() {
-    return Err(CoreError::Invalid("old_string is empty. Use entity_write to rewrite a whole file.".into()));
+    return Err(CoreError::Invalid("old_string is empty. To rewrite a whole file, write it instead.".into()));
   }
   let (old, new) = if !text.contains(old) && text.contains("\r\n") && !old.contains('\r') {
     (old.replace('\n', "\r\n"), new.replace("\r\n", "\n").replace('\n', "\r\n"))

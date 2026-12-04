@@ -67,7 +67,7 @@ export function PathInput({ directory, filters, dialogTitle, baseDir, onPick, cl
         {...props}
       />
       <Button type="button" variant="outline" size="lg" onClick={browse} disabled={props.disabled}>
-        <Icon className="size-3.5" />
+        <Icon className="size-4" />
         Browse…
       </Button>
     </div>

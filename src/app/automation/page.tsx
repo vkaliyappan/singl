@@ -53,14 +53,14 @@ export default function AutomationPage() {
   if (error) {
     return (
       <div className="p-8">
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{error}</p>
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{error}</p>
       </div>
     )
   }
   if (!envs) return null
 
   return (
-    <div className="flex flex-col gap-5 p-8">
+    <div className="flex flex-col gap-6 p-8">
       <PageHeader
         title="Automation"
         description="Test ThingWorx services, spot drift between environments, and run any of it on a schedule."
@@ -71,13 +71,13 @@ export default function AutomationPage() {
           <TabsTrigger value="drift">Drift</TabsTrigger>
           <TabsTrigger value="schedules">Schedules</TabsTrigger>
         </TabsList>
-        <TabsContent value="tests" className="pt-3">
+        <TabsContent value="tests" className="pt-4">
           <TestsTab envs={envs} />
         </TabsContent>
-        <TabsContent value="drift" className="pt-3">
+        <TabsContent value="drift" className="pt-4">
           <DriftTab envs={envs} />
         </TabsContent>
-        <TabsContent value="schedules" className="pt-3">
+        <TabsContent value="schedules" className="pt-4">
           <SchedulesTab envs={envs} />
         </TabsContent>
       </Tabs>

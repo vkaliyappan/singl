@@ -1,0 +1,43 @@
+{
+  "id": "wc",
+  "name": "WindchillEdition",
+  "version": "1.0.0",
+  "productName": "singl-wc",
+  "identifier": "com.singl.wc",
+  "updateDir": "C:\\MyFiles\\Develop\\singl\\releases\\wc",
+  "modules": [
+    "/",
+    "/settings",
+    "/assistant",
+    "/repo2",
+    "/wc-api",
+    "mcp:wc-mcp",
+    "mcp:singl-mcp"
+  ],
+  "seen": [
+    "/",
+    "/app-tests",
+    "/assistant",
+    "/automation",
+    "/compare",
+    "/deploy",
+    "/editions",
+    "/json-table",
+    "/repo",
+    "/repo2",
+    "/settings",
+    "/twx-access",
+    "/twx-deps",
+    "/twx-entities",
+    "/twx-flow",
+    "/twx-import",
+    "/twx-logs",
+    "/twx-migrate",
+    "/twx-server",
+    "/twx-services",
+    "/wc-api",
+    "mcp:singl-mcp",
+    "mcp:twx-mcp",
+    "mcp:wc-mcp"
+  ]
+}

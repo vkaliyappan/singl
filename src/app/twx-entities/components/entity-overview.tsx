@@ -51,7 +51,7 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center gap-2 h-36 text-muted-foreground text-xs font-mono">
-      <Spinner className="size-3.5" />
+      <Spinner className="size-4" />
       Loading code editor…
     </div>
   ),
@@ -355,8 +355,8 @@ export function EntityOverview({
     m.kind === "service" ? servicePins(m.names) : m.kind === "property" ? propertyPins(m.names) : [entityPin()];
 
   const addToChatBtn = (onClick: () => void, label = "Add to chat", title = "Add to the assistant chat") => (
-    <Button size="xs" variant="outline" onClick={onClick} className="h-7 text-xs gap-1" title={title}>
-      <IconMessagePlus className="size-3" />
+    <Button size="xs" variant="outline" onClick={onClick} className="h-8 text-xs gap-2" title={title}>
+      <IconMessagePlus className="size-4" />
       {label}
     </Button>
   );
@@ -372,11 +372,11 @@ export function EntityOverview({
         }}
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5 min-w-0">
+          <div className="flex items-start gap-4 min-w-0">
             {/* Entity Badge Icon */}
             <div
               className={cn(
-                "flex size-11 shrink-0 items-center justify-center rounded-xl font-bold text-sm tracking-wider border shadow-xs",
+                "flex size-12 shrink-0 items-center justify-center rounded-xl font-bold text-sm tracking-wider border shadow-xs",
                 badgeInfo.bg,
                 badgeInfo.text,
                 badgeInfo.border
@@ -385,9 +385,9 @@ export function EntityOverview({
               {badgeInfo.label}
             </div>
 
-            <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex flex-col gap-2 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-lg font-bold text-foreground font-mono tracking-tight truncate">
+                <h2 className="text-base font-bold text-foreground font-mono tracking-tight truncate">
                   {entity.name}
                 </h2>
                 <Button
@@ -398,9 +398,9 @@ export function EntityOverview({
                   title="Copy Entity Name"
                 >
                   {copiedField === "Entity Name" ? (
-                    <IconCheck className="size-3 text-success" />
+                    <IconCheck className="size-4 text-success" />
                   ) : (
-                    <IconCopy className="size-3" />
+                    <IconCopy className="size-4" />
                   )}
                 </Button>
 
@@ -409,7 +409,7 @@ export function EntityOverview({
                 </Badge>
 
                 {entity.projectName && (
-                  <Badge variant="secondary" className="text-[11px]">
+                  <Badge variant="secondary" className="text-xs">
                     Project: {entity.projectName}
                   </Badge>
                 )}
@@ -422,15 +422,15 @@ export function EntityOverview({
               )}
 
               {/* Hierarchy pills */}
-              <div className="flex items-center gap-2 flex-wrap text-[11px] text-muted-foreground pt-0.5">
+              <div className="flex items-center gap-2 flex-wrap text-xs text-muted-foreground pt-0">
                 {entity.baseThingTemplate && (
-                  <span className="flex items-center gap-1 bg-muted/60 px-2 py-0.5 rounded-md border text-foreground/80">
+                  <span className="flex items-center gap-2 bg-muted/60 px-2 py-0 rounded-md border text-foreground/80">
                     <span className="text-muted-foreground">Template:</span>
                     <span className="font-mono font-medium">{entity.baseThingTemplate}</span>
                   </span>
                 )}
                 {entity.implementedShapes.length > 0 && (
-                  <span className="flex items-center gap-1 bg-muted/60 px-2 py-0.5 rounded-md border text-foreground/80">
+                  <span className="flex items-center gap-2 bg-muted/60 px-2 py-0 rounded-md border text-foreground/80">
                     <span className="text-muted-foreground">Shapes:</span>
                     <span className="font-mono">{entity.implementedShapes.length} implemented</span>
                   </span>
@@ -448,9 +448,9 @@ export function EntityOverview({
               onDragStart={(e) => setDragPins(e, [entityPin()])}
               onClick={() => addPins([entityPin()])}
               title="Add this entity to the assistant chat (or drag it onto the assistant)"
-              className="h-8 gap-1.5 text-xs"
+              className="h-8 gap-2 text-xs"
             >
-              <IconMessagePlus className="size-3.5" />
+              <IconMessagePlus className="size-4" />
               Add to chat
             </Button>
             {onViewCodeClick && (
@@ -458,9 +458,9 @@ export function EntityOverview({
                 size="sm"
                 variant="outline"
                 onClick={onViewCodeClick}
-                className="h-8 gap-1.5 text-xs"
+                className="h-8 gap-2 text-xs"
               >
-                <IconCode className="size-3.5" />
+                <IconCode className="size-4" />
                 Raw XML
               </Button>
             )}
@@ -479,9 +479,9 @@ export function EntityOverview({
                   }
                 }}
                 title="Export this entity again from ThingWorx, replacing this file"
-                className="h-8 gap-1.5 text-xs"
+                className="h-8 gap-2 text-xs"
               >
-                <IconRefresh className={reexporting ? "size-3.5 animate-spin" : "size-3.5"} />
+                <IconRefresh className={reexporting ? "size-4 animate-spin" : "size-4"} />
                 {reexporting ? "Exporting…" : "Export from ThingWorx"}
               </Button>
             )}
@@ -490,9 +490,9 @@ export function EntityOverview({
               size="sm"
               variant="outline"
               onClick={handleDownloadXml}
-              className="h-8 gap-1.5 text-xs"
+              className="h-8 gap-2 text-xs"
             >
-              <IconDownload className="size-3.5" />
+              <IconDownload className="size-4" />
               Save as…
             </Button>
           </div>
@@ -509,39 +509,39 @@ export function EntityOverview({
           <TabsList className="h-10 bg-transparent p-0 gap-6">
             <TabsTrigger
               value="overview"
-              className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-1.5 px-1 font-medium"
+              className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-2 px-2 font-medium"
             >
-              <IconInfoCircle className="size-3.5" />
+              <IconInfoCircle className="size-4" />
               Overview
             </TabsTrigger>
             <TabsTrigger
               value="services"
-              className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-1.5 px-1 font-medium"
+              className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-2 px-2 font-medium"
             >
-              <IconBolt className="size-3.5 text-amber-500" />
+              <IconBolt className="size-4 text-amber-500" />
               Services
-              <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4">
+              <Badge variant="secondary" className="text-xs px-2 py-0 h-4">
                 {entity.services.length}
               </Badge>
             </TabsTrigger>
             <TabsTrigger
               value="properties"
-              className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-1.5 px-1 font-medium"
+              className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-2 px-2 font-medium"
             >
-              <IconAdjustmentsHorizontal className="size-3.5 text-blue-500" />
+              <IconAdjustmentsHorizontal className="size-4 text-blue-500" />
               {entity.entityType.toLowerCase() === "datashape" ? "Fields" : "Properties"}
-              <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4">
+              <Badge variant="secondary" className="text-xs px-2 py-0 h-4">
                 {entity.properties.length}
               </Badge>
             </TabsTrigger>
             {entity.subscriptions.length > 0 && (
               <TabsTrigger
                 value="subscriptions"
-                className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-1.5 px-1 font-medium"
+                className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-2 px-2 font-medium"
               >
-                <IconLayersLinked className="size-3.5 text-purple-500" />
+                <IconLayersLinked className="size-4 text-purple-500" />
                 Subscriptions
-                <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4">
+                <Badge variant="secondary" className="text-xs px-2 py-0 h-4">
                   {entity.subscriptions.length}
                 </Badge>
               </TabsTrigger>
@@ -549,11 +549,11 @@ export function EntityOverview({
             {entity.configurationTables.length > 0 && (
               <TabsTrigger
                 value="config"
-                className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-1.5 px-1 font-medium"
+                className="h-10 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none text-xs gap-2 px-2 font-medium"
               >
-                <IconDatabase className="size-3.5 text-emerald-500" />
+                <IconDatabase className="size-4 text-emerald-500" />
                 Configuration
-                <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4">
+                <Badge variant="secondary" className="text-xs px-2 py-0 h-4">
                   {entity.configurationTables.length}
                 </Badge>
               </TabsTrigger>
@@ -570,10 +570,10 @@ export function EntityOverview({
               role="button"
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveTab("services"); } }}
-              className="flex items-center gap-3 p-4 rounded-xl border bg-card/60 hover:bg-accent/40 cursor-pointer transition-colors"
+              className="flex items-center gap-4 p-4 rounded-xl border bg-card/60 hover:bg-accent/40 cursor-pointer transition-colors"
             >
               <div className="flex size-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                <IconBolt className="size-5" />
+                <IconBolt className="size-6" />
               </div>
               <div>
                 <div className="text-2xl font-bold font-mono tabular">{entity.services.length}</div>
@@ -586,10 +586,10 @@ export function EntityOverview({
               role="button"
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveTab("properties"); } }}
-              className="flex items-center gap-3 p-4 rounded-xl border bg-card/60 hover:bg-accent/40 cursor-pointer transition-colors"
+              className="flex items-center gap-4 p-4 rounded-xl border bg-card/60 hover:bg-accent/40 cursor-pointer transition-colors"
             >
               <div className="flex size-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                <IconAdjustmentsHorizontal className="size-5" />
+                <IconAdjustmentsHorizontal className="size-6" />
               </div>
               <div>
                 <div className="text-2xl font-bold font-mono tabular">{entity.properties.length}</div>
@@ -599,9 +599,9 @@ export function EntityOverview({
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-4 rounded-xl border bg-card/60">
+            <div className="flex items-center gap-4 p-4 rounded-xl border bg-card/60">
               <div className="flex size-10 items-center justify-center rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
-                <IconLayersLinked className="size-5" />
+                <IconLayersLinked className="size-6" />
               </div>
               <div>
                 <div className="text-2xl font-bold font-mono tabular">{entity.implementedShapes.length}</div>
@@ -609,9 +609,9 @@ export function EntityOverview({
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-4 rounded-xl border bg-card/60">
+            <div className="flex items-center gap-4 p-4 rounded-xl border bg-card/60">
               <div className="flex size-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <IconDatabase className="size-5" />
+                <IconDatabase className="size-6" />
               </div>
               <div>
                 <div className="text-2xl font-bold font-mono tabular">{entity.configurationTables.length}</div>
@@ -623,29 +623,29 @@ export function EntityOverview({
           {/* Details Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Metadata Card */}
-            <div className="p-5 rounded-xl border bg-card/40 space-y-4">
-              <div className="flex items-center gap-2 border-b pb-2.5">
+            <div className="p-6 rounded-xl border bg-card/40 space-y-4">
+              <div className="flex items-center gap-2 border-b pb-2">
                 <IconInfoCircle className="size-4 text-primary" />
                 <h3 className="text-sm font-semibold text-foreground">Entity Metadata</h3>
               </div>
 
-              <div className="space-y-3 text-xs">
-                <div className="flex justify-between py-1 border-b border-border/40">
+              <div className="space-y-4 text-xs">
+                <div className="flex justify-between py-2 border-b border-border/40">
                   <span className="text-muted-foreground">File Path:</span>
                   <span className="font-mono text-foreground break-all text-right max-w-xs">{filePath}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-border/40">
+                <div className="flex justify-between py-2 border-b border-border/40">
                   <span className="text-muted-foreground">Entity Type:</span>
                   <span className="font-mono font-medium text-foreground">{entity.entityType}</span>
                 </div>
                 {entity.projectName && (
-                  <div className="flex justify-between py-1 border-b border-border/40">
+                  <div className="flex justify-between py-2 border-b border-border/40">
                     <span className="text-muted-foreground">Project:</span>
                     <span className="font-medium text-foreground">{entity.projectName}</span>
                   </div>
                 )}
                 {entity.baseThingTemplate && (
-                  <div className="flex justify-between py-1 border-b border-border/40">
+                  <div className="flex justify-between py-2 border-b border-border/40">
                     <span className="text-muted-foreground">Base Template:</span>
                     <span className="font-mono text-cyan-600 dark:text-cyan-400 font-medium">
                       {entity.baseThingTemplate}
@@ -653,12 +653,12 @@ export function EntityOverview({
                   </div>
                 )}
                 {entity.tags.length > 0 && (
-                  <div className="py-1">
-                    <span className="text-muted-foreground block mb-1.5">Model Tags:</span>
-                    <div className="flex flex-wrap gap-1.5">
+                  <div className="py-2">
+                    <span className="text-muted-foreground block mb-2">Model Tags:</span>
+                    <div className="flex flex-wrap gap-2">
                       {entity.tags.map((tag, tIdx) => (
-                        <Badge key={`${tag}-${tIdx}`} variant="secondary" className="text-[11px] gap-1">
-                          <IconTag className="size-3 opacity-60" />
+                        <Badge key={`${tag}-${tIdx}`} variant="secondary" className="text-xs gap-2">
+                          <IconTag className="size-4 opacity-60" />
                           {tag}
                         </Badge>
                       ))}
@@ -669,8 +669,8 @@ export function EntityOverview({
             </div>
 
             {/* Implemented Shapes Card */}
-            <div className="p-5 rounded-xl border bg-card/40 space-y-4">
-              <div className="flex items-center gap-2 border-b pb-2.5">
+            <div className="p-6 rounded-xl border bg-card/40 space-y-4">
+              <div className="flex items-center gap-2 border-b pb-2">
                 <IconHierarchy className="size-4 text-purple-500" />
                 <h3 className="text-sm font-semibold text-foreground">Implemented Shapes</h3>
               </div>
@@ -680,10 +680,10 @@ export function EntityOverview({
                   {entity.implementedShapes.map((shape, sIdx) => (
                     <div
                       key={`${shape}-${sIdx}`}
-                      className="flex items-center justify-between p-2.5 rounded-lg border bg-muted/30 text-xs font-mono"
+                      className="flex items-center justify-between p-2 rounded-lg border bg-muted/30 text-xs font-mono"
                     >
                       <div className="flex items-center gap-2 truncate">
-                        <Badge variant="outline" className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20 text-[10px]">
+                        <Badge variant="outline" className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20 text-xs">
                           TS
                         </Badge>
                         <span className="font-medium truncate">{shape}</span>
@@ -706,9 +706,9 @@ export function EntityOverview({
             {/* Service List Sidebar */}
             <div className="w-full md:w-80 shrink-0 border-r flex flex-col overflow-hidden bg-card/20">
               {/* Search & Category Filter */}
-              <div className="p-3 border-b space-y-2">
+              <div className="p-4 border-b space-y-2">
                 <div className="relative">
-                  <IconSearch className="size-3.5 absolute left-2.5 top-2.5 text-muted-foreground" />
+                  <IconSearch className="size-4 absolute left-2 top-2 text-muted-foreground" />
                   <Input
                     value={serviceSearch}
                     onChange={(e) => setServiceSearch(e.target.value)}
@@ -722,7 +722,7 @@ export function EntityOverview({
                     value={serviceCategory}
                     onValueChange={(v) => v && setServiceCategory(v)}
                   >
-                    <SelectTrigger className="h-7 text-xs">
+                    <SelectTrigger className="h-8 text-xs">
                       <SelectValue placeholder="All Categories" />
                     </SelectTrigger>
                     <SelectContent>
@@ -739,7 +739,7 @@ export function EntityOverview({
 
               {/* Service Items */}
               <ScrollArea className="flex-1 min-h-0">
-                <div className="p-2 space-y-1">
+                <div className="p-2 space-y-2">
                   {filteredServices.map((s) => {
                     const isSelected =
                       svcSel.length > 0 ? svcSel.includes(s.name) : selectedService?.name === s.name;
@@ -773,24 +773,24 @@ export function EntityOverview({
                         role="button"
                         tabIndex={0}
                         className={cn(
-                          "w-full text-left p-2.5 rounded-lg text-xs transition-colors cursor-pointer flex flex-col gap-1 border",
+                          "w-full text-left p-2 rounded-lg text-xs transition-colors cursor-pointer flex flex-col gap-2 border",
                           isSelected
                             ? "bg-primary/10 border-primary/40 text-foreground shadow-2xs"
                             : "border-transparent hover:bg-accent/50 text-muted-foreground hover:text-foreground"
                         )}
                       >
-                        <div className="flex items-center justify-between gap-1.5">
-                          <span className="font-mono font-semibold truncate text-foreground text-[12px]">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono font-semibold truncate text-foreground text-xs">
                             {s.name}
                           </span>
                           {s.script && (
-                            <Badge variant="outline" className="text-[10px] px-1 py-0 bg-info/10 text-info border-info/20">
+                            <Badge variant="outline" className="text-xs px-2 py-0 bg-info/10 text-info border-info/20">
                               JS
                             </Badge>
                           )}
                         </div>
 
-                        <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
                           <span className="truncate">{s.category || "General"}</span>
                           <span>•</span>
                           <span className="font-mono">{s.parameters.length} params</span>
@@ -817,18 +817,18 @@ export function EntityOverview({
               {selectedService ? (
                 <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
                   {/* Service Top Bar */}
-                  <div className="shrink-0 p-4 border-b bg-card/40 flex items-center justify-between gap-3 flex-wrap">
-                    <div className="flex flex-col gap-1 min-w-0">
+                  <div className="shrink-0 p-4 border-b bg-card/40 flex items-center justify-between gap-4 flex-wrap">
+                    <div className="flex flex-col gap-2 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-mono text-sm font-bold text-foreground">
                           {selectedService.name}
                         </span>
-                        <Badge variant="secondary" className="text-[11px]">
+                        <Badge variant="secondary" className="text-xs">
                           {selectedService.category || "General"}
                         </Badge>
                         <Badge
                           variant="outline"
-                          className="text-[11px] font-mono bg-muted/60 text-foreground"
+                          className="text-xs font-mono bg-muted/60 text-foreground"
                         >
                           Returns: {selectedService.resultType.baseType}
                           {selectedService.resultType.dataShape && ` (${selectedService.resultType.dataShape})`}
@@ -853,12 +853,12 @@ export function EntityOverview({
                           size="xs"
                           variant="outline"
                           onClick={() => handleCopy(selectedService.script!, `${selectedService.name} Code`)}
-                          className="h-7 text-xs gap-1"
+                          className="h-8 text-xs gap-2"
                         >
                           {copiedField === `${selectedService.name} Code` ? (
-                            <IconCheck className="size-3 text-success" />
+                            <IconCheck className="size-4 text-success" />
                           ) : (
-                            <IconCopy className="size-3" />
+                            <IconCopy className="size-4" />
                           )}
                           Copy JS Code
                         </Button>
@@ -869,10 +869,10 @@ export function EntityOverview({
                           size="xs"
                           variant="outline"
                           onClick={() => onOpenServiceCode(selectedService.name)}
-                          className="h-7 text-xs gap-1"
+                          className="h-8 text-xs gap-2"
                           title="Open the script extracted to the Code folder"
                         >
-                          <IconFileCode className="size-3" />
+                          <IconFileCode className="size-4" />
                           Open JS File
                         </Button>
                       )}
@@ -881,32 +881,32 @@ export function EntityOverview({
 
                   {/* Parameters Table */}
                   {selectedService.parameters.length > 0 && (
-                    <div className="shrink-0 border-b p-3 bg-muted/10">
-                      <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block mb-2">
+                    <div className="shrink-0 border-b p-4 bg-muted/10">
+                      <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-2">
                         Parameters ({selectedService.parameters.length})
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                         {selectedService.parameters.map((p, pIdx) => (
                           <div
                             key={`${p.name}-${pIdx}`}
-                            className="p-2 rounded-md border bg-card/60 text-xs flex flex-col gap-0.5"
+                            className="p-2 rounded-md border bg-card/60 text-xs flex flex-col gap-0"
                           >
-                            <div className="flex items-center justify-between gap-1">
+                            <div className="flex items-center justify-between gap-2">
                               <span className="font-mono font-medium text-foreground truncate">
                                 {p.name}
                               </span>
                               {p.isRequired && (
-                                <Badge variant="destructive" className="text-[10px] px-1 py-0 h-3.5">
+                                <Badge variant="destructive" className="text-xs px-2 py-0 h-4">
                                   required
                                 </Badge>
                               )}
                             </div>
-                            <div className="text-[10px] text-muted-foreground font-mono">
+                            <div className="text-xs text-muted-foreground font-mono">
                               Type: {p.baseType}
                               {p.dataShape && ` (${p.dataShape})`}
                             </div>
                             {p.defaultValue && (
-                              <div className="text-[10px] text-muted-foreground">
+                              <div className="text-xs text-muted-foreground">
                                 Default: <code className="font-mono">{p.defaultValue}</code>
                               </div>
                             )}
@@ -918,8 +918,8 @@ export function EntityOverview({
 
                   {/* Implementation Code */}
                   <div className="flex-1 flex flex-col min-h-0">
-                    <div className="shrink-0 px-4 py-1.5 border-b bg-muted/20 flex items-center justify-between text-xs text-muted-foreground">
-                      <span className="font-mono font-medium text-[11px]">
+                    <div className="shrink-0 px-4 py-2 border-b bg-muted/20 flex items-center justify-between text-xs text-muted-foreground">
+                      <span className="font-mono font-medium text-xs">
                         Implementation ({selectedService.handlerName || "Script"})
                       </span>
                     </div>
@@ -937,7 +937,7 @@ export function EntityOverview({
                             minimap: { enabled: false },
                             scrollBeyondLastLine: false,
                             wordWrap: "on",
-                            fontSize: 13,
+                            fontSize: 12,
                             lineNumbers: "on",
                             folding: true,
                             automaticLayout: true,
@@ -963,9 +963,9 @@ export function EntityOverview({
         {/* ── Properties Tab Content ───────────────────────────────────────── */}
         <TabsContent value="properties" className="flex-1 min-h-0 flex flex-col m-0 p-0 overflow-hidden">
           {/* Properties Filter Toolbar */}
-          <div className="shrink-0 p-4 border-b bg-card/40 flex items-center gap-3 flex-wrap">
+          <div className="shrink-0 p-4 border-b bg-card/40 flex items-center gap-4 flex-wrap">
             <div className="relative flex-1 max-w-sm">
-              <IconSearch className="size-3.5 absolute left-2.5 top-2.5 text-muted-foreground" />
+              <IconSearch className="size-4 absolute left-2 top-2 text-muted-foreground" />
               <Input
                 value={propertySearch}
                 onChange={(e) => setPropertySearch(e.target.value)}
@@ -1017,11 +1017,11 @@ export function EntityOverview({
                 <table className="w-full text-xs text-left border-collapse">
                   <thead>
                     <tr className="bg-muted/50 border-b font-medium text-muted-foreground select-none">
-                      <th className="py-2.5 px-4">Property Name</th>
-                      <th className="py-2.5 px-4">Base Type</th>
-                      <th className="py-2.5 px-4">Default Value</th>
-                      <th className="py-2.5 px-4">Flags</th>
-                      <th className="py-2.5 px-4">Description</th>
+                      <th className="py-2 px-4">Property Name</th>
+                      <th className="py-2 px-4">Base Type</th>
+                      <th className="py-2 px-4">Default Value</th>
+                      <th className="py-2 px-4">Flags</th>
+                      <th className="py-2 px-4">Description</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
@@ -1057,32 +1057,32 @@ export function EntityOverview({
                           propSel.includes(p.name) ? "bg-primary/10" : "hover:bg-accent/30"
                         )}
                       >
-                        <td className="py-2.5 px-4 font-mono font-semibold text-foreground">
+                        <td className="py-2 px-4 font-mono font-semibold text-foreground">
                           {p.name}
                         </td>
-                        <td className="py-2.5 px-4">
-                          <Badge variant="outline" className="font-mono text-[11px]">
+                        <td className="py-2 px-4">
+                          <Badge variant="outline" className="font-mono text-xs">
                             {p.baseType}
                             {p.dataShape && ` (${p.dataShape})`}
                           </Badge>
                         </td>
-                        <td className="py-2.5 px-4 font-mono text-muted-foreground">
+                        <td className="py-2 px-4 font-mono text-muted-foreground">
                           {p.defaultValue !== undefined ? p.defaultValue : "—"}
                         </td>
-                        <td className="py-2.5 px-4">
-                          <div className="flex items-center gap-1">
+                        <td className="py-2 px-4">
+                          <div className="flex items-center gap-2">
                             {p.isPersistent && (
-                              <Badge variant="secondary" className="text-[10px] px-1 py-0">
+                              <Badge variant="secondary" className="text-xs px-2 py-0">
                                 Persistent
                               </Badge>
                             )}
                             {p.isLogged && (
-                              <Badge variant="secondary" className="text-[10px] px-1 py-0">
+                              <Badge variant="secondary" className="text-xs px-2 py-0">
                                 Logged
                               </Badge>
                             )}
                             {p.isReadOnly && (
-                              <Badge variant="secondary" className="text-[10px] px-1 py-0">
+                              <Badge variant="secondary" className="text-xs px-2 py-0">
                                 ReadOnly
                               </Badge>
                             )}
@@ -1091,7 +1091,7 @@ export function EntityOverview({
                             )}
                           </div>
                         </td>
-                        <td className="py-2.5 px-4 text-muted-foreground max-w-xs truncate">
+                        <td className="py-2 px-4 text-muted-foreground max-w-xs truncate">
                           {p.description || "—"}
                         </td>
                       </tr>
@@ -1116,34 +1116,34 @@ export function EntityOverview({
           <TabsContent value="subscriptions" className="flex-1 overflow-y-auto p-6 m-0 space-y-4">
             <div className="space-y-4">
               {entity.subscriptions.map((sub, subIdx) => (
-                <div key={`${sub.name}-${subIdx}`} className="p-4 rounded-xl border bg-card/40 space-y-3">
-                  <div className="flex items-center justify-between gap-3">
+                <div key={`${sub.name}-${subIdx}`} className="p-4 rounded-xl border bg-card/40 space-y-4">
+                  <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-2 font-mono text-sm font-semibold">
                       <IconLayersLinked className="size-4 text-purple-500" />
                       <span>{sub.name}</span>
                     </div>
-                    <Badge variant={sub.enabled ? "default" : "secondary"} className="text-[10px]">
+                    <Badge variant={sub.enabled ? "default" : "secondary"} className="text-xs">
                       {sub.enabled ? "Enabled" : "Disabled"}
                     </Badge>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <div className="p-2 rounded bg-muted/40 border">
-                      <span className="text-muted-foreground text-[10px] block">Event:</span>
+                      <span className="text-muted-foreground text-xs block">Event:</span>
                       <span className="font-mono font-medium">{sub.eventName}</span>
                     </div>
                     <div className="p-2 rounded bg-muted/40 border">
-                      <span className="text-muted-foreground text-[10px] block">Source:</span>
+                      <span className="text-muted-foreground text-xs block">Source:</span>
                       <span className="font-mono font-medium">{sub.source || "me"}</span>
                     </div>
                     <div className="p-2 rounded bg-muted/40 border">
-                      <span className="text-muted-foreground text-[10px] block">Handler:</span>
+                      <span className="text-muted-foreground text-xs block">Handler:</span>
                       <span className="font-mono font-medium">{sub.handlerName}</span>
                     </div>
                   </div>
 
                   {sub.script && (
-                    <div className="rounded-lg border overflow-hidden bg-black/40 p-3 font-mono text-xs text-foreground">
+                    <div className="rounded-lg border overflow-hidden bg-black/40 p-4 font-mono text-xs text-foreground">
                       <pre className="overflow-x-auto whitespace-pre-wrap">{sub.script}</pre>
                     </div>
                   )}
@@ -1157,11 +1157,11 @@ export function EntityOverview({
         {entity.configurationTables.length > 0 && (
           <TabsContent value="config" className="flex-1 overflow-y-auto p-6 m-0 space-y-6">
             {entity.configurationTables.map((ct, ctIdx) => (
-              <div key={`${ct.name}-${ctIdx}`} className="p-5 rounded-xl border bg-card/40 space-y-3">
+              <div key={`${ct.name}-${ctIdx}`} className="p-6 rounded-xl border bg-card/40 space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="text-sm font-bold font-mono text-foreground">{ct.name}</h4>
                   {ct.isMultiRow && (
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-xs">
                       Multi-Row
                     </Badge>
                   )}
@@ -1176,7 +1176,7 @@ export function EntityOverview({
                       <thead>
                         <tr className="bg-muted/50 border-b">
                           {Object.keys(ct.rows[0] || {}).map((col) => (
-                            <th key={col} className="py-2 px-3 font-medium text-muted-foreground">
+                            <th key={col} className="py-2 px-4 font-medium text-muted-foreground">
                               {col}
                             </th>
                           ))}
@@ -1186,7 +1186,7 @@ export function EntityOverview({
                         {ct.rows.map((row, idx) => (
                           <tr key={idx} className="hover:bg-accent/30 font-mono">
                             {Object.values(row).map((val, cIdx) => (
-                              <td key={cIdx} className="py-2 px-3 text-foreground break-all">
+                              <td key={cIdx} className="py-2 px-4 text-foreground break-all">
                                 {val || "—"}
                               </td>
                             ))}
@@ -1206,17 +1206,17 @@ export function EntityOverview({
 
       {menu && (
         <div
-          className="fixed z-50 min-w-40 rounded-lg border bg-popover p-1 text-popover-foreground shadow-md"
+          className="fixed z-50 min-w-40 rounded-lg border bg-popover p-2 text-popover-foreground shadow-md"
           style={{ left: menu.x, top: menu.y }}
         >
           <button
-            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs hover:bg-accent"
+            className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs hover:bg-accent"
             onClick={() => {
               addPins(menuPins(menu));
               setMenu(null);
             }}
           >
-            <IconMessagePlus className="size-3.5" />
+            <IconMessagePlus className="size-4" />
             {menu.kind === "entity"
               ? "Add entity to chat"
               : `Add ${menu.names.length > 1 ? `${menu.names.length} ` : ""}${menu.kind}${menu.names.length > 1 ? "s" : ""} to chat`}

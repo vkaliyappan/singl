@@ -47,24 +47,24 @@ function ServerTools({
 
   return (
     <div>
-      <div className="flex items-center gap-2 px-3 py-2">
+      <div className="flex items-center gap-2 px-4 py-2">
         <button
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
+          className="flex min-w-0 flex-1 items-center gap-2 text-left"
         >
           <IconChevronRight
-            className={`size-3.5 shrink-0 transition-transform ${open ? "rotate-90" : ""}`}
+            className={`size-4 shrink-0 transition-transform ${open ? "rotate-90" : ""}`}
           />
           <span className="truncate text-xs font-medium">{server}</span>
-          <span className="shrink-0 text-[10px] text-muted-foreground">
+          <span className="shrink-0 text-xs text-muted-foreground">
             {offered} of {tools.length} tools offered
           </span>
         </button>
         {config && (
           <label
-            className="flex shrink-0 items-center gap-1.5 text-[10px] text-muted-foreground"
+            className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground"
             title="Only tools that resolve to a read are offered, and they run without approval"
           >
             Read-only
@@ -78,7 +78,7 @@ function ServerTools({
       </div>
       {open && (
         <div className="border-t bg-muted/20">
-          <div className="flex gap-1 px-3 py-1.5">
+          <div className="flex gap-2 px-4 py-2">
             <Button
               variant="ghost"
               size="xs"
@@ -96,34 +96,34 @@ function ServerTools({
           </div>
           <ul className="max-h-72 divide-y overflow-y-auto">
             {tools.map((t) => (
-              <li key={t.name} className="px-3 py-1.5">
+              <li key={t.name} className="px-4 py-2">
                 <label
                   className={`flex items-start gap-2 ${t.hidden ? "opacity-50" : ""}`}
                 >
                   <Checkbox
-                    className="mt-0.5"
+                    className="mt-0"
                     checked={!t.disabled && !t.hidden}
                     disabled={t.hidden}
                     onCheckedChange={(c) => void toggle(t, c === true)}
                     aria-label={`Offer ${t.original}`}
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-1.5">
-                      <code className="font-mono text-[11px] font-medium">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <code className="font-mono text-xs font-medium">
                         {t.original}
                       </code>
                       <RiskBadge risk={t.risk} />
                       {t.hidden && (
                         <Badge
                           variant="outline"
-                          className="h-4 py-0 text-[9px] font-normal"
+                          className="h-4 py-0 text-xs font-normal"
                         >
                           hidden by read-only
                         </Badge>
                       )}
                     </span>
                     {t.description && (
-                      <span className="line-clamp-2 text-[11px] text-muted-foreground">
+                      <span className="line-clamp-2 text-xs text-muted-foreground">
                         {t.description}
                       </span>
                     )}
@@ -173,7 +173,7 @@ export function McpToolFilters({
   if (names.length === 0) return null;
   return (
     <Card className="gap-0 py-0">
-      <p className="px-3 pt-2.5 pb-1 text-[11px] text-muted-foreground">
+      <p className="px-4 pt-2 pb-2 text-xs text-muted-foreground">
         Choose which tools of each running server the assistant may use.
       </p>
       <ul className="divide-y">

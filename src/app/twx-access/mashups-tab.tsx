@@ -88,22 +88,22 @@ export function MashupsTab({ env, baseUrl }: { env: string; baseUrl: string }) {
         </div>
       ),
     },
-    { key: "description", label: "Description", kind: "text", width: 260, hidden: true },
-    { key: "project", label: "Project", kind: "text", width: 180 },
+    { key: "description", label: "Description", kind: "text", width: 256, hidden: true },
+    { key: "project", label: "Project", kind: "text", width: 176 },
     {
       key: "lastModified",
       label: "Modified",
       kind: "date",
-      width: 170,
+      width: 168,
       render: (m) => <span className="whitespace-nowrap">{modified(m.lastModified)}</span>,
     },
     {
       key: "actions",
       label: "Actions",
       kind: "none",
-      width: 250,
+      width: 248,
       render: (m) => (
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           <Button size="sm" onClick={() => void preview(m.name)}>
             <IconExternalLink /> Preview
           </Button>
@@ -116,7 +116,7 @@ export function MashupsTab({ env, baseUrl }: { env: string; baseUrl: string }) {
   ]
 
   return (
-    <div className="flex flex-col gap-3 pt-2">
+    <div className="flex flex-col gap-4 pt-2">
       <p className="text-xs text-muted-foreground">
         Preview opens the mashup in a new window. You sign in there; singl never sends its app key.
       </p>

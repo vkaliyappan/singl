@@ -64,13 +64,13 @@ export function ServerHealthTiles() {
               key={env}
               href={`/twx-server?env=${encodeURIComponent(env)}`}
               title={ping && !ping.ok ? (ping.error ?? "Unreachable") : undefined}
-              className={cn("flex flex-col gap-1 rounded-xl border px-3 py-2 text-xs transition-colors hover:bg-muted/50 outline-none focus-visible:ring-2 focus-visible:ring-ring/40", tone(ping))}
+              className={cn("flex flex-col gap-2 rounded-xl border px-4 py-2 text-xs transition-colors hover:bg-muted/50 outline-none focus-visible:ring-2 focus-visible:ring-ring/40", tone(ping))}
             >
               <div className="flex items-center gap-2">
                 <span className={cn("size-2 shrink-0 rounded-full", dot(ping))} />
                 <span className="truncate font-medium">{env}</span>
               </div>
-              <div className="truncate text-[11px] text-muted-foreground">
+              <div className="truncate text-xs text-muted-foreground">
                 {!ping
                   ? "Checking..."
                   : !ping.ok

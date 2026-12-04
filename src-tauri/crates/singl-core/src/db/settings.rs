@@ -24,6 +24,7 @@ pub struct AppSettingsView {
   pub bundle_dest_dir: String,
   pub workspace_root: String,
   pub update_dir: String,
+  pub azure_wiki_url: String,
 }
 
 /// The row, or the column defaults when it has never been written.
@@ -42,6 +43,7 @@ pub async fn get(pool: &SqlitePool) -> Result<AppSettingsView> {
       },
       workspace_root: row.workspace_root,
       update_dir: row.update_dir,
+      azure_wiki_url: row.azure_wiki_url,
     },
     None => AppSettingsView {
       has_azure_pat_token: false,
@@ -51,6 +53,7 @@ pub async fn get(pool: &SqlitePool) -> Result<AppSettingsView> {
       bundle_dest_dir: BUNDLE_DEST_DIR.into(),
       workspace_root: String::new(),
       update_dir: String::new(),
+      azure_wiki_url: String::new(),
     },
   })
 }
@@ -69,6 +72,26 @@ pub async fn set_azure_pat_token(pool: &SqlitePool, token: &str) -> Result<()> {
      ON CONFLICT(id) DO UPDATE SET azurePatToken = excluded.azurePatToken, updatedAt = excluded.updatedAt",
   )
   .bind(token.trim())
+  .bind(now())
+  .execute(pool)
+  .await?;
+  Ok(())
+}
+
+pub async fn azure_wiki_url(pool: &SqlitePool) -> Result<Option<String>> {
+  let url: Option<String> = sqlx::query_scalar("SELECT azureWikiUrl FROM app_settings WHERE id = 1")
+    .fetch_optional(pool)
+    .await?;
+  Ok(url.map(|u| u.trim().to_string()).filter(|u| !u.is_empty()))
+}
+
+/// The Azure DevOps wiki's web URL; empty clears it.
+pub async fn set_azure_wiki_url(pool: &SqlitePool, url: &str) -> Result<()> {
+  sqlx::query(
+    "INSERT INTO app_settings (id, azureWikiUrl, updatedAt) VALUES (1, ?1, ?2)
+     ON CONFLICT(id) DO UPDATE SET azureWikiUrl = excluded.azureWikiUrl, updatedAt = excluded.updatedAt",
+  )
+  .bind(url.trim())
   .bind(now())
   .execute(pool)
   .await?;

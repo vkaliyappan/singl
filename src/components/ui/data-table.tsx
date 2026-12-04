@@ -169,7 +169,7 @@ function DraggableHeader({
           transition: isDragging ? undefined : "transform 0.2s",
           opacity: isDragging ? 0.8 : 1,
         }}
-        className="flex items-center gap-1 px-3 py-2"
+        className="flex items-center gap-2 px-4 py-2"
       >
         {/* drag grip */}
         <span
@@ -178,7 +178,7 @@ function DraggableHeader({
           className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground shrink-0"
           title="Drag to reorder"
         >
-          <IconGripVertical className="size-3" />
+          <IconGripVertical className="size-4" />
         </span>
 
         {/* column name */}
@@ -194,11 +194,11 @@ function DraggableHeader({
             title="Sort"
           >
             {header.column.getIsSorted() === "asc" ? (
-              <IconChevronUp className="size-3" />
+              <IconChevronUp className="size-4" />
             ) : header.column.getIsSorted() === "desc" ? (
-              <IconChevronDown className="size-3" />
+              <IconChevronDown className="size-4" />
             ) : (
-              <IconSelector className="size-3 opacity-40" />
+              <IconSelector className="size-4 opacity-40" />
             )}
           </button>
         )}
@@ -217,7 +217,7 @@ function DraggableHeader({
                 />
               }
             >
-              <IconFilter className="size-3" />
+              <IconFilter className="size-4" />
             </PopoverTrigger>
             <PopoverContent
               className="w-56 p-0 flex flex-col"
@@ -232,38 +232,38 @@ function DraggableHeader({
                   placeholder="Search…"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="h-7 text-xs"
+                  className="h-8 text-xs"
                 />
               </div>
 
               {/* Select All row */}
-              <div className="px-2 py-1 border-b">
+              <div className="px-2 py-2 border-b">
                 <label className="flex items-center gap-2 cursor-pointer text-xs text-muted-foreground hover:text-foreground select-none">
                   <Checkbox
                     checked={allVisibleSelected}
                     data-indeterminate={someVisibleSelected && !allVisibleSelected ? "" : undefined}
                     onCheckedChange={toggleAll}
-                    className="size-3.5"
+                    className="size-4"
                   />
                   <span>(Select All)</span>
-                  <span className="ml-auto text-[10px] opacity-50">{visibleValues.length}</span>
+                  <span className="ml-auto text-xs opacity-50">{visibleValues.length}</span>
                 </label>
               </div>
 
               {/* Unique values list */}
               <div className="overflow-y-auto" style={{ maxHeight: "200px" }}>
                 {visibleValues.length === 0 ? (
-                  <p className="px-3 py-2 text-xs text-muted-foreground">No matches</p>
+                  <p className="px-4 py-2 text-xs text-muted-foreground">No matches</p>
                 ) : (
                   visibleValues.map((val) => (
                     <label
                       key={val}
-                      className="flex items-center gap-2 px-2 py-1 cursor-pointer text-xs hover:bg-accent select-none"
+                      className="flex items-center gap-2 px-2 py-2 cursor-pointer text-xs hover:bg-accent select-none"
                     >
                       <Checkbox
                         checked={colFilterValue.includes(val)}
                         onCheckedChange={() => toggleValue(val)}
-                        className="size-3.5"
+                        className="size-4"
                       />
                       <span className="truncate">{val === "" ? <em className="opacity-50">(blank)</em> : val}</span>
                     </label>
@@ -293,7 +293,7 @@ function DraggableHeader({
           onMouseDown={header.getResizeHandler()}
           onTouchStart={header.getResizeHandler()}
           className={cn(
-            "absolute right-0 top-0 h-full w-1.5 cursor-col-resize select-none touch-none",
+            "absolute right-0 top-0 h-full w-2 cursor-col-resize select-none touch-none",
             "hover:bg-primary/40",
             header.column.getIsResizing() && "bg-primary"
           )}
@@ -337,7 +337,7 @@ function SortableColumnItem({
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
-        "group flex items-center gap-1.5 pl-1 pr-2 h-7 rounded-md text-xs select-none",
+        "group flex items-center gap-2 pl-2 pr-2 h-8 rounded-md text-xs select-none",
         "hover:bg-accent hover:text-accent-foreground",
         isDragging && "relative z-10 bg-accent shadow-md ring-1 ring-border"
       )}
@@ -346,26 +346,26 @@ function SortableColumnItem({
         {...attributes}
         {...listeners}
         className={cn(
-          "shrink-0 p-0.5 rounded text-muted-foreground",
+          "shrink-0 p-0 rounded text-muted-foreground",
           dragDisabled
             ? "opacity-30 cursor-not-allowed"
             : "cursor-grab active:cursor-grabbing hover:text-foreground"
         )}
         title={dragDisabled ? "Clear the search to reorder" : "Drag to reorder"}
       >
-        <IconGripVertical className="size-3.5" />
+        <IconGripVertical className="size-4" />
       </span>
       <label className="flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
         <Checkbox
           checked={visible}
           onCheckedChange={(v) => col.toggleVisibility(!!v)}
-          className="size-3.5 shrink-0"
+          className="size-4 shrink-0"
         />
         <span className={cn("truncate", !visible && "text-muted-foreground line-through")}>
           {columnLabel(col)}
         </span>
       </label>
-      <span className="shrink-0 w-5 text-right text-[10px] tabular-nums text-muted-foreground/60">
+      <span className="shrink-0 w-6 text-right text-xs tabular-nums text-muted-foreground/60">
         {index + 1}
       </span>
     </div>
@@ -402,20 +402,20 @@ function ColumnsMenu({
 
   return (
     <Popover onOpenChange={(open) => { if (!open) setSearch(""); }}>
-      <PopoverTrigger render={<Button variant="outline" size="xs" className="h-7 text-xs gap-1" />}>
-        <IconColumns className="size-3.5" />
+      <PopoverTrigger render={<Button variant="outline" size="xs" className="h-8 text-xs gap-2" />}>
+        <IconColumns className="size-4" />
         Columns
         {visibleCount < columns.length && (
-          <span className="ml-0.5 text-[10px] tabular-nums text-muted-foreground">
+          <span className="ml-0 text-xs tabular-nums text-muted-foreground">
             {visibleCount}/{columns.length}
           </span>
         )}
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-0 gap-0 flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-3 pt-2.5 pb-1.5">
+        <div className="flex items-center justify-between px-4 pt-2 pb-2">
           <span className="text-xs font-medium">Columns</span>
-          <span className="text-[10px] tabular-nums text-muted-foreground">
+          <span className="text-xs tabular-nums text-muted-foreground">
             {visibleCount} of {columns.length} shown
           </span>
         </div>
@@ -425,14 +425,14 @@ function ColumnsMenu({
             placeholder="Search columns…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-7 text-xs"
+            className="h-8 text-xs"
           />
         </div>
 
         {/* Sortable list */}
-        <div className="overflow-y-auto p-1" style={{ maxHeight: 300 }}>
+        <div className="overflow-y-auto p-2" style={{ maxHeight: 300 }}>
           {shown.length === 0 ? (
-            <p className="px-3 py-2 text-xs text-muted-foreground">No matches</p>
+            <p className="px-4 py-2 text-xs text-muted-foreground">No matches</p>
           ) : (
             <DndContext
               sensors={sensors}
@@ -456,7 +456,7 @@ function ColumnsMenu({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center gap-1 p-1.5 border-t">
+        <div className="flex items-center gap-2 p-2 border-t">
           <Button
             variant="ghost"
             size="xs"
@@ -478,11 +478,11 @@ function ColumnsMenu({
           <Button
             variant="ghost"
             size="xs"
-            className="h-6 text-xs ml-auto gap-1"
+            className="h-6 text-xs ml-auto gap-2"
             onClick={onReset}
             title="Restore original order and show all columns"
           >
-            <IconRestore className="size-3" />
+            <IconRestore className="size-4" />
             Reset
           </Button>
         </div>
@@ -536,14 +536,14 @@ export function DataTable<TData, TValue>({
           table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected() ? "" : undefined
         }
         onCheckedChange={(v) => table.toggleAllPageRowsSelected(!!v)}
-        className="size-3.5"
+        className="size-4"
       />
     ),
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(v) => row.toggleSelected(!!v)}
-        className="size-3.5"
+        className="size-4"
       />
     ),
     enableSorting: false,
@@ -676,14 +676,14 @@ export function DataTable<TData, TValue>({
   const pageCount = table.getPageCount();
 
   return (
-    <div className={cn("flex flex-col h-full min-w-0 w-full gap-1.5", className)}>
+    <div className={cn("flex flex-col h-full min-w-0 w-full gap-2", className)}>
       {/* ── Toolbar ── */}
       <div className="px-2 pt-2 flex items-center gap-2 flex-wrap shrink-0">
         <Input
           placeholder={filterPlaceholder}
           value={globalFilter}
           onChange={(e) => setGlobalFilter(e.target.value)}
-          className="h-7 text-xs w-48"
+          className="h-8 text-xs w-48"
         />
 
         {/* Column order + visibility */}
@@ -697,7 +697,7 @@ export function DataTable<TData, TValue>({
         <Button
           variant={paginationEnabled ? "outline" : "secondary"}
           size="xs"
-          className="h-7 text-xs"
+          className="h-8 text-xs"
           onClick={() => {
             setPaginationEnabled((v) => !v);
             setPagination((p) => ({ ...p, pageIndex: 0 }));
@@ -773,7 +773,7 @@ export function DataTable<TData, TValue>({
       </div>
 
       {/* ── Footer ── */}
-      <div className="px-2 pb-2 flex items-center justify-between gap-x-4 gap-y-1.5 flex-wrap shrink-0 text-xs text-muted-foreground">
+      <div className="px-2 pb-2 flex items-center justify-between gap-x-4 gap-y-2 flex-wrap shrink-0 text-xs text-muted-foreground">
         <span>
           {filteredCount !== data.length
             ? `${filteredCount} of ${data.length} row(s)`
@@ -789,7 +789,7 @@ export function DataTable<TData, TValue>({
                 setPagination({ pageIndex: 0, pageSize: Number(v) });
               }}
             >
-              <SelectTrigger size="sm" className="h-7 w-20 text-xs">
+              <SelectTrigger size="sm" className="h-8 w-20 text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -808,20 +808,20 @@ export function DataTable<TData, TValue>({
             <Button
               variant="outline"
               size="icon-xs"
-              className="size-7"
+              className="size-8"
               disabled={!table.getCanPreviousPage()}
               onClick={() => table.previousPage()}
             >
-              <IconChevronLeft className="size-3.5" />
+              <IconChevronLeft className="size-4" />
             </Button>
             <Button
               variant="outline"
               size="icon-xs"
-              className="size-7"
+              className="size-8"
               disabled={!table.getCanNextPage()}
               onClick={() => table.nextPage()}
             >
-              <IconChevronRight className="size-3.5" />
+              <IconChevronRight className="size-4" />
             </Button>
           </div>
         )}

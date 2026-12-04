@@ -46,7 +46,7 @@ function EntityLink({ node }: { node: DepNode }) {
       aria-label={`Open ${node.name} in Entities`}
       className="text-muted-foreground hover:text-foreground"
     >
-      <IconExternalLink className="size-3.5" />
+      <IconExternalLink className="size-4" />
     </Link>
   )
 }
@@ -71,7 +71,7 @@ function NodeTable({
         key: "name",
         label: "Entity",
         kind: "text",
-        width: 260,
+        width: 256,
         value: (r) => r.node.name,
         render: (r) => (
           <button
@@ -88,7 +88,7 @@ function NodeTable({
         key: "type",
         label: "Type",
         kind: "text",
-        width: 130,
+        width: 128,
         value: (r) => r.node.type,
         render: (r) => <Badge variant="outline">{r.node.type}</Badge>,
       },
@@ -104,7 +104,7 @@ function NodeTable({
         key: "external",
         label: "Exported",
         kind: "boolean",
-        width: 90,
+        width: 88,
         hidden: true,
         value: (r) => !r.node.external,
       },
@@ -193,7 +193,7 @@ function EdgeList({ id, title, groups, onPick }: { id: string; title: string; gr
     [groups]
   )
   return (
-    <section className="flex min-w-0 flex-col gap-1.5">
+    <section className="flex min-w-0 flex-col gap-2">
       <h3 className="text-xs font-medium">
         {title} <span className="text-muted-foreground">({groups.length})</span>
       </h3>
@@ -406,7 +406,7 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
   )
 
   return (
-    <div className="flex flex-col gap-5 p-8">
+    <div className="flex flex-col gap-6 p-8">
       <PageHeader
         title="Dependencies"
         description="What each exported entity uses and what uses it, read from the local XML. Dynamic lookups are not seen."
@@ -421,7 +421,7 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
         }
       />
       {summary?.key === env && summary.error && (
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{summary.error}</p>
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{summary.error}</p>
       )}
       {summary?.key === env && summary.value && (
         <p className="text-xs text-muted-foreground">
@@ -435,24 +435,24 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
           <TabsTrigger value="unused">Unused entities</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="graph" className="flex flex-col gap-4 pt-3">
-          <div className="flex flex-wrap items-start gap-3">
+        <TabsContent value="graph" className="flex flex-col gap-4 pt-4">
+          <div className="flex flex-wrap items-start gap-4">
             <div className="relative w-80">
-              <IconSearch className="pointer-events-none absolute top-1.5 left-2 size-3.5 text-muted-foreground" />
+              <IconSearch className="pointer-events-none absolute top-2 left-2 size-4 text-muted-foreground" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search entities by name"
                 aria-label="Search entities"
-                className="pl-7"
+                className="pl-8"
               />
               {hits.length > 0 && (
-                <ul className="absolute z-20 mt-1 max-h-72 w-full overflow-y-auto rounded-md border bg-popover shadow-md">
+                <ul className="absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-md border bg-popover shadow-md">
                   {hits.map((n) => (
                     <li key={n.key}>
                       <button
                         type="button"
-                        className="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-left text-xs hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+                        className="flex w-full items-center justify-between gap-2 px-2 py-2 text-left text-xs hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
                         onClick={() => pick(n)}
                       >
                         <span className="truncate">{n.name}</span>
@@ -480,7 +480,7 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
               ))}
             </NativeSelect>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted-foreground">Kinds</span>
             {DEP_KINDS.map((k) => (
               <Button
@@ -505,7 +505,7 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
           )}
           {center && !current && <p className="text-xs text-muted-foreground">Reading…</p>}
           {current?.error && (
-            <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{current.error}</p>
+            <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{current.error}</p>
           )}
           {current?.value && centerNode && diagram && (
             <>
@@ -534,7 +534,7 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
                   <summary className="cursor-pointer text-muted-foreground">
                     All {current.value.nodes.length} entities in this graph
                   </summary>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div className="mt-2 flex flex-wrap gap-2">
                     {current.value.nodes.map((n) => (
                       <Button key={n.key} size="xs" variant="outline" onClick={() => pick(n)}>
                         {n.name}
@@ -546,7 +546,7 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
             </>
           )}
 
-          <section className="flex flex-col gap-2 rounded-xl border bg-card p-3.5">
+          <section className="flex flex-col gap-2 rounded-xl border bg-card p-4">
             <h3 className="text-xs font-medium">Who calls this service?</h3>
             {!center ? (
               <p className="text-xs text-muted-foreground">Pick an entity first.</p>
@@ -568,7 +568,7 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
             {callers?.error && <p className="text-xs text-destructive">{callers.error}</p>}
             {callers?.value && (
               callers.value.callers.length === 0 ? (
-                <p className="rounded-md border px-3 py-2 text-xs text-muted-foreground">
+                <p className="rounded-md border px-4 py-2 text-xs text-muted-foreground">
                   No script or mashup calls {callers.value.service} on {callers.value.entity.name}.
                 </p>
               ) : (
@@ -587,7 +587,7 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
           </section>
         </TabsContent>
 
-        <TabsContent value="unused" className="flex flex-col gap-3 pt-3">
+        <TabsContent value="unused" className="flex flex-col gap-4 pt-4">
           <div className="flex flex-wrap items-center gap-2">
             <NativeSelect value={unusedType} onChange={(e) => setUnusedType(e.target.value)} aria-label="Entity type">
               <NativeSelectOption value="All">All types</NativeSelectOption>
@@ -604,7 +604,7 @@ export function DepsExplorer({ envs }: { envs: string[] }) {
           </p>
           {unused?.key !== unusedKey && <p className="text-xs text-muted-foreground">Reading…</p>}
           {unused?.key === unusedKey && unused.error && (
-            <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{unused.error}</p>
+            <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{unused.error}</p>
           )}
           {unused?.key === unusedKey && unused.value && (
             <>

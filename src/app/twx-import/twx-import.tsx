@@ -279,7 +279,7 @@ export function TwxImport({ envs, workspaceRoot }: { envs: string[]; workspaceRo
   const count = (n: number) => `${n} ${n === 1 ? "entity" : "entities"}`
 
   return (
-    <div className="flex flex-col gap-5 p-8">
+    <div className="flex flex-col gap-6 p-8">
       <PageHeader
         title="TWX Import"
         description="Import entity XML from twx-entities into a ThingWorx server. The server's current versions are backed up first."
@@ -313,12 +313,12 @@ export function TwxImport({ envs, workspaceRoot }: { envs: string[]; workspaceRo
         </div>
         <div className="max-h-56 overflow-auto rounded-md border">
           {rows.list.length === 0 && (
-            <p className="p-3 text-xs text-muted-foreground">
+            <p className="p-4 text-xs text-muted-foreground">
               {available.length === 0 ? `No XML files under twx-entities/${env}.` : "No file matches."}
             </p>
           )}
           {rows.list.map((f) => (
-            <label key={f} className="flex cursor-pointer items-center gap-2 px-3 py-1 text-xs hover:bg-muted/50">
+            <label key={f} className="flex cursor-pointer items-center gap-2 px-4 py-2 text-xs hover:bg-muted/50">
               <Checkbox checked={picked.has(f)} onCheckedChange={(on) => setPicked((p) => toggle(p, f, on))} />
               <span className="truncate">{f.slice(env.length + 1)}</span>
             </label>
@@ -333,7 +333,7 @@ export function TwxImport({ envs, workspaceRoot }: { envs: string[]; workspaceRo
         </div>
       </section>
 
-      {error && <p className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-xs text-destructive">{error}</p>}
+      {error && <p className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-4 text-xs text-destructive">{error}</p>}
 
       {preview && (
         <section className="flex flex-col gap-2 rounded-xl border bg-card p-4">
@@ -362,7 +362,7 @@ export function TwxImport({ envs, workspaceRoot }: { envs: string[]; workspaceRo
               const canDiff = !item.error && (item.changed || !item.existsOnServer)
               return (
                 <div key={item.path}>
-                  <div className="flex items-center gap-2 px-3 py-1.5 text-xs">
+                  <div className="flex items-center gap-2 px-4 py-2 text-xs">
                     <Checkbox
                       checked={chosen.has(item.path)}
                       disabled={!!item.error}
@@ -370,18 +370,18 @@ export function TwxImport({ envs, workspaceRoot }: { envs: string[]; workspaceRo
                     />
                     <button
                       type="button"
-                      className={cn("flex min-w-0 flex-1 items-center gap-1 rounded text-left focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none", !canDiff && "cursor-default")}
+                      className={cn("flex min-w-0 flex-1 items-center gap-2 rounded text-left focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none", !canDiff && "cursor-default")}
                       onClick={() => canDiff && setExpanded((x) => toggle(x, item.path, !open))}
                     >
-                      {canDiff && (open ? <IconChevronDown className="size-3.5" /> : <IconChevronRight className="size-3.5" />)}
+                      {canDiff && (open ? <IconChevronDown className="size-4" /> : <IconChevronRight className="size-4" />)}
                       <span className="truncate font-medium">{item.name || item.path}</span>
                       {item.type && <span className="text-muted-foreground">{item.type}</span>}
                     </button>
                     <Badge variant={s.variant}>{s.label}</Badge>
                   </div>
-                  {item.error && <p className="px-3 pb-2 text-xs text-destructive">{item.error}</p>}
+                  {item.error && <p className="px-4 pb-2 text-xs text-destructive">{item.error}</p>}
                   {open && canDiff && (
-                    <div className="px-3 pb-3">
+                    <div className="px-4 pb-4">
                       <DiffView original={item.original} modified={item.modified} path={item.path} />
                     </div>
                   )}
@@ -393,7 +393,7 @@ export function TwxImport({ envs, workspaceRoot }: { envs: string[]; workspaceRo
       )}
 
       {busy === "import" && (
-        <section className="flex flex-col gap-1 rounded-xl border bg-card p-4 text-xs">
+        <section className="flex flex-col gap-2 rounded-xl border bg-card p-4 text-xs">
           <div className="flex items-center gap-2 font-medium">
             <Spinner /> Importing into {env}…
           </div>
@@ -408,7 +408,7 @@ export function TwxImport({ envs, workspaceRoot }: { envs: string[]; workspaceRo
           </h2>
           <div className="flex flex-col divide-y rounded-md border">
             {result.results.map((r) => (
-              <div key={r.path} className="flex items-start gap-2 px-3 py-1.5 text-xs">
+              <div key={r.path} className="flex items-start gap-2 px-4 py-2 text-xs">
                 <Badge variant={r.ok ? "secondary" : "destructive"}>{r.ok ? "Imported" : "Failed"}</Badge>
                 <div className="min-w-0 flex-1">
                   <p className="truncate">{r.path.split("/").pop()}</p>
@@ -436,7 +436,7 @@ export function TwxImport({ envs, workspaceRoot }: { envs: string[]; workspaceRo
         ) : (
           <div className="flex flex-col divide-y rounded-md border">
             {backups.map((b) => (
-              <div key={b.dir} className="flex items-center gap-2 px-3 py-1.5 text-xs">
+              <div key={b.dir} className="flex items-center gap-2 px-4 py-2 text-xs">
                 <span className="font-medium">{b.name}</span>
                 <span className="text-muted-foreground">{count(b.files)}</span>
                 <div className="ml-auto flex gap-2">
@@ -472,7 +472,7 @@ export function TwxImport({ envs, workspaceRoot }: { envs: string[]; workspaceRo
               The current server versions are backed up first.
             </AlertDialogDescription>
             {prod && (
-              <p className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive">
+              <p className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2 text-xs font-medium text-destructive">
                 <IconAlertTriangle className="size-4 shrink-0" />
                 {env} looks like a production environment. Changes take effect on a live server.
               </p>

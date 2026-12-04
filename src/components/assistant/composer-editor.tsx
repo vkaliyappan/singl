@@ -56,7 +56,7 @@ const MentionChip = Node.create({
         class:
           // Not truncate/overflow-hidden: that moves an inline-block's baseline to
           // its bottom edge. `!` beats ProseMirror's white-space:normal on atoms.
-          "mx-px inline-block cursor-grab rounded-md bg-primary/10 px-1.5 leading-normal font-medium whitespace-nowrap! text-primary active:cursor-grabbing",
+          "mx-px inline-block cursor-grab rounded-md bg-primary/10 px-2 leading-normal font-medium whitespace-nowrap! text-primary active:cursor-grabbing",
       }),
       `@${node.attrs.label}`,
     ];
@@ -137,7 +137,7 @@ export function useComposerEditor({
         "aria-label": "Message the assistant",
         "aria-multiline": "true",
         class:
-          "composer-editor selectable max-h-60 min-h-12 w-full overflow-y-auto px-4 pt-3.5 pb-1 text-[13px] leading-relaxed outline-none",
+          "composer-editor selectable max-h-60 min-h-12 w-full overflow-y-auto px-4 pt-4 pb-2 text-sm leading-6 outline-none",
       },
       handleKeyDown: (_view, e) => latest.current.onKeyDown(e),
       handlePaste: (_view, e) => latest.current.onPaste(e),

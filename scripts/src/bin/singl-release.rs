@@ -3,6 +3,7 @@
 //! Port of `scripts/release.mjs`.
 //!
 //!   pnpm release --bump bugfix --notes "What changed" [--debug] [--dir "<folder>"] [--skip-build]
+//!   pnpm release --edition wc --bump bugfix [--no-publish]
 //!
 //! Versions are major.minor.bugfix. --bump major|minor|bugfix raises the version in
 //! src-tauri/tauri.conf.json (and package.json) before building: major resets minor and
@@ -11,6 +12,17 @@
 //! --dir falls back to SINGL_UPDATE_DIR, then releases/ in the project.
 //! --debug: Smart App Control blocks the fresh build scripts a release build needs;
 //! a debug build reuses the ones `tauri dev` already ran.
+//! --notes falls back to SINGL_RELEASE_NOTES (the Build Editions page passes notes that way,
+//! so nothing has to survive cmd.exe quoting).
+//! --no-publish builds the installer and leaves it in target/<profile>/bundle/nsis.
+//!
+//! --edition <id> builds editions/<id>.json instead of the full app: its own productName,
+//! identifier and version (bumped in that file, not tauri.conf.json), only its modules
+//! (SINGL_MODULES / NEXT_PUBLIC_SINGL_MODULES at build time), published to its updateDir
+//! or releases/<id>. A different identifier lets it install beside the full app.
+//! `mcp:<name>` modules (e.g. `mcp:wc-mcp`) build that singl-core binary for the edition
+//! (its database is the edition's, via SINGL_APP_IDENTIFIER) and ship it next to the app's
+//! exe as a Tauri externalBin.
 
 use std::path::{Path, PathBuf};
 
@@ -26,6 +38,8 @@ struct Opts {
   notes: String,
   skip_build: bool,
   debug: bool,
+  edition: Option<String>,
+  no_publish: bool,
 }
 
 fn parse_opts() -> Opts {
@@ -44,12 +58,194 @@ fn parse_opts() -> Opts {
       "--notes" => o.notes = value("--notes"),
       "--skip-build" => o.skip_build = true,
       "--debug" => o.debug = true,
+      "--edition" => o.edition = Some(value("--edition")),
+      "--no-publish" => o.no_publish = true,
       // pnpm forwards a literal `--` when called as `pnpm release -- ...`.
       "--" => {}
       _ => fail(1, format!("Unknown option \"{arg}\".")),
     }
   }
+  if o.notes.is_empty() {
+    o.notes = std::env::var("SINGL_RELEASE_NOTES").unwrap_or_default();
+  }
   o
+}
+
+/// An edition file, editions/<id>.json (written by the Build Editions page).
+struct Edition {
+  id: String,
+  path: PathBuf,
+  name: String,
+  product_name: String,
+  identifier: String,
+  version: String,
+  modules: String,
+  /// singl-core MCP binaries to ship (`mcp:<name>` modules).
+  mcp_bins: Vec<String>,
+  update_dir: String,
+}
+
+fn valid_edition_id(id: &str) -> bool {
+  !id.is_empty()
+    && id.len() <= 40
+    && !id.starts_with('-')
+    && id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+}
+
+fn load_edition(root: &Path, id: &str) -> Edition {
+  if !valid_edition_id(id) {
+    fail(1, format!("Edition id \"{id}\" must be lowercase letters, digits and dashes."));
+  }
+  let path = root.join("editions").join(format!("{id}.json"));
+  let v: Value = std::fs::read_to_string(&path)
+    .ok()
+    .and_then(|t| serde_json::from_str(&t).ok())
+    .unwrap_or_else(|| fail(1, format!("Cannot read edition {}.", path.display())));
+  let text = |key: &str| v[key].as_str().map(str::trim).unwrap_or("").to_string();
+  let need = |key: &str| {
+    let s = text(key);
+    if s.is_empty() {
+      fail(1, format!("{} has no {key}.", path.display()));
+    }
+    s
+  };
+  let modules: Vec<&str> = v["modules"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
+  if modules.is_empty() {
+    fail(1, format!("{} selects no modules.", path.display()));
+  }
+  let mcp_bins: Vec<String> = modules
+    .iter()
+    .filter_map(|m| m.strip_prefix("mcp:"))
+    .inspect(|n| {
+      if !n.ends_with("-mcp") || !valid_edition_id(n) {
+        fail(1, format!("{} lists a bad MCP module \"mcp:{n}\".", path.display()));
+      }
+    })
+    .map(String::from)
+    .collect();
+  Edition {
+    mcp_bins,
+    id: id.to_string(),
+    name: text("name"),
+    product_name: need("productName"),
+    identifier: need("identifier"),
+    version: need("version"),
+    modules: modules.join(","),
+    update_dir: text("updateDir"),
+    path,
+  }
+}
+
+/// Values from the checkout's .env files that must never end up in what ships.
+fn secret_values(text: &str) -> Vec<(String, String)> {
+  text
+    .lines()
+    .filter(|l| !l.trim_start().starts_with('#'))
+    .filter_map(|l| l.split_once('='))
+    .map(|(k, v)| (k.trim().to_string(), v.trim().trim_matches(['"', '\'']).to_string()))
+    .filter(|(_, v)| v.len() >= 8 && !v.eq_ignore_ascii_case("true") && !v.eq_ignore_ascii_case("false"))
+    .collect()
+}
+
+fn files_under(dir: &Path, out: &mut Vec<PathBuf>) {
+  for entry in std::fs::read_dir(dir).into_iter().flatten().flatten() {
+    let p = entry.path();
+    if p.is_dir() {
+      files_under(&p, out);
+    } else {
+      out.push(p);
+    }
+  }
+}
+
+/// Fails the release if a value from .env / .env.local (app keys, private keys, database
+/// URLs) shows up in the web bundle (out/) or a built exe. Prints names only, never values.
+fn check_no_secrets(root: &Path, profile: &str) {
+  let mut secrets = Vec::new();
+  for name in [".env", ".env.local", ".env.production", ".env.production.local"] {
+    if let Ok(text) = std::fs::read_to_string(root.join(name)) {
+      secrets.extend(secret_values(&text));
+    }
+  }
+  if secrets.is_empty() {
+    return;
+  }
+  let mut files = Vec::new();
+  files_under(&root.join("out"), &mut files);
+  let bin = root.join("src-tauri").join("target").join(profile);
+  files.extend(
+    std::fs::read_dir(&bin)
+      .into_iter()
+      .flatten()
+      .flatten()
+      .map(|e| e.path())
+      .filter(|p| p.extension().is_some_and(|x| x == "exe")),
+  );
+  let mut leaks = Vec::new();
+  for file in &files {
+    let Ok(data) = std::fs::read(file) else { continue };
+    for (key, value) in &secrets {
+      let wide: Vec<u8> = value.encode_utf16().flat_map(u16::to_le_bytes).collect();
+      if contains(&data, value.as_bytes()) || contains(&data, &wide) {
+        leaks.push(format!("  {key} in {}", file.display()));
+      }
+    }
+  }
+  if !leaks.is_empty() {
+    fail(1, format!("Secret values from .env files are in the build; not publishing:
+{}", leaks.join("
+")));
+  }
+  println!("Checked {} built files: no .env secrets inside.", files.len());
+}
+
+fn contains(hay: &[u8], needle: &[u8]) -> bool {
+  !needle.is_empty() && hay.windows(needle.len()).any(|w| w == needle)
+}
+
+/// The host target triple (`rustc -vV`), which Tauri expects on externalBin files.
+fn host_triple() -> String {
+  let out = std::process::Command::new("rustc").arg("-vV").output().unwrap_or_else(|e| fail(1, format!("Cannot run rustc: {e}")));
+  String::from_utf8_lossy(&out.stdout)
+    .lines()
+    .find_map(|l| l.strip_prefix("host: "))
+    .map(|t| t.trim().to_string())
+    .unwrap_or_else(|| fail(1, "rustc -vV printed no host triple."))
+}
+
+/// Builds each MCP binary for the edition and stages it as
+/// `<dir>/<name>-<triple>.exe`. Returns the externalBin paths (no suffix).
+fn stage_mcp_bins(root: &Path, e: &Edition, debug: bool, dir: &Path) -> Vec<String> {
+  if e.mcp_bins.is_empty() {
+    return Vec::new();
+  }
+  let triple = host_triple();
+  std::fs::create_dir_all(dir).unwrap_or_else(|err| fail(1, format!("Cannot create {}: {err}", dir.display())));
+  let profile = if debug { "debug" } else { "release" };
+  let mut out = Vec::new();
+  for name in &e.mcp_bins {
+    println!("Building MCP server {name} for edition {}", e.id);
+    let mut cmd = std::process::Command::new("cargo");
+    cmd.args(["build", "--manifest-path", "src-tauri/Cargo.toml", "-p", "singl-core", "--bin", name]);
+    if !debug {
+      cmd.arg("--release");
+    }
+    let status = cmd
+      .current_dir(root)
+      .env("SINGL_MODULES", &e.modules)
+      .env("SINGL_APP_IDENTIFIER", &e.identifier)
+      .status()
+      .unwrap_or_else(|err| fail(1, format!("Cannot run cargo: {err}")));
+    if !status.success() {
+      fail(status.code().unwrap_or(1), format!("Building {name} failed."));
+    }
+    let ext = if cfg!(windows) { ".exe" } else { "" };
+    let built = root.join("src-tauri").join("target").join(profile).join(format!("{name}{ext}"));
+    let staged = dir.join(format!("{name}-{triple}{ext}"));
+    std::fs::copy(&built, &staged).unwrap_or_else(|err| fail(1, format!("Cannot copy {}: {err}", built.display())));
+    out.push(dir.join(name).display().to_string());
+  }
+  out
 }
 
 type Semver = (u64, u64, u64);
@@ -103,42 +299,96 @@ fn set_version(file: &Path, to: &str) {
 fn main() {
   let opts = parse_opts();
   let root = project_root().unwrap_or_else(|| fail(1, "Run from inside the singl checkout (no src-tauri/tauri.conf.json found)."));
-
-  // Defaults to releases/ in the project; point Settings → Updates at the same folder.
-  let dir = opts
-    .dir
-    .clone()
-    .or_else(|| std::env::var("SINGL_UPDATE_DIR").ok().filter(|s| !s.trim().is_empty()))
-    .map(PathBuf::from)
-    .map(|d| if d.is_absolute() { d } else { std::env::current_dir().unwrap_or_default().join(d) })
-    .unwrap_or_else(|| root.join("releases"));
-  std::fs::create_dir_all(&dir).unwrap_or_else(|e| fail(1, format!("Cannot create {}: {e}", dir.display())));
+  let edition = opts.edition.as_deref().map(|id| load_edition(&root, id));
 
   let conf_path = root.join("src-tauri").join("tauri.conf.json");
   let conf: Value = std::fs::read_to_string(&conf_path)
     .ok()
     .and_then(|t| serde_json::from_str(&t).ok())
     .unwrap_or_else(|| fail(1, format!("Cannot read {}.", conf_path.display())));
-  let product_name = conf["productName"].as_str().unwrap_or_else(|| fail(1, "tauri.conf.json has no productName.")).to_string();
-  let mut version = conf["version"].as_str().unwrap_or_else(|| fail(1, "tauri.conf.json has no version.")).to_string();
+  let base_name = conf["productName"].as_str().unwrap_or_else(|| fail(1, "tauri.conf.json has no productName.")).to_string();
+  let base_id = conf["identifier"].as_str().unwrap_or("").to_string();
+
+  let (product_name, mut version) = match &edition {
+    Some(e) => {
+      // The full app's identifier or name would overwrite its install and data.
+      if e.identifier == base_id || e.product_name.eq_ignore_ascii_case(&base_name) {
+        fail(1, format!("Edition \"{}\" must use its own productName and identifier, not the full app's.", e.id));
+      }
+      (e.product_name.clone(), e.version.clone())
+    }
+    None => (base_name, conf["version"].as_str().unwrap_or_else(|| fail(1, "tauri.conf.json has no version.")).to_string()),
+  };
+
+  // Defaults to releases/ (releases/<id> for an edition); point Settings → Updates at the same folder.
+  let dir = opts
+    .dir
+    .clone()
+    .or_else(|| edition.as_ref().map(|e| e.update_dir.clone()).filter(|s| !s.is_empty()))
+    .or_else(|| match edition {
+      None => std::env::var("SINGL_UPDATE_DIR").ok().filter(|s| !s.trim().is_empty()),
+      Some(_) => None,
+    })
+    .map(PathBuf::from)
+    .map(|d| if d.is_absolute() { d } else { std::env::current_dir().unwrap_or_default().join(d) })
+    .unwrap_or_else(|| match &edition {
+      Some(e) => root.join("releases").join(&e.id),
+      None => root.join("releases"),
+    });
 
   match next_version(&version, opts.bump.as_deref(), opts.version.as_deref()) {
     Err(msg) => fail(1, msg),
     Ok(None) => {}
     Ok(Some(next)) => {
-      set_version(&conf_path, &next);
-      set_version(&root.join("package.json"), &next);
+      match &edition {
+        Some(e) => set_version(&e.path, &next),
+        None => {
+          set_version(&conf_path, &next);
+          set_version(&root.join("package.json"), &next);
+        }
+      }
       println!("Version {version} -> {next}");
       version = next;
     }
   }
 
   if !opts.skip_build {
-    let mut args = vec!["tauri", "build", "--bundles", "nsis"];
+    let mut args: Vec<String> = ["tauri", "build", "--bundles", "nsis"].map(String::from).to_vec();
     if opts.debug {
-      args.push("--debug");
+      args.push("--debug".into());
     }
-    let status = pnpm(&args).current_dir(&root).status().unwrap_or_else(|e| fail(1, format!("Cannot run pnpm: {e}")));
+    if let Some(e) = &edition {
+      // Merged over tauri.conf.json by `tauri build --config`.
+      let overlay_dir = root.join("src-tauri").join("target").join("editions");
+      std::fs::create_dir_all(&overlay_dir).unwrap_or_else(|err| fail(1, format!("Cannot create {}: {err}", overlay_dir.display())));
+      let sidecars = stage_mcp_bins(&root, e, opts.debug, &overlay_dir.join(&e.id).join("bin"));
+      let overlay_path = overlay_dir.join(format!("{}.conf.json", e.id));
+      let mut overlay = json!({ "productName": e.product_name, "version": version, "identifier": e.identifier });
+      if !sidecars.is_empty() {
+        // Installed next to the app's exe as <name>.exe.
+        overlay["bundle"] = json!({ "externalBin": sidecars });
+      }
+      std::fs::write(&overlay_path, serde_json::to_string_pretty(&overlay).expect("overlay serializes"))
+        .unwrap_or_else(|err| fail(1, format!("Cannot write {}: {err}", overlay_path.display())));
+      args.push("--config".into());
+      args.push(overlay_path.display().to_string());
+    }
+    let refs: Vec<&str> = args.iter().map(String::as_str).collect();
+    let mut cmd = pnpm(&refs);
+    match &edition {
+      Some(e) => {
+        println!("Edition {} ({}): {}", e.id, e.product_name, e.modules);
+        cmd.env("SINGL_MODULES", &e.modules)
+          .env("SINGL_APP_IDENTIFIER", &e.identifier)
+          .env("NEXT_PUBLIC_SINGL_MODULES", &e.modules)
+          .env("NEXT_PUBLIC_SINGL_EDITION", if e.name.is_empty() { &e.id } else { &e.name });
+      }
+      None => {
+        // A full build: nothing left over from an edition build in this shell.
+        cmd.env_remove("SINGL_MODULES").env_remove("SINGL_APP_IDENTIFIER").env_remove("NEXT_PUBLIC_SINGL_MODULES").env_remove("NEXT_PUBLIC_SINGL_EDITION");
+      }
+    }
+    let status = cmd.current_dir(&root).status().unwrap_or_else(|e| fail(1, format!("Cannot run pnpm: {e}")));
     if !status.success() {
       std::process::exit(status.code().unwrap_or(1));
     }
@@ -146,11 +396,17 @@ fn main() {
 
   let installer = format!("{product_name}_{version}_x64-setup.exe");
   let profile = if opts.debug { "debug" } else { "release" };
+  check_no_secrets(&root, profile);
   let built = root.join("src-tauri").join("target").join(profile).join("bundle").join("nsis").join(&installer);
   if !built.is_file() {
     fail(1, format!("Installer not found: {}", built.display()));
   }
+  if opts.no_publish {
+    println!("Built {product_name} {version}: {}", built.display());
+    return;
+  }
 
+  std::fs::create_dir_all(&dir).unwrap_or_else(|e| fail(1, format!("Cannot create {}: {e}", dir.display())));
   // Installer first, manifest last, so a client never sees a version whose file is missing.
   std::fs::copy(&built, dir.join(&installer)).unwrap_or_else(|e| fail(1, format!("Cannot copy the installer: {e}")));
   let manifest = json!({ "version": version, "installer": installer, "notes": opts.notes, "publishedAt": iso_now() });
@@ -182,6 +438,27 @@ mod tests {
     assert!(next_version("1.2.3", None, Some("1.1.9")).is_err());
     assert!(next_version("1.2.3", None, Some("1.2")).is_err());
     assert!(next_version("1.2", Some("bugfix"), None).is_err());
+  }
+
+  #[test]
+  fn reads_secret_values() {
+    let v = secret_values("# c
+TWX_APP_KEY=\"abcd-1234-efgh\"
+FLAG=true
+SHORT=x
+");
+    assert_eq!(v, vec![("TWX_APP_KEY".to_string(), "abcd-1234-efgh".to_string())]);
+    assert!(contains(b"..abcd-1234-efgh..", b"abcd-1234-efgh"));
+  }
+
+  #[test]
+  fn edition_ids() {
+    assert!(valid_edition_id("wc"));
+    assert!(valid_edition_id("wc-2"));
+    assert!(!valid_edition_id(""));
+    assert!(!valid_edition_id("-wc"));
+    assert!(!valid_edition_id("WC"));
+    assert!(!valid_edition_id("../x"));
   }
 
   #[test]

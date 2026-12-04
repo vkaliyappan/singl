@@ -18,7 +18,7 @@ import { JsonView } from "./json-view";
 import { EXPRESSION_MIME } from "./schema-tree";
 
 /** Metrics for the plain textareas. The expression editor carries its own. */
-const EDITOR_TEXT = "px-2 py-1.5 font-mono text-[11px] leading-[1.5] whitespace-pre-wrap break-words";
+const EDITOR_TEXT = "px-2 py-2 font-mono text-xs leading-[1.5] whitespace-pre-wrap break-words";
 
 function typeName(value: unknown): string {
   if (value === undefined) return "undefined";
@@ -143,7 +143,7 @@ export function ExpressionField({
         type="button"
         onClick={() => setMode(mode)}
         className={cn(
-          "rounded-[5px] px-1.5 py-0.5 text-[10px] transition-colors",
+          "rounded-[5px] px-2 py-0 text-xs transition-colors",
           active
             ? "bg-background text-foreground shadow-sm"
             : "text-muted-foreground hover:text-foreground"
@@ -155,23 +155,23 @@ export function ExpressionField({
   };
 
   return (
-    <div className="flex flex-col gap-1" {...dropProps}>
+    <div className="flex flex-col gap-2" {...dropProps}>
       {/* Label row */}
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-2">
         <span
-          className={cn("truncate font-medium", compact ? "text-[10px]" : "text-[11px]")}
+          className={cn("truncate font-medium", compact ? "text-xs" : "text-xs")}
           title={param.name}
         >
           {label ?? param.name}
-          {required && !compact && <span className="ml-0.5 text-destructive">*</span>}
+          {required && !compact && <span className="ml-0 text-destructive">*</span>}
         </span>
         {!compact && (
-          <span className="shrink-0 font-mono text-[9px] text-muted-foreground uppercase">
+          <span className="shrink-0 font-mono text-xs text-muted-foreground uppercase">
             {param.baseType}
           </span>
         )}
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-2">
           {value !== "" && (
             <button
               type="button"
@@ -180,7 +180,7 @@ export function ExpressionField({
               title="Clear"
               className="text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
             >
-              <IconX className="size-3" />
+              <IconX className="size-4" />
             </button>
           )}
           <button
@@ -193,9 +193,9 @@ export function ExpressionField({
               helpOpen && "text-foreground"
             )}
           >
-            <IconHelpCircle className="size-3.5" />
+            <IconHelpCircle className="size-4" />
           </button>
-          <div className="flex items-center gap-0.5 rounded-md bg-muted p-0.5">
+          <div className="flex items-center gap-0 rounded-md bg-muted p-0">
             {tab("fixed", "Fixed")}
             {tab("expression", "Expression")}
           </div>
@@ -241,7 +241,7 @@ export function ExpressionField({
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-7 w-full rounded-md border border-input bg-input/20 px-2 text-[11px] dark:bg-input/30"
+          className="h-8 w-full rounded-md border border-input bg-input/20 px-2 text-xs dark:bg-input/30"
         >
           <option value="">—</option>
           <option value="true">true</option>
@@ -255,7 +255,7 @@ export function ExpressionField({
             list={suggestions?.length ? listId : undefined}
             onChange={(e) => onChange(e.target.value)}
             placeholder={defaultValue != null ? String(defaultValue) : "fixed value"}
-            className={cn("h-7 text-[11px]", dropping && "border-primary ring-2 ring-primary/30")}
+            className={cn("h-8 text-xs", dropping && "border-primary ring-2 ring-primary/30")}
           />
           {suggestions?.length ? (
             <datalist id={listId}>
@@ -269,24 +269,24 @@ export function ExpressionField({
 
       {/* Hint */}
       {param.description && !compact && (
-        <p className="text-[10px] leading-snug text-muted-foreground">{param.description}</p>
+        <p className="text-xs leading-snug text-muted-foreground">{param.description}</p>
       )}
 
       {helpOpen && (
-        <div className="rounded-md border bg-muted/40 p-1.5">
-          <p className="mb-1 text-[10px] text-muted-foreground">
+        <div className="rounded-md border bg-muted/40 p-2">
+          <p className="mb-2 text-xs text-muted-foreground">
             Click a snippet to insert it — or drag a field from the Input panel.
           </p>
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-0">
             {EXPRESSION_HELP.map((h) => (
               <button
                 key={h.snippet}
                 type="button"
                 onClick={() => insert(h.snippet)}
-                className="flex items-baseline gap-2 rounded px-1 py-0.5 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                className="flex items-baseline gap-2 rounded px-2 py-0 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
-                <code className="shrink-0 font-mono text-[10px]">{h.snippet}</code>
-                <span className="truncate text-[10px] text-muted-foreground">{h.hint}</span>
+                <code className="shrink-0 font-mono text-xs">{h.snippet}</code>
+                <span className="truncate text-xs text-muted-foreground">{h.hint}</span>
               </button>
             ))}
           </div>
@@ -301,7 +301,7 @@ export function ExpressionField({
             evaluated.error ? "border-destructive/50" : "border-border"
           )}
         >
-          <div className="flex items-center gap-1.5 border-b bg-muted/50 px-2 py-0.5 text-[9px] tracking-wide text-muted-foreground uppercase">
+          <div className="flex items-center gap-2 border-b bg-muted/50 px-2 py-0 text-xs tracking-wide text-muted-foreground uppercase">
             Result
             <span className="ml-auto truncate font-mono normal-case">
               {evaluated.error ? (
@@ -326,9 +326,9 @@ export function ExpressionField({
                 className="shrink-0 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
               >
                 {resultOpen ? (
-                  <IconChevronUp className="size-3" />
+                  <IconChevronUp className="size-4" />
                 ) : (
-                  <IconChevronDown className="size-3" />
+                  <IconChevronDown className="size-4" />
                 )}
               </button>
             )}
@@ -347,7 +347,7 @@ export function ExpressionField({
               // run with nowhere to break — a stringified object, usually — is cut.
               style={{ overflowWrap: "anywhere" }}
               className={cn(
-                "overflow-auto px-2 py-1 font-mono text-[11px] leading-[1.5] whitespace-pre-wrap",
+                "overflow-auto px-2 py-2 font-mono text-xs leading-[1.5] whitespace-pre-wrap",
                 resultOpen ? "max-h-96" : "max-h-32",
                 evaluated.error ? "text-destructive" : "text-foreground"
               )}
@@ -358,7 +358,7 @@ export function ExpressionField({
         </div>
       )}
 
-      {runError && <p className="text-[10px] text-destructive">Last run: {runError}</p>}
+      {runError && <p className="text-xs text-destructive">Last run: {runError}</p>}
     </div>
   );
 }

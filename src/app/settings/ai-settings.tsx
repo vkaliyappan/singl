@@ -100,18 +100,18 @@ function SectionCard({
 }) {
   return (
     <Card className="gap-0 py-0">
-      <CardHeader className="border-b px-3.5 py-2.5">
+      <CardHeader className="border-b px-4 py-2">
         <div className="flex items-center gap-2">
           <CardTitle className="text-xs font-semibold">{title}</CardTitle>
           {actions && <div className="ml-auto">{actions}</div>}
         </div>
         {description && (
-          <CardDescription className="text-[11px]">
+          <CardDescription className="text-xs">
             {description}
           </CardDescription>
         )}
       </CardHeader>
-      <CardContent className="space-y-3 p-3.5">{children}</CardContent>
+      <CardContent className="space-y-4 p-4">{children}</CardContent>
     </Card>
   );
 }
@@ -161,7 +161,7 @@ function KeyRow({
       />
       {has && (
         <Badge
-          variant="success" className="h-4 py-0 text-[10px] font-normal"
+          variant="success" className="h-4 py-0 text-xs font-normal"
         >
           Saved
         </Badge>
@@ -248,8 +248,8 @@ function ServerDialog({
             server name.
           </DialogDescription>
         </DialogHeader>
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="mcp-name" className="text-xs">
               Name
             </Label>
@@ -261,7 +261,7 @@ function ServerDialog({
             />
           </div>
           <div
-            className="flex gap-1.5"
+            className="flex gap-2"
             role="radiogroup"
             aria-label="Transport"
           >
@@ -281,7 +281,7 @@ function ServerDialog({
           </div>
           {mode === "stdio" ? (
             <>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor="mcp-cmd" className="text-xs">
                   Command
                 </Label>
@@ -293,7 +293,7 @@ function ServerDialog({
                   className="font-mono"
                 />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor="mcp-args" className="text-xs">
                   Arguments (one per line)
                 </Label>
@@ -305,7 +305,7 @@ function ServerDialog({
                   className="min-h-16 font-mono"
                 />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor="mcp-env" className="text-xs">
                   Environment (KEY=VALUE per line)
                 </Label>
@@ -320,7 +320,7 @@ function ServerDialog({
             </>
           ) : (
             <>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor="mcp-url" className="text-xs">
                   URL
                 </Label>
@@ -332,7 +332,7 @@ function ServerDialog({
                   className="font-mono"
                 />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-2">
                 <Label htmlFor="mcp-headers" className="text-xs">
                   Headers (Name=value per line)
                 </Label>
@@ -504,7 +504,7 @@ export function AiSettings() {
         <p className="text-xs text-destructive">{error}</p>
       ) : (
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Spinner className="size-3.5" /> Loading…
+          <Spinner className="size-4" /> Loading…
         </p>
       )
     );
@@ -579,9 +579,9 @@ export function AiSettings() {
   };
 
   return (
-    <div className="flex flex-col gap-3.5">
+    <div className="flex flex-col gap-4">
       {error && (
-        <p className="text-[11px] font-medium text-destructive">{error}</p>
+        <p className="text-xs font-medium text-destructive">{error}</p>
       )}
 
       <SectionCard
@@ -662,7 +662,7 @@ export function AiSettings() {
         title="Token saving"
         description="Every model call re-sends the tool list and the whole chat so far. These keep both small."
       >
-        <label className="flex items-center gap-3 text-xs">
+        <label className="flex items-center gap-4 text-xs">
           <Switch
             checked={!s.loadAllTools}
             onCheckedChange={(on) => void save({ loadAllTools: !on })}
@@ -704,7 +704,7 @@ export function AiSettings() {
         title="Approvals"
         description="Each message picks Ask, Auto or Read-only in the composer, separately for changes in singl (files, flows, presets) and for the ThingWorx server (running services and flows, uploads). In Ask mode, read tools run and destructive tools always ask."
       >
-        <label className="flex items-center gap-3 text-xs">
+        <label className="flex items-center gap-4 text-xs">
           <Switch
             checked={s.autoApproveWrites}
             onCheckedChange={(on) => void save({ autoApproveWrites: on })}
@@ -713,7 +713,7 @@ export function AiSettings() {
           In Ask mode, run write actions (changes that can be undone) without
           asking
         </label>
-        <label className="flex items-start gap-3 text-xs">
+        <label className="flex items-start gap-4 text-xs">
           <Switch
             checked={s.allowLocalTools}
             onCheckedChange={(on) => void save({ allowLocalTools: on })}
@@ -754,7 +754,7 @@ export function AiSettings() {
             message.
           </p>
         </div>
-        <div className="mt-3 space-y-2 text-xs">
+        <div className="mt-4 space-y-2 text-xs">
           <p className="font-medium">
             Outside MCP clients (Claude Desktop, other agents)
           </p>
@@ -764,7 +764,7 @@ export function AiSettings() {
               ["ai-external-server-mode", "ThingWorx server", "externalMcpServerMode"],
             ] as const
           ).map(([id, label, key]) => (
-            <div key={key} className="flex flex-wrap items-center gap-3">
+            <div key={key} className="flex flex-wrap items-center gap-4">
               <Label htmlFor={id} className="w-32 text-xs font-normal">
                 {label}
               </Label>
@@ -807,7 +807,7 @@ export function AiSettings() {
           )
         }
       >
-        <label className="flex items-center gap-3 text-xs">
+        <label className="flex items-center gap-4 text-xs">
           <Switch
             checked={s.mcpEnabled}
             onCheckedChange={(on) => void save({ mcpEnabled: on })}
@@ -838,7 +838,7 @@ export function AiSettings() {
           <>
             <div className="flex flex-wrap items-center gap-2">
               <Label className="w-24 text-xs">URL</Label>
-              <code className="selectable font-mono text-[11px]">
+              <code className="selectable font-mono text-xs">
                 {mcp.url ?? "not running"}
               </code>
               {mcp.url && (
@@ -854,7 +854,7 @@ export function AiSettings() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Label className="w-24 text-xs">Token</Label>
-              <code className="selectable min-w-0 flex-1 truncate font-mono text-[11px]">
+              <code className="selectable min-w-0 flex-1 truncate font-mono text-xs">
                 {showToken ? mcp.token : "•".repeat(24)}
               </code>
               <Button
@@ -881,9 +881,9 @@ export function AiSettings() {
                 <IconRefresh /> Regenerate
               </Button>
             </div>
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-1">
-                <span className="text-[11px] font-medium">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-medium">
                   Config (.mcp.json / Claude Desktop)
                 </span>
                 <Button
@@ -895,15 +895,15 @@ export function AiSettings() {
                   <IconCopy />
                 </Button>
               </div>
-              <pre className="selectable max-h-48 overflow-auto rounded-md border bg-muted/40 p-2 font-mono text-[11px]">
+              <pre className="selectable max-h-48 overflow-auto rounded-md border bg-muted/40 p-2 font-mono text-xs">
                 {showToken
                   ? mcp.configSnippet
                   : mcp.configSnippet.replaceAll(mcp.token, "••••••••")}
               </pre>
             </div>
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-1">
-                <span className="text-[11px] font-medium">Claude Code</span>
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-medium">Claude Code</span>
                 <Button
                   variant="ghost"
                   size="icon-xs"
@@ -913,12 +913,12 @@ export function AiSettings() {
                   <IconCopy />
                 </Button>
               </div>
-              <pre className="selectable overflow-auto rounded-md border bg-muted/40 p-2 font-mono text-[11px] whitespace-pre-wrap">
+              <pre className="selectable overflow-auto rounded-md border bg-muted/40 p-2 font-mono text-xs whitespace-pre-wrap">
                 {showToken
                   ? mcp.claudeCommand
                   : mcp.claudeCommand.replaceAll(mcp.token, "••••••••")}
               </pre>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Copy buttons always copy the real values, even while masked.
               </p>
             </div>
@@ -932,7 +932,7 @@ export function AiSettings() {
         title="MCP servers the assistant uses"
         description="Extra tools from other MCP servers. Project servers come from the workspace .mcp.json."
         actions={
-          <div className="flex gap-1">
+          <div className="flex gap-2">
             <Button
               variant="ghost"
               size="icon-xs"
@@ -963,7 +963,7 @@ export function AiSettings() {
           </div>
         }
       >
-        <label className="flex items-center gap-3 text-xs">
+        <label className="flex items-center gap-4 text-xs">
           <Switch
             checked={s.useProjectMcp}
             onCheckedChange={(on) => void save({ useProjectMcp: on })}
@@ -975,7 +975,7 @@ export function AiSettings() {
           <code className="font-mono">.vscode/mcp.json</code>)
         </label>
         {s.useProjectMcp && (
-          <div className="space-y-1">
+          <div className="space-y-2">
             <PathInput
               directory
               dialogTitle="Folder with the project MCP files"
@@ -991,14 +991,14 @@ export function AiSettings() {
                 void save({ projectMcpRoot: path });
               }}
             />
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Leave empty to use the workspace root. On a name clash the first
               file listed wins.
             </p>
           </div>
         )}
         {servers.length === 0 ? (
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             No servers configured.
           </p>
         ) : (
@@ -1016,47 +1016,47 @@ export function AiSettings() {
               return (
                 <li
                   key={`${st.source}:${st.name}`}
-                  className="flex items-center gap-2 px-3 py-2"
+                  className="flex items-center gap-2 px-4 py-2"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-medium">{st.name}</span>
                       <Badge
                         variant="outline"
-                        className="h-4 py-0 text-[10px] font-normal"
+                        className="h-4 py-0 text-xs font-normal"
                       >
                         {st.source}
                       </Badge>
                       <Badge
                         variant="secondary"
-                        className={`h-4 gap-1 py-0 text-[10px] font-normal ${STATE_CLS[state] ?? ""}`}
+                        className={`h-4 gap-2 py-0 text-xs font-normal ${STATE_CLS[state] ?? ""}`}
                       >
-                        {busy && <IconLoader2 className="size-2.5 animate-spin" />}
+                        {busy && <IconLoader2 className="size-4 animate-spin" />}
                         {busy ? "connecting…" : state}
                       </Badge>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {st.toolCount} tools
                       </span>
                     </div>
                     {st.error && !busy && !waiting && (
-                      <p className="mt-0.5 text-[10px] break-words text-destructive">
+                      <p className="mt-0 text-xs break-words text-destructive">
                         {st.error}
                       </p>
                     )}
                     {clientIdFor?.name === st.name && (
-                      <div className="mt-1.5 space-y-1">
-                        <p className="text-[10px] text-muted-foreground">
+                      <div className="mt-2 space-y-2">
+                        <p className="text-xs text-muted-foreground">
                           {clientIdFor.message}
                         </p>
-                        <div className="flex gap-1.5">
+                        <div className="flex gap-2">
                           <Input
-                            className="h-7 text-xs"
+                            className="h-8 text-xs"
                             placeholder="Client ID"
                             value={clientId}
                             onChange={(e) => setClientId(e.target.value)}
                           />
                           <Input
-                            className="h-7 text-xs"
+                            className="h-8 text-xs"
                             type="password"
                             placeholder="Client secret (if required)"
                             value={clientSecret}
@@ -1064,7 +1064,7 @@ export function AiSettings() {
                           />
                           <Button
                             size="sm"
-                            className="h-7"
+                            className="h-8"
                             disabled={!clientId.trim() || waiting}
                             onClick={() =>
                               signIn(st.name, clientId.trim(), clientSecret.trim())
@@ -1080,7 +1080,7 @@ export function AiSettings() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-6 gap-1 px-2 text-[10px]"
+                      className="h-6 gap-2 px-2 text-xs"
                       disabled={signingIn !== null}
                       title={
                         st.signedIn
@@ -1093,16 +1093,16 @@ export function AiSettings() {
                     >
                       {waiting ? (
                         <>
-                          <IconLoader2 className="size-3 animate-spin" />
+                          <IconLoader2 className="size-4 animate-spin" />
                           Waiting for browser…
                         </>
                       ) : st.signedIn ? (
                         <>
-                          <IconLogout className="size-3" /> Sign out
+                          <IconLogout className="size-4" /> Sign out
                         </>
                       ) : (
                         <>
-                          <IconLogin className="size-3" /> Sign in
+                          <IconLogin className="size-4" /> Sign in
                         </>
                       )}
                     </Button>
@@ -1179,27 +1179,27 @@ export function AiSettings() {
           type="button"
           aria-expanded={toolsOpen}
           onClick={() => setToolsOpen((o) => !o)}
-          className="flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-left focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+          className="flex items-center gap-2 rounded-lg px-4 py-2 text-left focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
         >
           <IconChevronRight
-            className={`size-3.5 transition-transform ${toolsOpen ? "rotate-90" : ""}`}
+            className={`size-4 transition-transform ${toolsOpen ? "rotate-90" : ""}`}
           />
           <span className="text-xs font-semibold">Tools</span>
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             {tools.length} available to the assistant
           </span>
         </button>
         {toolsOpen && (
           <ul className="max-h-96 divide-y overflow-y-auto border-t">
             {tools.map((t) => (
-              <li key={t.name} className="px-3.5 py-2">
+              <li key={t.name} className="px-4 py-2">
                 <div className="flex items-center gap-2">
-                  <code className="font-mono text-[11px] font-medium">
+                  <code className="font-mono text-xs font-medium">
                     {t.name}
                   </code>
                   <RiskBadge risk={t.risk} />
                 </div>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {t.description}
                 </p>
               </li>

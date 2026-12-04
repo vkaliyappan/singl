@@ -18,7 +18,7 @@ export function LevelBadge({ level }: { level: string }) {
   return (
     <span
       className={cn(
-        "inline-block w-12 rounded px-1.5 py-0.5 text-center text-xs font-semibold",
+        "inline-block w-12 rounded px-2 py-0 text-center text-xs font-semibold",
         LEVEL_STYLE[level] ?? "bg-muted text-muted-foreground",
       )}
     >
@@ -50,15 +50,15 @@ const COLUMNS: GridColumn<LogRow>[] = [
     key: "timestamp",
     label: "Time",
     kind: "date",
-    width: 220,
+    width: 224,
     render: (r) => <span className="tabular font-mono text-xs whitespace-nowrap text-muted-foreground">{time(r.timestamp)}</span>,
   },
   { key: "level", label: "Level", kind: "text", width: 112, value: (r) => r.level || "?", render: (r) => <LevelBadge level={r.level} /> },
   { key: "message", label: "Message", kind: "text", width: 520, maxWidthRem: 40, render: (r) => <span className="block truncate font-mono text-xs">{firstLine(r.message)}</span> },
   { key: "origin", label: "Origin", kind: "text", width: 200 },
-  { key: "thread", label: "Thread", kind: "text", width: 140, hidden: true },
-  { key: "user", label: "User", kind: "text", width: 110 },
-  { key: "instance", label: "Instance", kind: "text", width: 110, hidden: true },
+  { key: "thread", label: "Thread", kind: "text", width: 144, hidden: true },
+  { key: "user", label: "User", kind: "text", width: 112 },
+  { key: "instance", label: "Instance", kind: "text", width: 112, hidden: true },
 ]
 
 const firstLine = (m: string) => {
@@ -68,7 +68,7 @@ const firstLine = (m: string) => {
 
 function Detail({ r }: { r: LogRow }) {
   return (
-    <div className="flex items-start gap-2 px-3 py-2">
+    <div className="flex items-start gap-2 px-4 py-2">
       <pre
         className={cn(
           "min-w-0 flex-1 font-mono text-xs break-words whitespace-pre-wrap",
@@ -95,7 +95,7 @@ ${r.message.slice(0, 4000)}`,
         }
         className="shrink-0 rounded text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
       >
-        <IconMessagePlus className="size-3.5" />
+        <IconMessagePlus className="size-4" />
       </button>
       <button
         type="button"
@@ -103,7 +103,7 @@ ${r.message.slice(0, 4000)}`,
         onClick={() => copyRow(r)}
         className="shrink-0 rounded text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
       >
-        <IconCopy className="size-3.5" />
+        <IconCopy className="size-4" />
       </button>
     </div>
   )

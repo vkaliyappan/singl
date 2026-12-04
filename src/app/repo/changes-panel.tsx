@@ -39,7 +39,7 @@ const MonacoDiffEditor = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex items-center justify-center gap-2 h-full text-muted-foreground text-xs">
-        <Spinner className="size-3.5" /> Loading diff editor…
+        <Spinner className="size-4" /> Loading diff editor…
       </div>
     ),
   }
@@ -57,7 +57,7 @@ function StatusBadge({ status }: { status: ChangedFile["status"] }) {
     <span
       title={title}
       className={cn(
-        "text-[10px] shrink-0 size-4 flex items-center justify-center font-bold rounded border",
+        "text-xs shrink-0 size-4 flex items-center justify-center font-bold rounded border",
         className
       )}
     >
@@ -218,20 +218,20 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
         style={{ width: panelWidth }}
       >
         {/* Header */}
-        <div className="shrink-0 px-3 py-2 border-b flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
+        <div className="shrink-0 px-4 py-2 border-b flex items-center justify-between">
+          <div className="flex items-center gap-2">
             <IconGitCommit className="size-4 text-primary" />
             <span className="text-xs font-semibold uppercase tracking-wider text-foreground">
               Source Control
             </span>
             {status.files.length > 0 && (
-              <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4 font-mono font-bold">
+              <Badge variant="secondary" className="text-xs px-2 py-0 h-4 font-mono font-bold">
                 {status.files.length}
               </Badge>
             )}
           </div>
 
-          <div className="flex items-center gap-0.5">
+          <div className="flex items-center gap-0">
             <Button
               size="sm"
               variant="ghost"
@@ -241,7 +241,7 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
               title="Add to chat"
               aria-label="Add changed files to chat"
             >
-              <IconMessagePlus className="size-3.5" />
+              <IconMessagePlus className="size-4" />
             </Button>
             <Button
               size="sm"
@@ -251,35 +251,35 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
               className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
               title="Refresh changes"
             >
-              {status.loading ? <Spinner className="size-3" /> : <IconRefresh className="size-3.5" />}
+              {status.loading ? <Spinner className="size-4" /> : <IconRefresh className="size-4" />}
             </Button>
           </div>
         </div>
 
         {/* Status Summary Pills */}
         {status.files.length > 0 && (
-          <div className="shrink-0 px-3 py-1.5 border-b bg-muted/20 flex flex-wrap items-center gap-1.5 text-[11px]">
+          <div className="shrink-0 px-4 py-2 border-b bg-muted/20 flex flex-wrap items-center gap-2 text-xs">
             {modifiedCount > 0 && (
-              <span className="inline-flex items-center gap-1 text-warning font-medium">
-                <span className="size-1.5 rounded-full bg-warning" />
+              <span className="inline-flex items-center gap-2 text-warning font-medium">
+                <span className="size-2 rounded-full bg-warning" />
                 {modifiedCount} modified
               </span>
             )}
             {addedCount > 0 && (
-              <span className="inline-flex items-center gap-1 text-success font-medium">
-                <span className="size-1.5 rounded-full bg-success" />
+              <span className="inline-flex items-center gap-2 text-success font-medium">
+                <span className="size-2 rounded-full bg-success" />
                 {addedCount} added
               </span>
             )}
             {deletedCount > 0 && (
-              <span className="inline-flex items-center gap-1 text-destructive font-medium">
-                <span className="size-1.5 rounded-full bg-destructive" />
+              <span className="inline-flex items-center gap-2 text-destructive font-medium">
+                <span className="size-2 rounded-full bg-destructive" />
                 {deletedCount} deleted
               </span>
             )}
             {untrackedCount > 0 && (
-              <span className="inline-flex items-center gap-1 text-muted-foreground font-medium">
-                <span className="size-1.5 rounded-full bg-muted-foreground/60" />
+              <span className="inline-flex items-center gap-2 text-muted-foreground font-medium">
+                <span className="size-2 rounded-full bg-muted-foreground/60" />
                 {untrackedCount} untracked
               </span>
             )}
@@ -290,12 +290,12 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
         {status.files.length > 5 && (
           <div className="shrink-0 p-2 border-b bg-background">
             <div className="relative">
-              <IconSearch className="size-3 absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <IconSearch className="size-4 absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
                 placeholder="Filter changed files..."
-                className="h-7 text-xs pl-7"
+                className="h-8 text-xs pl-8"
               />
             </div>
           </div>
@@ -304,18 +304,18 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
         {/* Changed Files List */}
         <div className="flex-1 overflow-y-auto">
           {status.error ? (
-            <div className="p-3 text-xs text-destructive flex items-start gap-2">
-              <IconInfoCircle className="size-4 shrink-0 mt-0.5" />
+            <div className="p-4 text-xs text-destructive flex items-start gap-2">
+              <IconInfoCircle className="size-4 shrink-0 mt-0" />
               <span>{status.error}</span>
             </div>
           ) : status.files.length === 0 && !status.loading ? (
             <div className="flex flex-col items-center justify-center h-full gap-2 text-muted-foreground py-8">
               <IconFileDiff className="size-8 opacity-20" />
               <p className="text-xs font-medium">Working tree clean</p>
-              <p className="text-[11px] text-muted-foreground/60">No uncommitted changes detected</p>
+              <p className="text-xs text-muted-foreground/60">No uncommitted changes detected</p>
             </div>
           ) : (
-            <div className="py-1">
+            <div className="py-2">
               {filteredFiles.map((f) => {
                 const fileName = f.path.split("/").pop() ?? f.path;
                 const dirPath = f.path.includes("/") ? f.path.substring(0, f.path.lastIndexOf("/")) : "";
@@ -326,18 +326,18 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
                     key={f.path}
                     onClick={() => handleFileClick(f.path)}
                     className={cn(
-                      "w-full flex items-center gap-2 px-3 py-1.5 text-xs text-left transition-colors cursor-pointer group",
+                      "w-full flex items-center gap-2 px-4 py-2 text-xs text-left transition-colors cursor-pointer group",
                       isSelected
                         ? "bg-primary/10 text-primary font-medium"
                         : "hover:bg-accent/40 text-foreground"
                     )}
                   >
                     <StatusBadge status={f.status} />
-                    <FileIcon name={fileName} className="size-3.5 shrink-0" />
+                    <FileIcon name={fileName} className="size-4 shrink-0" />
                     <div className="flex-1 min-w-0 font-mono">
                       <div className="truncate">{fileName}</div>
                       {dirPath && (
-                        <div className="text-[10px] text-muted-foreground/60 truncate -mt-0.5">
+                        <div className="text-xs text-muted-foreground/60 truncate mt-0">
                           {dirPath}
                         </div>
                       )}
@@ -365,26 +365,26 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
           <div className="flex flex-col items-center justify-center h-full text-muted-foreground gap-2">
             <IconFileDiff className="size-10 opacity-20" />
             <p className="text-xs font-medium">Select a file to inspect diff</p>
-            <p className="text-[11px] text-muted-foreground/60">
+            <p className="text-xs text-muted-foreground/60">
               View side-by-side or inline changes against HEAD
             </p>
           </div>
         ) : diffLoading ? (
           <div className="flex flex-col items-center justify-center h-full gap-2 text-muted-foreground">
-            <Spinner className="size-5" />
+            <Spinner className="size-6" />
             <span className="text-xs font-mono">Loading diff for {selectedFile}…</span>
           </div>
         ) : diffError ? (
           <div className="p-6">
             <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive">
               <p className="font-medium">Failed to compute diff</p>
-              <p className="mt-1 font-mono">{diffError}</p>
+              <p className="mt-2 font-mono">{diffError}</p>
             </div>
           </div>
         ) : diffContent ? (
           <>
             {/* Diff Header Bar */}
-            <div className="shrink-0 px-3 py-1.5 border-b bg-muted/20 flex items-center justify-between gap-2">
+            <div className="shrink-0 px-4 py-2 border-b bg-muted/20 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 {activeSelectedFileObj && <StatusBadge status={activeSelectedFileObj.status} />}
                 <span className="text-xs font-mono font-medium truncate text-foreground">
@@ -394,16 +394,16 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
                 <Tooltip>
                   <TooltipTrigger
                     onClick={handleCopyPath}
-                    className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                    className="p-2 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    {copiedPath ? <IconCheck className="size-3 text-success" /> : <IconCopy className="size-3" />}
+                    {copiedPath ? <IconCheck className="size-4 text-success" /> : <IconCopy className="size-4" />}
                   </TooltipTrigger>
                   <TooltipContent side="bottom">Copy file path</TooltipContent>
                 </Tooltip>
               </div>
 
               {/* View controls */}
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
                 <Button
                   size="xs"
                   variant="ghost"
@@ -412,27 +412,27 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
                   title="Add to chat"
                   aria-label="Add diff to chat"
                 >
-                  <IconMessagePlus className="size-3.5" />
+                  <IconMessagePlus className="size-4" />
                 </Button>
-                <div className="flex items-center rounded-md border bg-background p-0.5 shadow-2xs">
+                <div className="flex items-center rounded-md border bg-background p-0 shadow-2xs">
                   <Button
                     size="xs"
                     variant={sideBySide ? "secondary" : "ghost"}
                     onClick={() => setSideBySide(true)}
-                    className="h-6 text-[11px] px-2 gap-1"
+                    className="h-6 text-xs px-2 gap-2"
                     title="Side-by-side diff"
                   >
-                    <IconLayoutColumns className="size-3" />
+                    <IconLayoutColumns className="size-4" />
                     Split
                   </Button>
                   <Button
                     size="xs"
                     variant={!sideBySide ? "secondary" : "ghost"}
                     onClick={() => setSideBySide(false)}
-                    className="h-6 text-[11px] px-2 gap-1"
+                    className="h-6 text-xs px-2 gap-2"
                     title="Inline diff"
                   >
-                    <IconLayoutRows className="size-3" />
+                    <IconLayoutRows className="size-4" />
                     Unified
                   </Button>
                 </div>
@@ -444,7 +444,7 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
               <div className="flex flex-col items-center justify-center h-full gap-2 text-muted-foreground p-6">
                 <IconInfoCircle className="size-8 opacity-40 text-warning" />
                 <p className="text-xs font-semibold text-foreground">No textual content diff</p>
-                <p className="text-[11px] text-muted-foreground/80 text-center max-w-sm leading-relaxed">
+                <p className="text-xs text-muted-foreground/80 text-center max-w-sm leading-6">
                   The file differs only in file modes or line endings (CRLF vs LF).
                 </p>
               </div>
@@ -462,7 +462,7 @@ export function ChangesPanel({ slot, refreshTrigger }: { slot: RepoSlot; refresh
                     renderSideBySide: sideBySide,
                     minimap: { enabled: true },
                     scrollBeyondLastLine: false,
-                    fontSize: 13,
+                    fontSize: 12,
                     automaticLayout: true,
                     lineNumbers: "on",
                   }}

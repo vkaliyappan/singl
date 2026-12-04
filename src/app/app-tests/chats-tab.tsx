@@ -133,10 +133,10 @@ export function ChatsTab({
   const t = transcript?.id === activeId ? transcript : null
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b px-3 py-1.5">
+      <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2">
         <div className="relative">
-          <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input className="h-6 w-48 pl-7 text-xs" placeholder="Search case, title, reason" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input className="h-6 w-48 pl-8 text-xs" placeholder="Search case, title, reason" value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
         <NativeSelect size="sm" className="w-32" value={scope} onChange={(e) => setScope(e.target.value as "suite" | "all")} aria-label="Suite">
           <NativeSelectOption value="suite">This suite</NativeSelectOption>
@@ -166,7 +166,7 @@ export function ChatsTab({
       ) : (
         <div className="grid min-h-0 flex-1 grid-cols-[20rem_1fr]">
           <div className="flex min-h-0 flex-col border-r">
-            <div className="flex items-center gap-2 border-b px-2.5 py-1.5 text-xs">
+            <div className="flex items-center gap-2 border-b px-2 py-2 text-xs">
               <Checkbox
                 checked={allChecked}
                 onCheckedChange={(on) => setChecked(on ? new Set(shown.map((c) => c.chatId)) : new Set())}
@@ -185,14 +185,14 @@ export function ChatsTab({
                 <IconTrash /> Delete
               </Button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
+            <div className="min-h-0 flex-1 overflow-y-auto p-2">
               {shown.length === 0 && <p className="p-4 text-center text-xs text-muted-foreground">No chats match the filters.</p>}
               {shown.map((c) => (
                 <div
                   key={c.chatId}
-                  className={cn("group mb-0.5 flex items-start gap-2 rounded-md px-2 py-1.5 hover:bg-muted", c.chatId === activeId && "bg-muted")}
+                  className={cn("group mb-0 flex items-start gap-2 rounded-md px-2 py-2 hover:bg-muted", c.chatId === activeId && "bg-muted")}
                 >
-                  <Checkbox className="mt-0.5" checked={checked.has(c.chatId)} onCheckedChange={(on) => toggle(c.chatId, !!on)} aria-label="Select chat" />
+                  <Checkbox className="mt-0" checked={checked.has(c.chatId)} onCheckedChange={(on) => toggle(c.chatId, !!on)} aria-label="Select chat" />
                   <button
                     type="button"
                     onClick={() => onPick(c.chatId)}
@@ -202,7 +202,7 @@ export function ChatsTab({
                       <span className="truncate font-medium">{c.caseTitle || c.title}</span>
                       {c.status && <CaseStatusChip status={c.status} />}
                     </span>
-                    <span className="block truncate text-[11px] text-muted-foreground">
+                    <span className="block truncate text-xs text-muted-foreground">
                       {formatMs(c.runStartedAt ?? c.createdAt)}
                       {scope === "all" && ` · ${c.suiteName || "No suite"}`} · {c.messageCount} msgs
                     </span>
@@ -212,9 +212,9 @@ export function ChatsTab({
                     title="Delete this chat"
                     disabled={deleting}
                     onClick={() => remove([c.chatId])}
-                    className="invisible mt-0.5 rounded-sm text-muted-foreground group-hover:visible hover:text-destructive focus-visible:visible focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
+                    className="invisible mt-0 rounded-sm text-muted-foreground group-hover:visible hover:text-destructive focus-visible:visible focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-none"
                   >
-                    <IconTrash className="size-3.5" />
+                    <IconTrash className="size-4" />
                   </button>
                 </div>
               ))}
@@ -223,17 +223,17 @@ export function ChatsTab({
 
           <div className="flex min-h-0 flex-col">
             {current && (
-              <div className="flex flex-wrap items-center gap-2 border-b px-3 py-1.5 text-xs">
+              <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2 text-xs">
                 <span className="min-w-0 flex-1 truncate font-medium">{current.caseTitle || current.title}</span>
                 {current.status && <CaseStatusChip status={current.status} />}
-                <span className="text-[11px] text-muted-foreground">{duration(current.durationMs)}</span>
+                <span className="text-xs text-muted-foreground">{duration(current.durationMs)}</span>
                 <Button size="xs" variant="outline" onClick={() => onOpenInAssistant(current.chatId)}>
                   <IconExternalLink /> Open in Assistant
                 </Button>
               </div>
             )}
-            {current?.reason && <p className="border-b px-3 py-1.5 text-xs text-muted-foreground">{current.reason}</p>}
-            <div className="min-h-0 flex-1 overflow-y-auto p-3">
+            {current?.reason && <p className="border-b px-4 py-2 text-xs text-muted-foreground">{current.reason}</p>}
+            <div className="min-h-0 flex-1 overflow-y-auto p-4">
               {activeId && !t && <Spinner />}
               {t && (
                 <MessageList messages={t.messages} streaming="" running={false} runningProvider={null} liveCalls={{}} />

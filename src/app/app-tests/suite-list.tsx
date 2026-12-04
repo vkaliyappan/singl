@@ -38,18 +38,18 @@ export function SuiteList({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-col gap-1.5 border-b p-2">
+      <div className="flex flex-col gap-2 border-b p-2">
         <Button size="sm" onClick={onNew}>
           <IconPlus /> New suite
         </Button>
         <div className="relative">
-          <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input className="h-7 pl-7 text-xs" placeholder="Search suites" value={q} onChange={(e) => setQ(e.target.value)} />
+          <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input className="h-8 pl-8 text-xs" placeholder="Search suites" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
+      <div className="min-h-0 flex-1 overflow-y-auto p-2">
         {unsaved && (
-          <div className="mb-0.5 rounded-md bg-muted px-2 py-1.5 text-xs font-medium">
+          <div className="mb-0 rounded-md bg-muted px-2 py-2 text-xs font-medium">
             New suite <span className="font-normal text-muted-foreground">(not created)</span>
           </div>
         )}
@@ -59,23 +59,23 @@ export function SuiteList({
           return (
             <div
               key={s.id}
-              className={cn("group relative mb-0.5 rounded-md hover:bg-muted", active && "bg-muted")}
+              className={cn("group relative mb-0 rounded-md hover:bg-muted", active && "bg-muted")}
             >
-              <button type="button" onClick={() => onPick(s.id)} className="block w-full min-w-0 px-2 py-1.5 text-left text-xs">
+              <button type="button" onClick={() => onPick(s.id)} className="block w-full min-w-0 px-2 py-2 text-left text-xs">
                 <span className={cn("block truncate pr-12", active && "font-medium")}>{s.name || "Untitled suite"}</span>
-                <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                <span className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span className="truncate">{s.envId || "no environment"}</span>
                   <span>·</span>
                   <span className="whitespace-nowrap">{s.caseCount} cases</span>
                 </span>
                 {st && st.total > 0 && (
-                  <span className="mt-0.5 flex items-center gap-1.5 text-[11px]">
+                  <span className="mt-0 flex items-center gap-2 text-xs">
                     <span className="text-success">{st.passed} passed</span>
                     {st.failed > 0 && <span className="text-destructive">{st.failed} failed</span>}
                   </span>
                 )}
               </button>
-              <div className="absolute top-1 right-1 hidden group-hover:flex">
+              <div className="absolute top-2 right-2 hidden group-hover:flex">
                 <Button variant="ghost" size="icon-xs" title="Duplicate" disabled={disabled} onClick={() => onDuplicate(s.id)}>
                   <IconCopy />
                 </Button>

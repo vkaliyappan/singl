@@ -75,7 +75,7 @@ function Editor({
     </NativeSelect>
   )
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <Field label="Name">
         <Input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
       </Field>
@@ -103,9 +103,9 @@ function Editor({
         </Field>
       )}
       {repeat.type === "weekly" && (
-        <div className="flex flex-wrap gap-x-3 gap-y-1">
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
           {DAY_NAMES.map((name, d) => (
-            <label key={d} className="flex items-center gap-1.5 text-xs">
+            <label key={d} className="flex items-center gap-2 text-xs">
               <Checkbox
                 checked={repeat.days.includes(d)}
                 onCheckedChange={(on) =>
@@ -166,7 +166,7 @@ function Editor({
               }
             />
           </Field>
-          <label className="flex items-center gap-1.5 text-xs">
+          <label className="flex items-center gap-2 text-xs">
             <Checkbox checked={target.compareXml} onCheckedChange={(on) => setDraft({ ...draft, target: { ...target, compareXml: !!on } })} />
             Compare exported XML
           </label>
@@ -279,12 +279,12 @@ export function SchedulesTab({ envs }: { envs: string[] }) {
       key: "enabled",
       label: "On",
       kind: "boolean",
-      width: 70,
+      width: 72,
       render: (s) => <Switch size="sm" checked={s.enabled} onCheckedChange={(on) => toggle(s, on)} aria-label={`Enable ${s.name}`} />,
     },
     { key: "name", label: "Name", kind: "text", width: 200, render: (s) => <span className="font-medium">{s.name}</span> },
-    { key: "repeat", label: "Repeat", kind: "text", width: 180, value: (s) => describeRepeat(s.repeat) },
-    { key: "target", label: "Task", kind: "text", width: 220, value: (s) => describeTarget(s.target, suites, flows) },
+    { key: "repeat", label: "Repeat", kind: "text", width: 176, value: (s) => describeRepeat(s.repeat) },
+    { key: "target", label: "Task", kind: "text", width: 224, value: (s) => describeTarget(s.target, suites, flows) },
     {
       key: "lastRunAt",
       label: "Last run",
@@ -297,16 +297,16 @@ export function SchedulesTab({ envs }: { envs: string[] }) {
             <StatusPill status={s.lastStatus} />
             <span className="text-muted-foreground">{formatTime(s.lastRunAt)}</span>
           </div>
-          {s.lastMessage && <p className="mt-1 max-w-xs break-words text-muted-foreground">{s.lastMessage}</p>}
+          {s.lastMessage && <p className="mt-2 max-w-xs break-words text-muted-foreground">{s.lastMessage}</p>}
         </div>
       ),
     },
-    { key: "lastStatus", label: "Last status", kind: "text", width: 100, hidden: true, value: (s) => s.lastStatus ?? "" },
+    { key: "lastStatus", label: "Last status", kind: "text", width: 96, hidden: true, value: (s) => s.lastStatus ?? "" },
     {
       key: "nextRunAt",
       label: "Next run",
       kind: "date",
-      width: 170,
+      width: 168,
       value: (s) => (s.enabled ? s.nextRunAt : null),
       render: (s) => (s.enabled ? formatTime(s.nextRunAt) : "—"),
     },
@@ -316,7 +316,7 @@ export function SchedulesTab({ envs }: { envs: string[] }) {
       kind: "none",
       width: 120,
       render: (s) => (
-        <div className="flex gap-1">
+        <div className="flex gap-2">
           <Button variant="ghost" size="icon-sm" onClick={() => runNow(s)} disabled={busy === s.id} aria-label="Run now">
             {busy === s.id ? <IconLoader2 className="animate-spin" /> : <IconPlayerPlay />}
           </Button>
@@ -339,8 +339,8 @@ export function SchedulesTab({ envs }: { envs: string[] }) {
   if (!schedules) return error ? <ErrorNote message={error} /> : <Spinner />
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-4">
         <Button size="sm" onClick={() => setDraft(blank())}>
           <IconPlus /> New schedule
         </Button>
@@ -350,7 +350,7 @@ export function SchedulesTab({ envs }: { envs: string[] }) {
       </div>
       <ErrorNote message={draft ? "" : error} />
       {schedules.length === 0 ? (
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">No schedules yet.</p>
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">No schedules yet.</p>
       ) : (
         <DataGrid
           id="automation-schedules"

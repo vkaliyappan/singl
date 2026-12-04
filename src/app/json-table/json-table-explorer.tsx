@@ -59,12 +59,12 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full items-center justify-center gap-2 text-xs text-muted-foreground">
-      <Spinner className="size-3.5" /> Loading editor…
+      <Spinner className="size-4" /> Loading editor…
     </div>
   ),
 });
 
-// The adapter's preset is sized for a page-level table — text-sm type and h-9
+// The adapter's preset is sized for a page-level table — text-sm type and h-10
 // controls — while every surface in this app runs a notch smaller. Each entry
 // appends to the preset rather than replacing it (the adapter merges this map
 // key by key, so a bare string would drop the part's styling wholesale), and
@@ -75,22 +75,22 @@ const CLASS_NAMES = {
     // The resizable panel already draws the frame around this.
     "flex h-full min-h-0 flex-col rounded-none border-0 shadow-none"
   ),
-  toolbar: cn(shadcnClassNames.toolbar, "gap-1.5 p-2"),
+  toolbar: cn(shadcnClassNames.toolbar, "gap-2 p-2"),
   searchField: cn(shadcnClassNames.searchField, "h-8 px-2"),
   search: cn(shadcnClassNames.search, "text-xs"),
   filtersButton: cn(shadcnClassNames.filtersButton, "h-8 px-2 text-xs"),
   columnMenuButton: cn(shadcnClassNames.columnMenuButton, "h-8 px-2 text-xs"),
   table: cn(shadcnClassNames.table, "text-xs"),
   footer: cn(shadcnClassNames.footer, "p-2 text-xs"),
-  pageNumber: cn(shadcnClassNames.pageNumber, "h-7 min-w-7 text-xs"),
-  rowsPerPage: cn(shadcnClassNames.rowsPerPage, "h-7 text-xs"),
+  pageNumber: cn(shadcnClassNames.pageNumber, "h-8 min-w-8 text-xs"),
+  rowsPerPage: cn(shadcnClassNames.rowsPerPage, "h-8 text-xs"),
   empty: cn(shadcnClassNames.empty, "py-8 text-xs"),
   filterHeaderMenu: cn(shadcnClassNames.filterHeaderMenu, "text-xs"),
-  filterChecklistSearch: cn(shadcnClassNames.filterChecklistSearch, "h-7 text-xs"),
-  filterCheckbox: cn(shadcnClassNames.filterCheckbox, "px-2 py-0.5 text-[11px]"),
+  filterChecklistSearch: cn(shadcnClassNames.filterChecklistSearch, "h-8 text-xs"),
+  filterCheckbox: cn(shadcnClassNames.filterCheckbox, "px-2 py-0 text-xs"),
   columnMenuPanel: cn(shadcnClassNames.columnMenuPanel, "text-xs"),
   columnMenuLabel: cn(shadcnClassNames.columnMenuLabel, "text-xs"),
-  columnMenuSearch: cn(shadcnClassNames.columnMenuSearch, "h-7 text-xs"),
+  columnMenuSearch: cn(shadcnClassNames.columnMenuSearch, "h-8 text-xs"),
 };
 
 // Stateless factories, so one module-level array — a fresh one per render
@@ -214,7 +214,7 @@ export function JsonTableExplorer() {
         header: "#",
         accessor: (row) => <span className="text-muted-foreground">{row.id}</span>,
         formatValue: (row) => row.id,
-        width: 52,
+        width: 48,
         align: "end",
         lockPosition: true,
         lockVisibility: true,
@@ -222,9 +222,9 @@ export function JsonTableExplorer() {
       ...tableColumns.map<ColumnDef<GridRow>>((col) => ({
         key: col.name,
         header: (
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-2">
             {col.name}
-            <span className="text-[9px] font-normal uppercase text-muted-foreground/60">
+            <span className="text-xs font-normal uppercase text-muted-foreground/60">
               {col.baseType}
             </span>
           </span>
@@ -355,11 +355,11 @@ export function JsonTableExplorer() {
   return (
     <div className="flex flex-col h-full overflow-hidden bg-background">
       {/* ── Command bar ─────────────────────────────────────────────────────── */}
-      <header className="flex items-center justify-between gap-3 px-3 py-2 border-b bg-card shrink-0 flex-wrap">
+      <header className="flex items-center justify-between gap-4 px-4 py-2 border-b bg-card shrink-0 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <IconTable className="size-4 text-primary shrink-0" />
-            <span className="inline-flex items-center gap-1 font-semibold text-xs tracking-tight">JSON <IconArrowRight className="size-3" /> Table</span>
+            <span className="inline-flex items-center gap-2 font-semibold text-xs tracking-tight">JSON <IconArrowRight className="size-4" /> Table</span>
           </div>
 
           <Select
@@ -374,8 +374,8 @@ export function JsonTableExplorer() {
               {sources.map((s) => (
                 <SelectItem key={s.path} value={s.path}>
                   <span className="flex items-center gap-2">
-                    <span className="font-mono text-[11px]">{s.path}</span>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="font-mono text-xs">{s.path}</span>
+                    <span className="text-xs text-muted-foreground">
                       {s.kind === "infotable" ? "InfoTable" : s.kind} · {s.rows.length}
                     </span>
                   </span>
@@ -384,7 +384,7 @@ export function JsonTableExplorer() {
             </SelectContent>
           </Select>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <Switch id="flatten" checked={flatten} onCheckedChange={(v) => setFlatten(v === true)} />
             <Label htmlFor="flatten" className="text-xs text-muted-foreground">
               Flatten nested
@@ -392,13 +392,13 @@ export function JsonTableExplorer() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           {source && (
             <>
-              <Badge variant="secondary" className="h-6 rounded-full px-2 text-[10px] font-medium">
+              <Badge variant="secondary" className="h-6 rounded-full px-2 text-xs font-medium">
                 {source.kind === "infotable" ? "InfoTable" : source.kind}
               </Badge>
-              <Badge variant="outline" className="h-6 rounded-full px-2 text-[10px] font-medium">
+              <Badge variant="outline" className="h-6 rounded-full px-2 text-xs font-medium">
                 {rows.length} rows · {tableColumns.length} cols
               </Badge>
             </>
@@ -406,23 +406,23 @@ export function JsonTableExplorer() {
           <Button
             variant="outline"
             size="xs"
-            className="h-7 gap-1 text-xs"
+            className="h-8 gap-2 text-xs"
             onClick={downloadCsv}
             disabled={!rows.length}
           >
-            <IconDownload className="size-3.5" />
+            <IconDownload className="size-4" />
             CSV
           </Button>
           <Button
             variant="outline"
             size="xs"
-            className="h-7 w-7 p-0"
+            className="h-8 w-8 p-0"
             onClick={pinTable}
             disabled={!rows.length}
             title="Add to chat"
             aria-label="Add table to chat"
           >
-            <IconMessagePlus className="size-3.5" />
+            <IconMessagePlus className="size-4" />
           </Button>
         </div>
       </header>
@@ -430,8 +430,8 @@ export function JsonTableExplorer() {
       {/* ── Source | Table ──────────────────────────────────────────────────── */}
       <ResizablePanelGroup id="json-table" className="flex-1 min-h-0">
         <ResizablePanel id="source" defaultSize="32%" minSize="18%" className="flex flex-col min-w-0">
-          <div className="flex items-center gap-1.5 border-b bg-muted/20 px-2 py-1.5 shrink-0 flex-wrap">
-            <span className="text-[11px] font-semibold text-muted-foreground mr-auto">
+          <div className="flex items-center gap-2 border-b bg-muted/20 px-2 py-2 shrink-0 flex-wrap">
+            <span className="text-xs font-semibold text-muted-foreground mr-auto">
               JSON source
             </span>
             <input
@@ -448,39 +448,39 @@ export function JsonTableExplorer() {
             <Button
               variant="ghost"
               size="xs"
-              className="h-6 gap-1 text-[11px]"
+              className="h-6 gap-2 text-xs"
               onClick={() => fileInput.current?.click()}
             >
-              <IconUpload className="size-3.5" />
+              <IconUpload className="size-4" />
               File
             </Button>
             <Button
               variant="ghost"
               size="xs"
-              className="h-6 gap-1 text-[11px]"
+              className="h-6 gap-2 text-xs"
               onClick={pasteFromClipboard}
             >
-              <IconClipboard className="size-3.5" />
+              <IconClipboard className="size-4" />
               Paste
             </Button>
             <Button
               variant="ghost"
               size="xs"
-              className="h-6 gap-1 text-[11px]"
+              className="h-6 gap-2 text-xs"
               onClick={format}
               disabled={parsed.ok !== true}
             >
-              <IconBraces className="size-3.5" />
+              <IconBraces className="size-4" />
               Format
             </Button>
             <Button
               variant="ghost"
               size="xs"
-              className="h-6 gap-1 text-[11px]"
+              className="h-6 gap-2 text-xs"
               onClick={() => setText("")}
               disabled={!text}
             >
-              <IconTrash className="size-3.5" />
+              <IconTrash className="size-4" />
               Clear
             </Button>
             <Button
@@ -492,7 +492,7 @@ export function JsonTableExplorer() {
               title="Add to chat"
               aria-label="Add JSON source to chat"
             >
-              <IconMessagePlus className="size-3.5" />
+              <IconMessagePlus className="size-4" />
             </Button>
           </div>
 
@@ -535,7 +535,7 @@ export function JsonTableExplorer() {
 
           <div
             className={cn(
-              "flex items-start gap-1.5 border-t px-2 py-1.5 text-[11px] shrink-0",
+              "flex items-start gap-2 border-t px-2 py-2 text-xs shrink-0",
               parsed.ok === false
                 ? "bg-destructive/10 text-destructive"
                 : "bg-muted/20 text-muted-foreground"
@@ -543,12 +543,12 @@ export function JsonTableExplorer() {
           >
             {parsed.ok === false ? (
               <>
-                <IconAlertTriangle className="size-3.5 shrink-0 mt-px" />
+                <IconAlertTriangle className="size-4 shrink-0 mt-px" />
                 <span className="break-all">{parsed.error}</span>
               </>
             ) : parsed.ok === true ? (
               <>
-                <IconCheck className="size-3.5 shrink-0 mt-px text-success" />
+                <IconCheck className="size-4 shrink-0 mt-px text-success" />
                 <span>
                   Valid JSON · {sources.length} table{sources.length === 1 ? "" : "s"} found
                 </span>

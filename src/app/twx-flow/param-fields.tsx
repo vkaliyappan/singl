@@ -60,7 +60,7 @@ function typeLabel(entry: ParamEntry): string {
       : "STRING";
 }
 
-const control = "h-6 rounded-sm px-1.5 py-0 font-mono text-[10px] shadow-none";
+const control = "h-6 rounded-sm px-2 py-0 font-mono text-xs shadow-none";
 
 /**
  * The value of one parameter, drawn as the control its type calls for. Every
@@ -70,7 +70,7 @@ const control = "h-6 rounded-sm px-1.5 py-0 font-mono text-[10px] shadow-none";
 function ParamValue({ entry }: { entry: ParamEntry }) {
   if (entry.error) {
     return (
-      <p className="rounded-sm border border-destructive/40 bg-destructive/5 px-1.5 py-1 font-mono text-[10px] break-all text-destructive">
+      <p className="rounded-sm border border-destructive/40 bg-destructive/5 px-2 py-2 font-mono text-xs break-all text-destructive">
         {entry.error}
       </p>
     );
@@ -78,7 +78,7 @@ function ParamValue({ entry }: { entry: ParamEntry }) {
 
   if (!entry.sent) {
     return (
-      <p className="px-1.5 py-1 font-mono text-[10px] text-muted-foreground/70 italic">
+      <p className="px-2 py-2 font-mono text-xs text-muted-foreground/70 italic">
         not sent
       </p>
     );
@@ -87,9 +87,9 @@ function ParamValue({ entry }: { entry: ParamEntry }) {
   switch (widgetFor(entry)) {
     case "boolean":
       return (
-        <div className="flex h-6 items-center gap-1.5">
-          <Checkbox checked={entry.value === true} disabled aria-readonly className="size-3.5" />
-          <span className="font-mono text-[10px] text-muted-foreground">
+        <div className="flex h-6 items-center gap-2">
+          <Checkbox checked={entry.value === true} disabled aria-readonly className="size-4" />
+          <span className="font-mono text-xs text-muted-foreground">
             {String(entry.value)}
           </span>
         </div>
@@ -112,7 +112,7 @@ function ParamValue({ entry }: { entry: ParamEntry }) {
           readOnly
           value={text}
           rows={Math.min(6, text.split("\n").length + 1)}
-          className="resize-y rounded-sm px-1.5 py-1 font-mono text-[10px] shadow-none"
+          className="resize-y rounded-sm px-2 py-2 font-mono text-xs shadow-none"
         />
       );
     }
@@ -149,21 +149,21 @@ export function ParamFields({ entries }: { entries: ParamEntry[] }) {
       {entries.map((entry) => (
         <div
           key={entry.name}
-          className="grid grid-cols-[10rem_1fr] items-start gap-2 border-b px-2 py-1.5 last:border-b-0"
+          className="grid grid-cols-[10rem_1fr] items-start gap-2 border-b px-2 py-2 last:border-b-0"
         >
-          <div className="flex min-w-0 items-center gap-1 pt-1">
+          <div className="flex min-w-0 items-center gap-2 pt-2">
             <span
               title={entry.name}
-              className="truncate font-mono text-[10px] text-muted-foreground"
+              className="truncate font-mono text-xs text-muted-foreground"
             >
               {entry.name}
             </span>
             {entry.required && (
-              <span title="Required" className="shrink-0 text-[10px] text-destructive">
+              <span title="Required" className="shrink-0 text-xs text-destructive">
                 *
               </span>
             )}
-            <Badge variant="outline" className="ml-auto shrink-0 px-1 text-[8px] font-normal">
+            <Badge variant="outline" className="ml-auto shrink-0 px-2 text-xs font-normal">
               {typeLabel(entry)}
             </Badge>
           </div>

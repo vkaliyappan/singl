@@ -22,7 +22,7 @@ import {
   type ToolScope,
   type SubAgentSettings,
 } from "@/lib/assistant/api";
-import { emitAssistantChange } from "@/lib/assistant/changes";
+import { emitAssistantChange, emitTurnEnded } from "@/lib/assistant/changes";
 
 export type LiveCall = {
   callId: string;
@@ -292,6 +292,7 @@ export function useAssistantChat(opts: {
           break;
         case "turnEnded": {
           markRunning(e.chatId, false);
+          emitTurnEnded();
           const unread = e.unread ?? [];
           if (unread.length) {
             const choice = live.current.get(e.chatId)?.provider ?? lastChoice.current;

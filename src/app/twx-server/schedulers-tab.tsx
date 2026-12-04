@@ -127,7 +127,7 @@ export function SchedulersTab({ env }: { env: string }) {
       key: "schedule",
       label: "Schedule",
       kind: "text",
-      width: 260,
+      width: 256,
       truncate: false,
       value: (t) =>
         t.schedule ? describeCron(t.schedule) : t.intervalMs !== null ? describeInterval(t.intervalMs) : "No schedule set",
@@ -148,7 +148,7 @@ export function SchedulersTab({ env }: { env: string }) {
   ]
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">
           Things from the Scheduler and Timer templates. Disabling a Thing stops its runs until it is enabled again.

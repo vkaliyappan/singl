@@ -143,7 +143,7 @@ export function ExportPicker({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl gap-3">
+      <DialogContent className="sm:max-w-2xl gap-4">
         <DialogHeader>
           <DialogTitle>Export selected entities</DialogTitle>
           <DialogDescription className="text-xs">
@@ -154,13 +154,13 @@ export function ExportPicker({
 
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
-            <IconSearch className="absolute left-2 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+            <IconSearch className="absolute left-2 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name"
-              className="h-8 pl-7 text-xs"
+              className="h-8 pl-8 text-xs"
             />
           </div>
           <Select value={type} onValueChange={(v) => v && setType(v)}>
@@ -186,12 +186,12 @@ export function ExportPicker({
             disabled={loading}
             title="Reload the list from ThingWorx"
           >
-            <IconRefresh className={cn("size-3.5", loading && "animate-spin")} />
+            <IconRefresh className={cn("size-4", loading && "animate-spin")} />
           </Button>
         </div>
 
         <div className="rounded-md border">
-          <label className="flex items-center gap-2 border-b bg-muted/40 px-3 py-1.5 text-xs font-medium">
+          <label className="flex items-center gap-2 border-b bg-muted/40 px-4 py-2 text-xs font-medium">
             <Checkbox
               checked={allVisibleChecked}
               indeterminate={visibleSelected > 0 && !allVisibleChecked}
@@ -208,12 +208,12 @@ export function ExportPicker({
           <div className="h-80 overflow-y-auto">
             {loading && !entities ? (
               <div className="flex h-full items-center justify-center gap-2 text-xs text-muted-foreground">
-                <Spinner className="size-3.5" /> Loading entities from ThingWorx…
+                <Spinner className="size-4" /> Loading entities from ThingWorx…
               </div>
             ) : error ? (
-              <p className="p-3 text-xs text-destructive">{error}</p>
+              <p className="p-4 text-xs text-destructive">{error}</p>
             ) : !visible.length ? (
-              <p className="p-3 text-xs text-muted-foreground">No entities match.</p>
+              <p className="p-4 text-xs text-muted-foreground">No entities match.</p>
             ) : (
               <>
                 {visible.slice(0, MAX_ROWS).map((e) => {
@@ -221,20 +221,20 @@ export function ExportPicker({
                   return (
                     <label
                       key={k}
-                      className="flex items-center gap-2 px-3 py-1 text-xs hover:bg-muted/50 cursor-pointer"
+                      className="flex items-center gap-2 px-4 py-2 text-xs hover:bg-muted/50 cursor-pointer"
                     >
                       <Checkbox checked={selected.has(k)} onCheckedChange={(on) => toggle(e, !!on)} />
                       <span className="font-mono truncate" title={e.name}>
                         {e.name}
                       </span>
-                      <span className="ml-auto shrink-0 text-[10.5px] text-muted-foreground">
+                      <span className="ml-auto shrink-0 text-xs text-muted-foreground">
                         {multiProject ? `${e.project} · ${e.type}` : e.type}
                       </span>
                     </label>
                   );
                 })}
                 {visible.length > MAX_ROWS && (
-                  <p className="px-3 py-2 text-[11px] text-muted-foreground">
+                  <p className="px-4 py-2 text-xs text-muted-foreground">
                     Showing {MAX_ROWS} of {visible.length}. Search to narrow; &quot;Select all shown&quot;
                     still covers all {visible.length}.
                   </p>
@@ -249,7 +249,7 @@ export function ExportPicker({
             Cancel
           </Button>
           <Button size="sm" onClick={submit} disabled={!selected.size}>
-            <IconDownload className="size-3.5" />
+            <IconDownload className="size-4" />
             Export {selected.size || ""} selected
           </Button>
         </DialogFooter>

@@ -97,7 +97,7 @@ export function CopyButton({
       aria-label="Copy"
       title="Copy"
       className={cn(
-        "flex size-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+        "flex size-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
         className,
       )}
       onClick={() => {
@@ -108,9 +108,9 @@ export function CopyButton({
       }}
     >
       {done ? (
-        <IconCheck className="size-3" />
+        <IconCheck className="size-4" />
       ) : (
-        <IconCopy className="size-3" />
+        <IconCopy className="size-4" />
       )}
     </button>
   );
@@ -142,6 +142,51 @@ function entityFileRef(text: string): { href: string; name: string; line?: numbe
   return { href: `/twx-entities?${q}`, name, line: line ? Number(line) : undefined };
 }
 
+/**
+ * A link to a local file (`file:///C:/…/twx-entities/test/…/X.js`, or a bare
+ * `C:\…` path) → TWX Entities opening it. Files under the workspace's
+ * `twx-entities/<env>/` open exactly; other .js/.xml files by name.
+ */
+function localFileHref(href: string): string | null {
+  let path = href;
+  if (/^file:/i.test(path)) {
+    try {
+      path = decodeURIComponent(new URL(path).pathname);
+    } catch {
+      return null;
+    }
+  } else if (!/^(?:[a-z]:)?[\\/]/i.test(path)) return null;
+  path = path.replace(/\\/g, "/");
+  let line: string | undefined;
+  const at = /(?::(\d+)(?:[-–]\d+)?|#L(\d+)\S*)$/.exec(path);
+  if (at) {
+    line = at[1] ?? at[2];
+    path = path.slice(0, at.index);
+  }
+  const under = /\/twx-entities\/(.+)$/i.exec(path)?.[1];
+  const file = under && !under.split("/").includes("..") ? under : null;
+  const ref = file ? null : entityFileRef(path.split("/").pop() ?? "");
+  if (!file && !ref) return null;
+  const q = new URLSearchParams({ file: file ?? ref!.name });
+  if (line) q.set("line", line);
+  return `/twx-entities?${q}`;
+}
+
+/** An Azure DevOps wiki page link → the in-app Azure Wiki page that opens it. */
+function wikiPageHref(href: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return null;
+  }
+  if (!/\/_wiki\/wikis\//i.test(url.pathname)) return null;
+  const id = /\/_wiki\/wikis\/[^/]+\/(\d+)(?:\/|$)/i.exec(url.pathname)?.[1];
+  if (id && id !== "0") return `/azure-wiki?id=${id}`;
+  const path = url.searchParams.get("pagePath");
+  return path ? `/azure-wiki?page=${encodeURIComponent(path)}` : null;
+}
+
 const markdownComponents: Components = {
   pre({ children }) {
     const code = textOf(children).replace(/\n$/, "");
@@ -153,13 +198,21 @@ const markdownComponents: Components = {
     if (lang === "steps") return <StepsBlock source={code} />;
     if (lang === "props") return <PropsBlock source={code} />;
     if (lang === "diff" || lang === "patch") return <PatchView source={code} />;
+    // Named fences get a header with the language and an always-visible copy.
     return (
-      <div className="group/code relative my-2 overflow-hidden rounded-md border bg-muted/50">
-        <CopyButton
-          text={code}
-          className="absolute top-1 right-1 bg-background/80 opacity-0 transition-opacity group-hover/code:opacity-100 focus-visible:opacity-100"
-        />
-        <pre className="selectable overflow-x-auto p-2.5 font-mono text-[11px] leading-relaxed">
+      <div className="group/code relative my-2 overflow-hidden rounded-lg border bg-muted/50">
+        {lang ? (
+          <div className="flex h-8 items-center justify-between border-b bg-muted/40 pr-2 pl-2">
+            <span className="font-mono text-xs text-muted-foreground">{lang}</span>
+            <CopyButton text={code} />
+          </div>
+        ) : (
+          <CopyButton
+            text={code}
+            className="absolute top-2 right-2 bg-background/80 opacity-0 transition-opacity group-hover/code:opacity-100 focus-visible:opacity-100"
+          />
+        )}
+        <pre className="selectable overflow-x-auto p-2 font-mono text-xs leading-6">
           {children}
         </pre>
       </div>
@@ -174,7 +227,7 @@ const markdownComponents: Components = {
       );
     const code = (
       <code
-        className="rounded bg-muted px-1 py-0.5 font-mono text-[11px]"
+        className="rounded bg-muted px-2 py-0 font-mono text-xs"
         {...rest}
       >
         {children}
@@ -194,37 +247,37 @@ const markdownComponents: Components = {
     );
   },
   p: ({ children }) => (
-    <p className="my-1.5 first:mt-0 last:mb-0">{children}</p>
+    <p className="my-2 first:mt-0 last:mb-0">{children}</p>
   ),
   ul: ({ children }) => (
-    <ul className="my-1.5 list-disc space-y-0.5 pl-4">{children}</ul>
+    <ul className="my-2 list-disc space-y-0 pl-4">{children}</ul>
   ),
   ol: ({ children }) => (
-    <ol className="my-1.5 list-decimal space-y-0.5 pl-4">{children}</ol>
+    <ol className="my-2 list-decimal space-y-0 pl-4">{children}</ol>
   ),
   h1: ({ children }) => (
-    <h3 className="mt-3 mb-1 text-[13px] font-semibold">{children}</h3>
+    <h3 className="mt-4 mb-2 text-sm font-semibold">{children}</h3>
   ),
   h2: ({ children }) => (
-    <h3 className="mt-3 mb-1 text-[13px] font-semibold">{children}</h3>
+    <h3 className="mt-4 mb-2 text-sm font-semibold">{children}</h3>
   ),
   h3: ({ children }) => (
-    <h4 className="mt-2 mb-1 text-xs font-semibold">{children}</h4>
+    <h4 className="mt-2 mb-2 text-xs font-semibold">{children}</h4>
   ),
   h4: ({ children }) => (
-    <h5 className="mt-2 mb-1 text-xs font-medium">{children}</h5>
+    <h5 className="mt-2 mb-2 text-xs font-medium">{children}</h5>
   ),
   h5: ({ children }) => (
-    <h6 className="mt-2 mb-1 text-xs font-medium text-muted-foreground">
+    <h6 className="mt-2 mb-2 text-xs font-medium text-muted-foreground">
       {children}
     </h6>
   ),
   h6: ({ children }) => (
-    <h6 className="mt-2 mb-1 text-[11px] font-medium text-muted-foreground uppercase">
+    <h6 className="mt-2 mb-2 text-xs font-medium text-muted-foreground uppercase">
       {children}
     </h6>
   ),
-  hr: () => <hr className="my-3 border-border" />,
+  hr: () => <hr className="my-4 border-border" />,
   img: ({ src, alt }) =>
     typeof src === "string" ? (
       // eslint-disable-next-line @next/next/no-img-element
@@ -240,7 +293,7 @@ const markdownComponents: Components = {
         type="checkbox"
         checked={!!checked}
         readOnly
-        className="mr-1.5 size-3 translate-y-px accent-primary"
+        className="mr-2 size-4 translate-y-px accent-primary"
       />
     ) : null,
   aside: ({ children, ...rest }) => {
@@ -262,6 +315,22 @@ const markdownComponents: Components = {
       <span className={MENTION_BADGE}>{children}</span>
     ) : href?.startsWith("twx:") ? (
       <EntityChip href={href}>{children}</EntityChip>
+    ) : href && localFileHref(href) ? (
+      <Link
+        href={localFileHref(href)!}
+        title="Open in TWX Entities"
+        className="text-primary underline underline-offset-2"
+      >
+        {children}
+      </Link>
+    ) : href && wikiPageHref(href) ? (
+      <Link
+        href={wikiPageHref(href)!}
+        title="Open in Azure Wiki"
+        className="text-primary underline underline-offset-2"
+      >
+        {children}
+      </Link>
     ) : (
     <a
       href={href}
@@ -273,7 +342,7 @@ const markdownComponents: Components = {
     </a>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="my-1.5 border-l-2 pl-2.5 text-muted-foreground">
+    <blockquote className="my-2 border-l-2 pl-2 text-muted-foreground">
       {children}
     </blockquote>
   ),
@@ -284,13 +353,13 @@ const markdownComponents: Components = {
   th: ({ children, style }) => (
     <th
       style={style}
-      className="border-b bg-muted/60 px-2 py-1 text-left font-medium whitespace-nowrap"
+      className="border-b bg-muted/60 px-2 py-2 text-left font-medium whitespace-nowrap"
     >
       {children}
     </th>
   ),
   td: ({ children, style }) => (
-    <td style={style} className="border-t px-2 py-1 align-top tabular-nums">
+    <td style={style} className="border-t px-2 py-2 align-top tabular-nums">
       {children}
     </td>
   ),
@@ -346,23 +415,23 @@ function MdTable({ children }: { children: React.ReactNode }) {
   });
 
   return (
-    <div className="group/table relative my-2 overflow-hidden rounded-md border">
+    <div className="group/table relative my-2 overflow-hidden rounded-lg border">
       {big && (
-        <div className="flex items-center gap-2 border-b bg-muted/30 px-2 py-1">
+        <div className="flex items-center gap-2 border-b bg-muted/30 px-2 py-2">
           <input
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
             placeholder="Filter rows…"
             aria-label="Filter table rows"
-            className="h-5 w-32 rounded border bg-background px-1.5 text-[10.5px] outline-none focus:border-ring"
+            className="h-6 w-32 rounded border bg-background px-2 text-xs outline-none focus:border-ring"
           />
-          <span className="text-[10.5px] text-muted-foreground">Click a header to sort</span>
+          <span className="text-xs text-muted-foreground">Click a header to sort</span>
         </div>
       )}
       <div className="max-h-[28rem] overflow-auto">
         <table
           ref={setEl}
-          className="w-full border-collapse text-[11px] [&_th[aria-sort=ascending]]:after:content-['_▲'] [&_th[aria-sort=descending]]:after:content-['_▼']"
+          className="w-full border-collapse text-xs [&_th[aria-sort=ascending]]:after:content-['_▲'] [&_th[aria-sort=descending]]:after:content-['_▼']"
           onClick={(e) => {
             if (!big) return;
             const th = (e.target as HTMLElement).closest("th");
@@ -386,7 +455,7 @@ function TableCopy({ table }: { table: HTMLTableElement }) {
       type="button"
       aria-label="Copy table"
       title="Copy table (TSV)"
-      className="absolute top-1 right-1 flex size-5 items-center justify-center rounded bg-background/80 text-muted-foreground opacity-0 transition-opacity group-hover/table:opacity-100 hover:text-foreground focus-visible:opacity-100"
+      className="absolute top-2 right-2 flex size-6 items-center justify-center rounded bg-background/80 text-muted-foreground opacity-0 transition-opacity group-hover/table:opacity-100 hover:text-foreground focus-visible:opacity-100"
       onClick={() => {
         const tsv = Array.from(table.rows)
           .map((r) =>
@@ -401,7 +470,7 @@ function TableCopy({ table }: { table: HTMLTableElement }) {
         });
       }}
     >
-      {done ? <IconCheck className="size-3" /> : <IconCopy className="size-3" />}
+      {done ? <IconCheck className="size-4" /> : <IconCopy className="size-4" />}
     </button>
   );
 }
@@ -426,7 +495,7 @@ export const Markdown = memo(function Markdown({
   className?: string;
 }) {
   return (
-    <div className={cn("md-rich selectable text-[13px]/relaxed break-words", className)}>
+    <div className={cn("md-rich selectable text-sm/6 break-words", className)}>
       <ReactMarkdown
         remarkPlugins={remarkPlugins}
         rehypePlugins={rehypePlugins}
@@ -449,7 +518,7 @@ export function RiskBadge({ risk }: { risk: Risk }) {
   return (
     <Badge
       variant="secondary"
-      className={cn("h-4 py-0 text-[9px] font-normal", cls)}
+      className={cn("h-4 py-0 text-xs font-normal", cls)}
     >
       {risk}
     </Badge>
@@ -463,7 +532,7 @@ function UserImages({ message }: { message: Message }) {
   );
   if (!images.length) return null;
   return (
-    <div className="flex max-w-[85%] flex-wrap justify-end gap-1.5">
+    <div className="flex max-w-[85%] flex-wrap justify-end gap-2">
       {images.map((im, i) => {
         const src = `data:${im.media_type};base64,${im.data}`;
         return (
@@ -491,7 +560,7 @@ function UserImages({ message }: { message: Message }) {
 
 /** Same look as the composer's @name badge (composer-editor.tsx). */
 const MENTION_BADGE =
-  "mx-px inline-block rounded-md bg-primary/10 px-1.5 font-medium whitespace-nowrap text-primary";
+  "mx-px inline-block rounded-md bg-primary/10 px-2 font-medium whitespace-nowrap text-primary";
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -532,15 +601,15 @@ function UserChips({ message }: { message: Message }) {
   const skills = message.skills ?? [];
   if (!files.length && !skills.length && !refs.length) return null;
   const chip =
-    "flex max-w-48 items-center gap-1 rounded-full border bg-muted/60 px-2 py-0.5 text-[11px] text-muted-foreground";
+    "flex max-w-48 items-center gap-2 rounded-full border bg-muted/60 px-2 py-0 text-xs text-muted-foreground";
   return (
-    <div className="flex max-w-[85%] flex-wrap justify-end gap-1">
+    <div className="flex max-w-[85%] flex-wrap justify-end gap-2">
       {files.map((f, i) => (
         <span key={`${f.path}-${i}`} className={chip} title={f.path}>
           {f.directory ? (
-            <IconFolder className="size-3 shrink-0" />
+            <IconFolder className="size-4 shrink-0" />
           ) : (
-            <IconPaperclip className="size-3 shrink-0" />
+            <IconPaperclip className="size-4 shrink-0" />
           )}
           <span className="truncate">{f.name}</span>
         </span>
@@ -552,13 +621,13 @@ function UserChips({ message }: { message: Message }) {
           title={`${r.label}
 ${r.content.slice(0, 300)}`}
         >
-          <PinIcon kind={r.kind} className="size-3 shrink-0" />
+          <PinIcon kind={r.kind} className="size-4 shrink-0" />
           <span className="truncate">{r.label}</span>
         </span>
       ))}
       {skills.map((s) => (
         <span key={s} className={chip} title={`Skill: ${s}`}>
-          <IconBook2 className="size-3 shrink-0" />
+          <IconBook2 className="size-4 shrink-0" />
           <span className="truncate">{s}</span>
         </span>
       ))}
@@ -585,26 +654,26 @@ function ThinkingBlock({ text, live }: { text: string; live?: boolean }) {
   const [open, setOpen] = useState<boolean | null>(null);
   const shown = open ?? !!live;
   return (
-    <div className="my-1.5 text-xs">
+    <div className="my-2 text-xs">
       <button
         type="button"
         aria-expanded={shown}
         onClick={() => setOpen(!shown)}
-        className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+        className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
       >
         <IconChevronRight
-          className={cn("size-3 shrink-0 transition-transform", shown && "rotate-90")}
+          className={cn("size-4 shrink-0 transition-transform", shown && "rotate-90")}
         />
         {live ? (
-          <IconLoader2 className="size-3.5 shrink-0 animate-spin" />
+          <IconLoader2 className="size-4 shrink-0 animate-spin" />
         ) : (
-          <IconBulb className="size-3.5 shrink-0" />
+          <IconBulb className="size-4 shrink-0" />
         )}
         <span>{live ? "Thinking…" : "Thought"}</span>
       </button>
       {shown && (
-        <div className="mt-1 max-h-64 overflow-auto border-l-2 pl-2.5 text-muted-foreground">
-          <Markdown text={text} className="text-[12px]/relaxed" />
+        <div className="mt-2 max-h-64 overflow-auto border-l-2 pl-2 text-muted-foreground">
+          <Markdown text={text} className="text-xs/4" />
         </div>
       )}
     </div>
@@ -639,7 +708,7 @@ function SubAgentStop({ callId, viaClaude }: { callId?: string; viaClaude: boole
         type="button"
         variant="outline"
         size="xs"
-        className="h-5 shrink-0 px-1.5 text-[10px]"
+        className="h-6 shrink-0 px-2 text-xs"
         title="Claude Code cannot stop one sub-agent; this stops the whole answer."
         onClick={stopTurn}
       >
@@ -654,7 +723,7 @@ function SubAgentStop({ callId, viaClaude }: { callId?: string; viaClaude: boole
       type="button"
       variant="outline"
       size="xs"
-      className="h-5 shrink-0 px-1.5 text-[10px]"
+      className="h-6 shrink-0 px-2 text-xs"
       disabled={state !== "idle"}
       title={state === "gone" ? "It already finished." : "Stop this sub-agent; the answer carries on without it."}
       onClick={async () => {
@@ -699,54 +768,54 @@ function SubAgentCard({
   return (
     <div
       className={cn(
-        "my-1.5 rounded-md border border-violet-500/30 bg-violet-500/[0.03] text-xs",
+        "my-2 rounded-lg border border-violet-500/30 bg-violet-500/[0.03] text-xs",
         isError && "border-destructive/40",
       )}
     >
-      <div className="flex items-center gap-1.5 pr-2">
+      <div className="flex items-center gap-2 pr-2">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex min-w-0 flex-1 items-center gap-1.5 px-2 py-1.5 text-left"
+        className="flex min-w-0 flex-1 items-center gap-2 rounded-[inherit] px-2 py-2 text-left transition-colors hover:bg-violet-500/[0.05]"
       >
         <IconChevronRight
-          className={cn("size-3 shrink-0 text-muted-foreground transition-transform", open && "rotate-90")}
+          className={cn("size-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-90")}
         />
         {running ? (
-          <IconLoader2 className="size-3.5 shrink-0 animate-spin text-violet-600 dark:text-violet-400" />
+          <IconLoader2 className="size-4 shrink-0 animate-spin text-violet-600 dark:text-violet-400" />
         ) : isError ? (
-          <IconAlertTriangle className="size-3.5 shrink-0 text-destructive" />
+          <IconAlertTriangle className="size-4 shrink-0 text-destructive" />
         ) : (
-          <IconHierarchy2 className="size-3.5 shrink-0 text-violet-600 dark:text-violet-400" />
+          <IconHierarchy2 className="size-4 shrink-0 text-violet-600 dark:text-violet-400" />
         )}
-        <span className="min-w-0 flex-1 truncate text-[12px] font-medium">{description}</span>
+        <span className="min-w-0 flex-1 truncate text-xs font-medium">{description}</span>
         {model && (
-          <span className="shrink-0 rounded-full border px-1.5 py-px text-[10px] text-muted-foreground" title={model}>
+          <span className="shrink-0 rounded-full border px-2 py-px text-xs text-muted-foreground" title={model}>
             {shortModelName(model)}
           </span>
         )}
         {running && children.length > 0 && (
-          <span className="shrink-0 text-[10px] text-muted-foreground tabular-nums">
+          <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
             {children.length} tool call{children.length > 1 ? "s" : ""}
           </span>
         )}
-        {isError && <span className="text-[10px] text-destructive">failed</span>}
+        {isError && <span className="text-xs text-destructive">failed</span>}
       </button>
       {running && <SubAgentStop callId={callId} viaClaude={viaClaude} />}
       </div>
       {running && recent.length > 0 && (
-        <ul className="space-y-0.5 border-t px-2 py-1.5" aria-label="What the sub-agent is doing">
+        <ul className="space-y-0 border-t px-2 py-2" aria-label="What the sub-agent is doing">
           {recent.map((c) => (
-            <li key={c.callId} className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
+            <li key={c.callId} className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
               {c.done ? (
                 c.isError ? (
-                  <IconAlertTriangle className="size-3 shrink-0 text-destructive" />
+                  <IconAlertTriangle className="size-4 shrink-0 text-destructive" />
                 ) : (
-                  <IconCheck className="size-3 shrink-0" />
+                  <IconCheck className="size-4 shrink-0" />
                 )
               ) : (
-                <IconLoader2 className="size-3 shrink-0 animate-spin" />
+                <IconLoader2 className="size-4 shrink-0 animate-spin" />
               )}
               <span className="truncate font-mono">{c.name}</span>
             </li>
@@ -754,18 +823,18 @@ function SubAgentCard({
         </ul>
       )}
       {content && !running && (
-        <div className="max-h-80 overflow-auto border-t px-2.5 py-2">
+        <div className="max-h-80 overflow-auto border-t px-2 py-2">
           {isError ? (
-            <p className="text-[11.5px] text-destructive">{content}</p>
+            <p className="text-xs text-destructive">{content}</p>
           ) : (
-            <Markdown text={content} className="text-[12px]/relaxed" />
+            <Markdown text={content} className="text-xs/4" />
           )}
         </div>
       )}
       {open && prompt && (
         <div className="border-t px-2 py-2">
-          <p className="mb-0.5 text-[10px] font-medium text-muted-foreground">Task</p>
-          <pre className="selectable max-h-48 overflow-auto rounded bg-muted/50 p-1.5 font-mono text-[10.5px] whitespace-pre-wrap">
+          <p className="mb-0 text-xs font-medium text-muted-foreground">Task</p>
+          <pre className="selectable max-h-48 overflow-auto rounded bg-muted/50 p-2 font-mono text-xs whitespace-pre-wrap">
             {prompt}
           </pre>
         </div>
@@ -774,8 +843,10 @@ function SubAgentCard({
   );
 }
 
-/** Entity tools that save a snapshot the page can undo (see the backend's snapshots). */
+/** Tools that save a snapshot the page can undo (see the backend's snapshots). */
 const UNDOABLE_TOOLS = new Set([
+  "repo_write_file",
+  "repo_edit_file",
   "entity_write",
   "entity_edit",
   "entity_create",
@@ -788,7 +859,7 @@ function EntityUndo({ callId }: { callId: string }) {
   const [status, setStatus] = useState<"idle" | "busy" | "done" | "failed">("idle");
   const [error, setError] = useState("");
   if (status === "done")
-    return <span className="text-[10px] text-muted-foreground">Undone</span>;
+    return <span className="text-xs text-muted-foreground">Undone</span>;
   const undo = async () => {
     setStatus("busy");
     try {
@@ -812,7 +883,7 @@ function EntityUndo({ callId }: { callId: string }) {
         Undo
       </Button>
       {status === "failed" && (
-        <span className="min-w-0 text-[10px] text-destructive">{error}</span>
+        <span className="min-w-0 text-xs text-destructive">{error}</span>
       )}
     </div>
   );
@@ -842,7 +913,7 @@ export function ToolCard({
   return (
     <div
       className={cn(
-        "my-1.5 rounded-md border bg-card text-xs",
+        "my-2 rounded-lg border bg-card text-xs",
         isError && "border-destructive/40",
       )}
     >
@@ -850,29 +921,29 @@ export function ToolCard({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-1.5 px-2 py-1.5 text-left"
+        className="flex w-full items-center gap-2 rounded-[inherit] px-2 py-2 text-left transition-colors hover:bg-muted/50"
       >
         <IconChevronRight
           className={cn(
-            "size-3 shrink-0 text-muted-foreground transition-transform",
+            "size-4 shrink-0 text-muted-foreground transition-transform",
             open && "rotate-90",
           )}
         />
         {running ? (
-          <IconLoader2 className="size-3.5 shrink-0 animate-spin text-primary" />
+          <IconLoader2 className="size-4 shrink-0 animate-spin text-primary" />
         ) : isError ? (
-          <IconAlertTriangle className="size-3.5 shrink-0 text-destructive" />
+          <IconAlertTriangle className="size-4 shrink-0 text-destructive" />
         ) : (
-          <IconTool className="size-3.5 shrink-0 text-muted-foreground" />
+          <IconTool className="size-4 shrink-0 text-muted-foreground" />
         )}
-        <span className="min-w-0 flex-1 truncate font-mono text-[11px]">
+        <span className="min-w-0 flex-1 truncate font-mono text-xs">
           {name}
         </span>
         {source && source !== "assistant" && (
-          <span className="text-[10px] text-muted-foreground">{source}</span>
+          <span className="text-xs text-muted-foreground">{source}</span>
         )}
         {isError && (
-          <span className="text-[10px] text-destructive">failed</span>
+          <span className="text-xs text-destructive">failed</span>
         )}
       </button>
       {/* A readable view of the result (InfoTable, properties, …); raw JSON stays one click away. */}
@@ -882,26 +953,26 @@ export function ToolCard({
         </div>
       )}
       {callId && UNDOABLE_TOOLS.has(name) && !running && !isError && content !== undefined && (
-        <div className="border-t px-2 py-1.5">
+        <div className="border-t px-2 py-2">
           <EntityUndo callId={callId} />
         </div>
       )}
       {open && (
         <div className="space-y-2 border-t px-2 py-2">
           <div>
-            <p className="mb-0.5 text-[10px] font-medium text-muted-foreground">
+            <p className="mb-0 text-xs font-medium text-muted-foreground">
               Input
             </p>
-            <pre className="selectable max-h-48 overflow-auto rounded bg-muted/50 p-1.5 font-mono text-[10.5px]">
+            <pre className="selectable max-h-48 overflow-auto rounded bg-muted/50 p-2 font-mono text-xs">
               {pretty(input)}
             </pre>
           </div>
           {content !== undefined && (
             <div>
-              <p className="mb-0.5 text-[10px] font-medium text-muted-foreground">
+              <p className="mb-0 text-xs font-medium text-muted-foreground">
                 {isError ? "Error" : "Result"}
               </p>
-              <pre className="selectable max-h-64 overflow-auto rounded bg-muted/50 p-1.5 font-mono text-[10.5px] whitespace-pre-wrap">
+              <pre className="selectable max-h-64 overflow-auto rounded bg-muted/50 p-2 font-mono text-xs whitespace-pre-wrap">
                 {clip(content)}
               </pre>
             </div>
@@ -925,16 +996,16 @@ export function ApprovalCard({
     <div
       role="group"
       aria-label={`Approval needed for ${approval.tool}`}
-      className="my-1.5 rounded-md border border-warning/40 bg-warning/5 p-2 text-xs"
+      className="my-2 rounded-lg border border-warning/40 bg-warning/[0.06] p-2 text-xs shadow-xs"
     >
-      <div className="mb-1.5 flex items-center gap-1.5">
-        <IconAlertTriangle className="size-3.5 text-warning" />
-        <span className="min-w-0 flex-1 truncate font-mono text-[11px] font-medium">
+      <div className="mb-2 flex items-center gap-2">
+        <IconAlertTriangle className="size-4 shrink-0 text-warning" />
+        <span className="min-w-0 flex-1 truncate font-mono text-xs font-medium">
           {approval.tool}
         </span>
         {approval.scope === "server" && (
           <span
-            className="rounded-full border px-1.5 py-px text-[10px] text-muted-foreground"
+            className="rounded-full border px-2 py-px text-xs text-muted-foreground"
             title="Follows the ThingWorx server approval mode"
           >
             ThingWorx server
@@ -943,7 +1014,7 @@ export function ApprovalCard({
         <RiskBadge risk={approval.risk} />
       </div>
       {approval.chatId === null && (
-        <p className="mb-1 text-[10px] text-muted-foreground">
+        <p className="mb-2 text-xs text-muted-foreground">
           Requested by an external client ({approval.source}).
         </p>
       )}
@@ -951,19 +1022,19 @@ export function ApprovalCard({
         <ApprovalPreview tool={approval.tool} input={approval.input} />
       </div>
       <details className="mb-2">
-        <summary className="cursor-pointer text-[10px] text-muted-foreground">
+        <summary className="cursor-pointer text-xs text-muted-foreground hover:text-foreground">
           Raw input
         </summary>
-        <pre className="selectable mt-1 max-h-40 overflow-auto rounded bg-background/60 p-1.5 font-mono text-[10.5px]">
+        <pre className="selectable mt-2 max-h-40 overflow-auto rounded bg-background/60 p-2 font-mono text-xs">
           {pretty(approval.input)}
         </pre>
       </details>
-      <div className="flex flex-wrap gap-1.5">
-        <Button size="xs" onClick={() => onResolve(approval.requestId, true)}>
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" onClick={() => onResolve(approval.requestId, true)}>
           Approve
         </Button>
         <Button
-          size="xs"
+          size="sm"
           variant="outline"
           onClick={() => onResolve(approval.requestId, false)}
         >
@@ -971,7 +1042,7 @@ export function ApprovalCard({
         </Button>
         {showAlways && approval.risk !== "destructive" && (
           <Button
-            size="xs"
+            size="sm"
             variant="ghost"
             onClick={() => onResolve(approval.requestId, true, true)}
           >
@@ -996,10 +1067,10 @@ function ProviderLabel({
   if (!provider && !model) return null;
   return (
     <p
-      className="mt-1 flex items-center gap-1 text-[10.5px] text-muted-foreground/80"
+      className="mt-2 flex items-center gap-2 text-xs text-muted-foreground"
       title={[provider, model].filter(Boolean).join(" · ")}
     >
-      <ProviderIcon provider={provider} className="size-3" />
+      <ProviderIcon provider={provider} className="size-4" />
       {model ? shortModelName(model) : provider}
       {effort && (
         <span className="capitalize opacity-80">{effortLabel(effort)}</span>
@@ -1055,10 +1126,10 @@ function DeployRun({
     };
   });
   return (
-    <div className="my-1.5">
+    <div className="my-2">
       <StepTracker title="Deployment" steps={toolSteps(items)} />
-      <details className="mt-1">
-        <summary className="cursor-pointer text-[10px] text-muted-foreground">
+      <details className="mt-2">
+        <summary className="cursor-pointer text-xs text-muted-foreground">
           {calls.length} tool calls
         </summary>
         {items.map((c) => (
@@ -1135,10 +1206,10 @@ function Activity({ status }: { status: string }) {
   }, []);
   return (
     <div
-      className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground"
+      className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground"
       role="status"
     >
-      <IconLoader2 className="size-3 shrink-0 animate-spin" />
+      <IconLoader2 className="size-4 shrink-0 animate-spin" />
       <span className="min-w-0 truncate" title={status || undefined}>
         {status ? `${status}…` : "Working…"}
       </span>
@@ -1155,8 +1226,8 @@ function SummaryNote({ message }: { message: Message }) {
     .join("\n\n")
     .replace(/^Summary of the earlier conversation[^\n]*\n+/, "");
   return (
-    <details className="rounded-md border border-dashed px-3 py-2">
-      <summary className="cursor-pointer text-[11px] text-muted-foreground">
+    <details className="rounded-md border border-dashed px-4 py-2">
+      <summary className="cursor-pointer text-xs text-muted-foreground">
         Earlier conversation summarised ({message.summaryOf} messages). The
         assistant reads this summary instead of the messages above.
       </summary>
@@ -1262,16 +1333,16 @@ export function MessageList({
   return (
     <SubAgentCalls value={subAgentCalls}>
     <StopTurn value={onStopTurn ?? null}>
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       {visible.map((m, i) =>
         m.summaryOf != null ? (
           <SummaryNote key={m.id} message={m} />
         ) : m.role === "user" ? (
-          <div key={m.id} className="flex flex-col items-end gap-1">
+          <div key={m.id} className="flex flex-col items-end gap-2">
             <UserImages message={m} />
             <UserChips message={m} />
             {m.blocks.some((b) => b.type === "text" && b.text) && (
-              <div className="max-w-[85%] min-w-0 rounded-2xl rounded-br-md border bg-muted/60 px-3.5 py-2">
+              <div className="max-w-[85%] min-w-0 rounded-2xl rounded-br-md border bg-muted/60 px-4 py-2">
                 <Markdown
                   text={withMentions(
                     m.blocks.map((b) => (b.type === "text" ? b.text : "")).join("\n\n"),

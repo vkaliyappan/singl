@@ -521,7 +521,7 @@ export function AppTests({ envs }: { envs: string[] }) {
 
   const empty = (
     <div className="flex h-full items-center justify-center p-6">
-      <div className="flex max-w-md flex-col items-center gap-3 rounded-xl border bg-card px-6 py-7 text-center">
+      <div className="flex max-w-md flex-col items-center gap-4 rounded-xl border bg-card px-6 py-8 text-center">
         <IconBrowserCheck className="size-8 text-primary" />
         <h2 className="font-heading text-base font-semibold">
           {suites.length === 0 ? "Create your first suite" : "Pick a suite"}
@@ -587,7 +587,7 @@ export function AppTests({ envs }: { envs: string[] }) {
             />
             {saved && <AgentPanel key={suite.id} suiteId={suite.id} runningHere={runningHere} cases={cases} />}
             {saved && (
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b bg-muted/30 px-3 py-1.5 text-xs">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b bg-muted/30 px-4 py-2 text-xs">
                 <span><b>{counts.total}</b> cases</span>
                 <span className="text-success"><b>{counts.passed}</b> passed</span>
                 <span className="text-destructive"><b>{counts.failed}</b> failed</span>
@@ -597,7 +597,7 @@ export function AppTests({ envs }: { envs: string[] }) {
               </div>
             )}
             <Tabs value={tab} onValueChange={(v) => setTab(String(v))} className="min-h-0 flex-1 gap-0">
-              <div className="border-b px-3 py-1.5">
+              <div className="border-b px-4 py-2">
                 <TabsList>
                   <TabsTrigger value="cases" disabled={!saved}>Cases</TabsTrigger>
                   <TabsTrigger value="runs" disabled={!saved}>Runs{history.length > 0 ? ` (${history.length})` : ""}</TabsTrigger>
@@ -607,7 +607,7 @@ export function AppTests({ envs }: { envs: string[] }) {
               </div>
 
               <TabsContent value="cases" className="flex min-h-0 flex-1 flex-col">
-                <div className="flex flex-wrap items-center gap-1.5 border-b px-3 py-1.5">
+                <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2">
                   <Button size="sm" variant="outline" onClick={addCase} disabled={nothing}>
                     <IconPlus /> Add case
                   </Button>
@@ -628,7 +628,7 @@ export function AppTests({ envs }: { envs: string[] }) {
                     {busy === "cases" && <IconLoader2 className="animate-spin" />} Save
                   </Button>
                   {casesDirty && <span className="text-xs text-muted-foreground">Unsaved edits</span>}
-                  <span className="mx-1 h-4 border-l" />
+                  <span className="mx-2 h-4 border-l" />
                   {fileInput(fileRef, onFile)}
                   <Button size="sm" variant="outline" onClick={() => fileRef.current?.click()} disabled={nothing}>
                     <IconUpload /> Import CSV
@@ -636,7 +636,7 @@ export function AppTests({ envs }: { envs: string[] }) {
                   <Button size="sm" variant="outline" onClick={doExport} disabled={nothing || cases.length === 0}>
                     <IconDownload /> Export CSV{selected.size > 0 ? ` (${selected.size})` : ""}
                   </Button>
-                  <div className="ml-auto flex items-center gap-1.5">
+                  <div className="ml-auto flex items-center gap-2">
                     <Button
                       size="sm"
                       variant={showDetail ? "secondary" : "ghost"}
@@ -646,8 +646,8 @@ export function AppTests({ envs }: { envs: string[] }) {
                       <IconLayoutSidebarRight /> Details
                     </Button>
                     <div className="relative">
-                      <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-                      <Input className="h-6 w-44 pl-7 text-xs" placeholder="Search cases" value={search} onChange={(e) => setSearch(e.target.value)} />
+                      <IconSearch className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input className="h-6 w-44 pl-8 text-xs" placeholder="Search cases" value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
                     <NativeSelect size="sm" className="w-32" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter by status">
                       {FILTERS.map(([v, l]) => (
@@ -658,7 +658,7 @@ export function AppTests({ envs }: { envs: string[] }) {
                 </div>
 
                 {pendingCsv && (
-                  <div className="flex flex-wrap items-center gap-2 border-b bg-muted/30 px-3 py-1.5 text-xs">
+                  <div className="flex flex-wrap items-center gap-2 border-b bg-muted/30 px-4 py-2 text-xs">
                     <span>
                       Import <b>{pendingCsv.name}</b>:
                     </span>

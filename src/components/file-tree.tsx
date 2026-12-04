@@ -198,8 +198,8 @@ export function OpenEditorsPanel({
   if (openPaths.length === 0) return null;
   return (
     <div className="shrink-0 border-b">
-      <div className="px-3 py-1.5 flex items-center justify-between">
-        <span className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase select-none">
+      <div className="px-4 py-2 flex items-center justify-between">
+        <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase select-none">
           Open Editors
         </span>
         <button
@@ -207,7 +207,7 @@ export function OpenEditorsPanel({
           title="Close All Editors"
           className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
         >
-          <IconX className="size-3.5" />
+          <IconX className="size-4" />
         </button>
       </div>
       <div style={{ height: Math.min(rows, OPEN_EDITORS_MAX_ROWS) * model.getItemHeight() + 4 }}>
@@ -271,8 +271,8 @@ export function FileTreePanel({
   if (isSearchActive) {
     return (
       <>
-        <div className="shrink-0 px-3 py-1.5 border-b flex items-center justify-between">
-          <span className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase select-none">
+        <div className="shrink-0 px-4 py-2 border-b flex items-center justify-between">
+          <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase select-none">
             Search
           </span>
           <button
@@ -280,7 +280,7 @@ export function FileTreePanel({
             title="Back to Explorer"
             className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
-            <IconX className="size-3.5" />
+            <IconX className="size-4" />
           </button>
         </div>
         <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
@@ -293,18 +293,18 @@ export function FileTreePanel({
   return (
     <>
       {openEditors}
-      <div className="shrink-0 px-3 py-1.5 border-b flex items-center justify-between">
-        <span className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase select-none">
+      <div className="shrink-0 px-4 py-2 border-b flex items-center justify-between">
+        <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase select-none">
           Explorer
         </span>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           {onSearchToggle && (
             <button
               onClick={onSearchToggle}
               title="Search (Ctrl+Shift+F)"
               className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
-              <IconSearch className="size-3.5" />
+              <IconSearch className="size-4" />
             </button>
           )}
           {onExpandAll && (
@@ -313,7 +313,7 @@ export function FileTreePanel({
               title="Expand All"
               className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
-              <IconFoldDown className="size-3.5" />
+              <IconFoldDown className="size-4" />
             </button>
           )}
           {onCollapseAll && (
@@ -322,7 +322,7 @@ export function FileTreePanel({
               title="Collapse All"
               className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
-              <IconFoldUp className="size-3.5" />
+              <IconFoldUp className="size-4" />
             </button>
           )}
         </div>

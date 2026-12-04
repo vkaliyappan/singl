@@ -86,27 +86,27 @@ function SvcRow({ s, link }: { s: Svc; link: (s: Svc) => string | null }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={`${open ? "Collapse" : "Expand"} ${s.name}`}
-        className="flex w-full items-center gap-1.5 px-2 py-1 text-left hover:bg-muted/50"
+        className="flex w-full items-center gap-2 px-2 py-2 text-left hover:bg-muted/50"
       >
-        <IconChevronRight className={cn("size-3 shrink-0 text-muted-foreground transition-transform", open && "rotate-90")} />
-        <span className="font-mono text-[11px] font-medium">{s.name}</span>
+        <IconChevronRight className={cn("size-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-90")} />
+        <span className="font-mono text-xs font-medium">{s.name}</span>
         {s.category && (
-          <span className="rounded bg-muted px-1 text-[9.5px] leading-4 text-muted-foreground">{s.category}</span>
+          <span className="rounded bg-muted px-2 text-xs leading-4 text-muted-foreground">{s.category}</span>
         )}
         {s.resultType && (
-          <span className="ml-auto flex items-center gap-1 text-[10.5px] text-muted-foreground">
+          <span className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
             → <TypeBadge type={s.resultType} />
           </span>
         )}
       </button>
       {open && (
-        <div className="space-y-1.5 px-2 pt-0.5 pb-2 pl-6 text-[11px]">
+        <div className="space-y-2 px-2 pt-0 pb-2 pl-6 text-xs">
           {s.description && <p className="text-muted-foreground">{s.description}</p>}
           {s.params.length ? (
             <table className="w-full border-collapse">
-              <thead className="text-left text-[10px] text-muted-foreground">
+              <thead className="text-left text-xs text-muted-foreground">
                 <tr>
-                  <th className="py-0.5 pr-2 font-medium">Parameter</th>
+                  <th className="py-0 pr-2 font-medium">Parameter</th>
                   <th className="pr-2 font-medium">Type</th>
                   <th className="pr-2 font-medium">Default</th>
                   <th className="font-medium">Description</th>
@@ -115,10 +115,10 @@ function SvcRow({ s, link }: { s: Svc; link: (s: Svc) => string | null }) {
               <tbody>
                 {s.params.map((p) => (
                   <tr key={p.name} className="align-top">
-                    <td className="py-0.5 pr-2 font-mono">
+                    <td className="py-0 pr-2 font-mono">
                       {p.name}
                       {p.required && (
-                        <span className="ml-1 font-sans text-[9px] text-destructive" title="Required">
+                        <span className="ml-2 font-sans text-xs text-destructive" title="Required">
                           required
                         </span>
                       )}
@@ -126,7 +126,7 @@ function SvcRow({ s, link }: { s: Svc; link: (s: Svc) => string | null }) {
                     <td className="pr-2">
                       <TypeBadge type={p.baseType ?? ""} />
                     </td>
-                    <td className="pr-2 font-mono text-[10.5px]">{p.def ?? ""}</td>
+                    <td className="pr-2 font-mono text-xs">{p.def ?? ""}</td>
                     <td className="text-muted-foreground">{p.description}</td>
                   </tr>
                 ))}
@@ -139,9 +139,9 @@ function SvcRow({ s, link }: { s: Svc; link: (s: Svc) => string | null }) {
             <Link
               href={href}
               aria-label={`Run ${s.name} with these inputs`}
-              className="inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10.5px] hover:bg-muted"
+              className="inline-flex items-center gap-2 rounded border px-2 py-0 text-xs hover:bg-muted"
             >
-              <IconPlayerPlay className="size-3" />
+              <IconPlayerPlay className="size-4" />
               Run with these inputs{defaults.length ? ` (${defaults.length} default${defaults.length > 1 ? "s" : ""})` : ""}
             </Link>
           )}
@@ -174,8 +174,8 @@ export function ServiceSignatures({ value, input }: { value: unknown; input: unk
     : defs;
 
   return (
-    <div className="rounded-md border bg-card text-[11px]">
-      <div className="flex items-center gap-2 border-b px-2 py-1">
+    <div className="rounded-md border bg-card text-xs">
+      <div className="flex items-center gap-2 border-b px-2 py-2">
         <span className="text-muted-foreground">
           {needle ? `${shown.length} of ${defs.length}` : defs.length} services
           {entity && <> on <span className="font-mono">{entity}</span></>}
@@ -186,7 +186,7 @@ export function ServiceSignatures({ value, input }: { value: unknown; input: unk
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search…"
             aria-label="Search services"
-            className="h-5 w-32 rounded border bg-background px-1.5 text-[10.5px] outline-none focus:border-ring"
+            className="h-6 w-32 rounded border bg-background px-2 text-xs outline-none focus:border-ring"
           />
         )}
       </div>
@@ -194,7 +194,7 @@ export function ServiceSignatures({ value, input }: { value: unknown; input: unk
         {shown.map((s) => (
           <SvcRow key={s.name} s={s} link={link} />
         ))}
-        {!shown.length && <li className="px-2 py-3 text-center text-muted-foreground">No matches</li>}
+        {!shown.length && <li className="px-2 py-4 text-center text-muted-foreground">No matches</li>}
       </ul>
     </div>
   );

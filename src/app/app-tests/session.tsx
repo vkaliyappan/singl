@@ -53,16 +53,16 @@ export function useSession(envId: string) {
 type SessionState = ReturnType<typeof useSession>
 
 function chipLook(status: UiSessionStatus | null): { label: string; tone: string; icon: React.ReactNode } {
-  if (!status) return { label: "Session…", tone: "bg-muted text-muted-foreground", icon: <IconLock className="size-3" /> }
+  if (!status) return { label: "Session…", tone: "bg-muted text-muted-foreground", icon: <IconLock className="size-4" /> }
   if (status.loginOpen)
-    return { label: "Logging in", tone: "bg-info/15 text-info", icon: <IconLockOpen className="size-3" /> }
+    return { label: "Logging in", tone: "bg-info/15 text-info", icon: <IconLockOpen className="size-4" /> }
   if (!status.exists)
-    return { label: "Log in", tone: "bg-warning/15 text-warning", icon: <IconAlertTriangle className="size-3" /> }
+    return { label: "Log in", tone: "bg-warning/15 text-warning", icon: <IconAlertTriangle className="size-4" /> }
   if (status.valid === false)
-    return { label: "Session expired", tone: "bg-warning/15 text-warning", icon: <IconAlertTriangle className="size-3" /> }
+    return { label: "Session expired", tone: "bg-warning/15 text-warning", icon: <IconAlertTriangle className="size-4" /> }
   if (status.valid)
-    return { label: "Session valid", tone: "bg-success/15 text-success", icon: <IconCircleCheck className="size-3" /> }
-  return { label: "Session saved", tone: "bg-muted text-foreground", icon: <IconLock className="size-3" /> }
+    return { label: "Session valid", tone: "bg-success/15 text-success", icon: <IconCircleCheck className="size-4" /> }
+  return { label: "Session saved", tone: "bg-muted text-foreground", icon: <IconLock className="size-4" /> }
 }
 
 /** Compact session status chip; the popover holds the login actions. */
@@ -77,15 +77,15 @@ export function SessionChip({ envId, session }: { envId: string; session: Sessio
         render={<button type="button" />}
         title="ThingWorx login session"
         className={cn(
-          "inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium whitespace-nowrap",
+          "inline-flex h-6 items-center gap-2 rounded-full px-2 text-xs font-medium whitespace-nowrap",
           look.tone,
         )}
       >
-        {busy ? <IconLoader2 className="size-3 animate-spin" /> : look.icon}
+        {busy ? <IconLoader2 className="size-4 animate-spin" /> : look.icon}
         {look.label}
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-80 gap-2.5 p-3">
-        <div className="flex flex-col gap-0.5">
+      <PopoverContent align="start" className="w-80 gap-2 p-4">
+        <div className="flex flex-col gap-0">
           <span className="font-medium">ThingWorx session · {envId}</span>
           <span className="text-muted-foreground">
             {status?.exists
@@ -95,7 +95,7 @@ export function SessionChip({ envId, session }: { envId: string; session: Sessio
           {status?.message && <span className="text-muted-foreground">{status.message}</span>}
         </div>
         {loginOpen && <p className="text-muted-foreground">Complete SSO in the opened browser window, then click Finish.</p>}
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {loginOpen ? (
             <>
               <Button size="sm" disabled={!!busy} onClick={() => act("finish", uiSessionLoginFinish, "Session saved")}>

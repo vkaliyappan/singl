@@ -32,7 +32,7 @@ export default function TwxDepsPage() {
   if (error) {
     return (
       <div className="p-8">
-        <p className="rounded-xl border bg-card px-4 py-3.5 text-xs text-muted-foreground">{error}</p>
+        <p className="rounded-xl border bg-card px-4 py-4 text-xs text-muted-foreground">{error}</p>
       </div>
     )
   }

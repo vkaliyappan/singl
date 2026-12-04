@@ -4,7 +4,7 @@ import { IconLoader2 } from "@tabler/icons-react"
 import type { UiCaseStatus, UiStepResult } from "@/lib/ui-tests"
 import { cn } from "@/lib/utils"
 
-const CHIP = "inline-flex h-5 items-center gap-1 rounded-full px-2 text-[0.625rem] font-medium whitespace-nowrap"
+const CHIP = "inline-flex h-6 items-center gap-2 rounded-full px-2 text-xs font-medium whitespace-nowrap"
 
 const STATUS: Record<UiCaseStatus, { label: string; tone: string }> = {
   notRun: { label: "Not run", tone: "bg-muted text-muted-foreground" },
@@ -19,7 +19,7 @@ export function CaseStatusChip({ status }: { status: UiCaseStatus }) {
   const s = STATUS[status] ?? STATUS.notRun
   return (
     <span className={cn(CHIP, s.tone)}>
-      {status === "running" && <IconLoader2 className="size-3 animate-spin" />}
+      {status === "running" && <IconLoader2 className="size-4 animate-spin" />}
       {s.label}
     </span>
   )

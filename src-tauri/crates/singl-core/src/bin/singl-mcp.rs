@@ -176,5 +176,5 @@ fn db_path() -> PathBuf {
     }
   }
   let base = std::env::var("APPDATA").map(PathBuf::from).unwrap_or_else(|_| std::env::temp_dir());
-  base.join("com.singl.app").join("singl.db")
+  base.join(singl_core::modules::app_identifier()).join("singl.db")
 }
